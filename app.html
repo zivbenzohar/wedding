@@ -1,0 +1,923 @@
+<title>Our Wedding Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap">
+<style>
+/* Layout: one long sketchbook landing page on cream paper. Sticky slim nav, illustrated hero with countdown,
+   then one framed section per planning area separated by drawn ribbons. Single deliberate light look. */
+:root{
+  --paper:#f3eee3; --paper-2:#fbf8f1; --ink:#1f3461; --ink-soft:#5b6d93; --sky:#d3def0;
+  --wine:#8c2340; --wine-wash:rgba(140,35,64,.12); --line:rgba(31,52,97,.26);
+  --good:#2f6b4f; --warn:#b5651d;
+  --f-script:"Pinyon Script","Snell Roundhand",cursive;
+  --f-body:"Jost","Avenir Next",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-hand:"Caveat","Bradley Hand",cursive;
+  --r-hand:255px 14px 225px 14px/14px 225px 14px 255px;
+  --col:860px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-weight:400;font-size:16px;line-height:1.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+[hidden]{display:none!important}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--wine)}
+:focus-visible{outline:2px dashed var(--wine);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:var(--col);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(243,238,227,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;max-width:1180px;margin-inline:auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.mono{font-family:var(--f-script);font-size:1.9rem;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap}
+.mono b{color:var(--wine);font-weight:400}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:4px 10px;text-decoration:none;color:var(--ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px}
+.links a:hover{background:var(--wine-wash)}
+.links a.on{background:var(--ink);color:var(--paper-2)}
+.gear{flex:none}
+
+/* type */
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.eyebrow{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft)}
+.script{font-family:var(--f-script);font-weight:400}
+.hand{font-family:var(--f-hand);color:var(--wine);font-size:1.3rem;line-height:1.3}
+.muted{color:var(--ink-soft)}
+.num{font-variant-numeric:tabular-nums}
+.ribbon{display:block;width:min(340px,86%);height:28px;margin:0 auto;color:var(--wine)}
+
+/* hero */
+.hero{text-align:center;padding-block:34px 10px}
+.hero .names{font-family:var(--f-script);font-size:clamp(3.4rem,11vw,6.4rem);line-height:1.05;margin:6px 0 2px}
+.hero .names b{color:var(--wine);font-weight:400}
+.hero-art{display:block;width:min(560px,100%);height:auto;margin:6px auto 0}
+.hero-photo{width:min(420px,100%);aspect-ratio:4/3;object-fit:cover;display:block;margin:10px auto 0;border:1.5px solid var(--ink);border-radius:var(--r-hand);filter:sepia(.18) saturate(.9)}
+.when{margin-top:8px;font-size:1.05rem;letter-spacing:.08em}
+.count{display:flex;justify-content:center;gap:18px;margin-top:6px}
+.count div{min-width:60px}
+.count b{display:block;font-size:2.2rem;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px auto 0;max-width:var(--col)}
+.glance a{display:block;text-decoration:none;color:var(--ink);padding:10px 8px;border:1.2px solid var(--line);border-radius:var(--r-hand);background:var(--paper-2)}
+.glance b{display:block;font-size:1.6rem;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.2}
+.glance span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+@media (max-width:560px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sections */
+.sec{padding-block:46px 8px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head .doodle{width:66px;height:66px;display:block;margin:0 auto 2px}
+.sec-head h2{font-family:var(--f-script);font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.1}
+.sec-head .eyebrow{margin-top:2px}
+.sec-head .add{margin-top:12px}
+
+/* buttons & inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper-2);font-weight:500;font-size:.92rem;letter-spacing:.04em;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2b4479}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--wine-wash)}
+.btn.sm{padding:3px 12px;font-size:.84rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.icon-btn{border:0;background:none;cursor:pointer;padding:4px;border-radius:8px;color:var(--ink-soft);display:inline-flex}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn:hover{background:var(--wine-wash);color:var(--wine)}
+.icon-btn.armed{color:#fff;background:var(--wine)}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:.9rem;min-width:0}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=tel],input[type=url],input[type=search],select,textarea{
+  width:100%;min-width:0;padding:8px 10px;border:1.3px solid var(--line);border-radius:10px;background:var(--paper-2);font-weight:400;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}}
+
+/* framed paper (like the invitation frames) */
+.frame{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:var(--r-hand);padding:18px 20px;position:relative;min-width:0}
+.frame.soft{border-color:var(--line)}
+.frame.double{box-shadow:0 0 0 4px var(--paper-2),0 0 0 5.5px var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.chip{display:inline-block;padding:0 10px;border-radius:999px;font-size:.76rem;font-weight:500;letter-spacing:.04em;border:1.1px solid currentColor;white-space:nowrap}
+.chip.ink{color:var(--ink)}.chip.wine{color:var(--wine)}.chip.good{color:var(--good)}.chip.warn{color:var(--warn)}.chip.soft{color:var(--ink-soft)}
+.bar{height:10px;border:1.3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.bar > i{display:block;height:100%;background:var(--ink)}
+.bar.over > i{background:var(--wine)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 12px 18px;color:var(--ink-soft)}
+.empty svg{width:96px;height:auto}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:16px}
+.toolbar select,.toolbar input{width:auto;min-width:130px}
+.toolbar input[type=search]{flex:1 1 200px;max-width:340px}
+.seg{display:inline-flex;border:1.3px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:4px 14px;cursor:pointer;font-size:.86rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper-2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{padding:10px 14px;border:1.2px solid var(--line);border-radius:var(--r-hand);background:var(--paper-2);text-align:center}
+.stat .k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.stat .v{font-size:1.5rem;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.3}
+.stat .s{font-size:.82rem;color:var(--ink-soft)}
+.stat.warn .v{color:var(--wine)}
+
+/* lists */
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-bottom:1px dashed var(--line);min-width:0}
+.item:last-child{border-bottom:0}
+.item .grow{flex:1;min-width:0}
+.item .t{font-weight:500;overflow-wrap:anywhere}
+.item .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--ink-soft);margin-top:2px}
+.item.done .t{text-decoration:line-through;text-decoration-color:var(--wine);color:var(--ink-soft)}
+.check{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:1.8px solid var(--ink);border-radius:6px 9px 5px 8px;margin-top:2px;cursor:pointer;background:var(--paper)}
+.check:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13c2 1 3 3 4 5 3-6 6-9 10-12' fill='none' stroke='%23fbf8f1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat}
+.actions{display:flex;gap:2px;flex:none}
+.phone{font-variant-numeric:tabular-nums;user-select:all}
+.stars{color:var(--wine);letter-spacing:1px;white-space:nowrap}
+.late{color:var(--wine)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1.3px solid var(--line);border-radius:12px;background:var(--paper-2)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.94rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px dashed var(--line);white-space:nowrap}
+th{font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+td.wrap{white-space:normal;min-width:140px}
+td.r,th.r{text-align:right}
+tr.over td.diff{color:var(--wine);font-weight:600}
+tfoot td{font-weight:600;border-bottom:0;border-top:1.3px solid var(--ink)}
+
+/* calendar (framed, like a save-the-date card) */
+.cal-frame{max-width:620px;margin-inline:auto}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-head h3{font-family:var(--f-script);font-size:2.2rem}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal .dn{text-align:center;font-size:.7rem;letter-spacing:.18em;color:var(--ink-soft);padding-bottom:4px}
+.cal button.day{position:relative;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;border-radius:12px;background:transparent;cursor:pointer;min-width:0}
+.cal button.day:hover{background:var(--wine-wash)}
+.cal button.day.out{opacity:.3}
+.cal .d{font-size:1rem;font-variant-numeric:tabular-nums;width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+.cal button.day.today .d{border:1.5px solid var(--ink)}
+.cal button.day.sel .d{border:2px solid var(--wine);border-radius:47% 53% 49% 51%/52% 46% 54% 48%}
+.cal button.day.wed .d{background:var(--wine);color:#fff}
+.cal .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:7px}
+.cal .dot{width:7px;height:7px;border-radius:50%}
+.cal .mt{width:7px;height:7px;transform:rotate(45deg);background:var(--wine)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:.82rem;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:700px){.ideas{grid-template-columns:1fr}}
+.ideas h3{font-family:var(--f-script);font-size:2rem;text-align:center}
+.idea{background:var(--paper-2);border:1.3px solid var(--line);border-radius:var(--r-hand);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.idea img{width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.idea .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(31,52,97,.35);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){.scrim{align-items:center}}
+.sheet{background:var(--paper-2);width:min(580px,100%);max-height:92vh;overflow:auto;border:1.5px solid var(--ink);border-radius:22px 22px 0 0;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+@media (min-width:700px){.sheet{border-radius:var(--r-hand)}}
+.sheet h2{font-family:var(--f-script);font-size:2.4rem}
+.sheet form{display:flex;flex-direction:column;gap:12px}
+.sheet .foot{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.sheet h3{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;font-weight:500}
+
+/* music + toast + footer */
+.music{position:fixed;z-index:30;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper-2);cursor:pointer;font-weight:500;box-shadow:2px 3px 0 var(--ink)}
+.music svg{width:20px;height:20px}
+.music.playing .note{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.music.playing .note{animation:none}}
+.toast{position:fixed;z-index:60;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper-2);padding:8px 18px;border-radius:999px;max-width:90vw}
+.banner{border:1.3px dashed var(--wine);color:var(--wine);border-radius:12px;padding:10px 14px;margin:14px auto 0;max-width:var(--col);text-align:center}
+.banner .btn{margin-top:8px}
+footer{text-align:center;padding-block:40px 120px}
+footer svg.dog{width:120px;height:auto}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:700px){.calc-grid{grid-template-columns:1fr}}
+.calc-grid h3{font-family:var(--f-script);font-size:2rem;margin-bottom:6px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+</style>
+
+<!-- shared drawing defs: sketchy line wobble + watercolor bleed + illustrations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="sk"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="wash"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7"/><feGaussianBlur stdDeviation="0.6"/></filter>
+    <symbol id="ribbon" viewBox="0 0 320 26"><path d="M2 14 C30 2 52 24 82 13 S128 3 146 12 c12 6 6 16 -3 11 c-8 -5 5 -15 16 -10 c10 4 -1 14 -6 8 c-4 -6 12 -10 22 -7 C190 18 214 4 240 13 S290 22 318 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" filter="url(#sk)"/></symbol>
+    <symbol id="frenchie" viewBox="0 0 200 230">
+      <g filter="url(#wash)" opacity=".55">
+        <path d="M62 70 C52 96 52 124 68 140 C84 154 116 154 132 140 C148 124 148 96 138 70 C124 58 76 58 62 70Z" fill="#e7cfae"/>
+        <path d="M66 148 C50 168 48 202 60 216 L140 216 C152 202 150 168 134 148Z" fill="#e7cfae"/>
+        <path d="M56 72 C40 44 38 18 52 12 C66 14 78 40 82 62Z M144 72 C160 44 162 18 148 12 C134 14 122 40 118 62Z" fill="#d9b48c"/>
+        <path d="M86 150 L100 157 L86 164Z M114 150 L100 157 L114 164Z" fill="#8c2340"/>
+      </g>
+      <g fill="none" stroke="#1f3461" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <path d="M58 74 C40 44 38 16 52 10 C66 12 78 40 84 62"/>
+        <path d="M142 74 C160 44 162 16 148 10 C134 12 122 40 116 62"/>
+        <path d="M55 24 C62 34 68 48 72 60 M145 24 C138 34 132 48 128 60" stroke-width="1.4"/>
+        <path d="M62 68 C52 94 50 122 66 140 C82 156 118 156 134 140 C150 122 148 94 138 68 C124 56 76 56 62 68Z"/>
+        <path d="M88 82 Q100 75 112 82 M92 72 Q100 69 108 72" stroke-width="1.6"/>
+        <ellipse cx="100" cy="125" rx="24" ry="17"/>
+        <path d="M100 128 L100 134 M86 136 Q100 146 114 136"/>
+        <path d="M70 140 C54 162 50 200 60 216 L140 216 C150 200 146 162 130 140"/>
+        <path d="M84 176 L84 214 M116 176 L116 214"/>
+        <path d="M74 214 Q84 206 94 214 M106 214 Q116 206 126 214" stroke-width="1.8"/>
+        <path d="M86 150 L100 157 L86 164Z M114 150 L100 157 L114 164Z" stroke="#8c2340" stroke-width="2"/>
+        <path d="M94 186 Q100 192 106 186" stroke-width="1.4"/>
+      </g>
+      <g fill="#1f3461"><circle cx="82" cy="100" r="7.5"/><circle cx="118" cy="100" r="7.5"/><path d="M90 114 Q100 106 110 114 Q106 123 100 123 Q94 123 90 114Z"/></g>
+      <g fill="#fbf8f1"><circle cx="84.5" cy="97.5" r="2.2"/><circle cx="120.5" cy="97.5" r="2.2"/></g>
+      <path d="M96 140 Q100 148 104 140" fill="#c9566f" stroke="#1f3461" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="glasses" viewBox="0 0 300 230">
+      <g transform="rotate(-38 220 60)">
+        <path d="M200 20 L240 20 L240 110 C240 125 232 130 232 140 L232 170 L208 170 L208 140 C208 130 200 125 200 110Z" fill="#3f5f9a" opacity=".22" filter="url(#wash)"/>
+        <g fill="none" stroke="#1f3461" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+          <path d="M200 20 L240 20 L240 110 C240 125 232 130 232 140 L232 172 L208 172 L208 140 C208 130 200 125 200 110Z"/>
+          <path d="M206 50 L234 50 L234 88 L206 88Z" stroke-width="1.5"/>
+          <path d="M212 60 Q220 56 228 60 M212 70 L228 70 M212 78 L224 78" stroke-width="1.2"/>
+          <path d="M206 172 L234 172 L234 178 L206 178Z" stroke="#8c2340"/>
+        </g>
+      </g>
+      <g transform="rotate(-12 95 120)">
+        <path d="M62 86 C64 112 78 124 96 125 C114 124 128 112 130 86 Q96 94 62 86Z" fill="#8c2340" opacity=".6" filter="url(#wash)"/>
+        <g fill="none" stroke="#1f3461" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+          <path d="M58 44 C54 92 70 126 96 128 C122 126 138 92 134 44"/>
+          <path d="M96 128 L96 196 M70 204 Q96 190 122 204"/>
+          <path d="M66 58 C66 74 70 88 76 96" stroke-width="1.3" opacity=".6"/>
+        </g>
+      </g>
+      <g transform="rotate(10 175 125)">
+        <path d="M144 96 C146 118 158 128 174 129 C190 128 202 118 204 96 Q174 103 144 96Z" fill="#8c2340" opacity=".55" filter="url(#wash)"/>
+        <g fill="none" stroke="#1f3461" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+          <path d="M140 56 C136 100 150 130 174 132 C198 130 212 100 208 56"/>
+          <path d="M174 132 L174 198 M150 206 Q174 193 198 206"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#8c2340" stroke-width="2" stroke-linecap="round" filter="url(#sk)">
+        <path d="M136 28 L136 42 M129 35 L143 35"/><path d="M40 30 L40 40 M35 35 L45 35"/><path d="M262 150 L262 162 M256 156 L268 156"/>
+      </g>
+      <g fill="none" stroke="#1f3461" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)">
+        <circle cx="34" cy="190" r="6"/><circle cx="44" cy="196" r="6"/><circle cx="36" cy="201" r="6"/><circle cx="46" cy="207" r="6"/><path d="M40 184 C42 176 50 174 54 176"/>
+      </g>
+    </symbol>
+    <symbol id="scene" viewBox="0 0 560 250">
+      <use href="#glasses" x="0" y="10" width="300" height="230"/>
+      <use href="#frenchie" x="330" y="34" width="180" height="207"/>
+      <path d="M10 242 C90 234 180 246 280 240 S460 234 550 242" fill="none" stroke="#1f3461" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)"/>
+      <g fill="none" stroke="#8c2340" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)"><path d="M520 70 c8 -10 18 -2 10 6 c-6 6 -14 -2 -6 -8 c10 -6 20 4 14 12"/><path d="M318 40 l0 12 M312 46 l12 0"/></g>
+    </symbol>
+    <symbol id="dd-tasks" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M18 12 h30 v42 h-30z"/><path d="M26 8 h14 v8 h-14z"/><path d="M24 26 l3 3 5-6 M36 27 h7 M24 37 l3 3 5-6 M36 38 h7 M24 47 h3 M36 48 h7"/></g></symbol>
+    <symbol id="dd-venues" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M10 56 h46 M14 56 V30 M52 56 V30 M10 30 h46 L33 12z M24 56 V40 a9 9 0 0 1 18 0 v16"/><path d="M33 12 v-4 M30 18 q3 3 6 0" stroke="#8c2340"/></g></symbol>
+    <symbol id="dd-dates" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M10 16 h46 v40 h-46z M10 26 h46 M22 10 v10 M44 10 v10"/><path d="M33 40 c-3-5-10-3-8 2 c1 3 8 7 8 7 s7-4 8-7 c2-5-5-7-8-2z" stroke="#8c2340"/></g></symbol>
+    <symbol id="dd-budget" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><ellipse cx="33" cy="48" rx="18" ry="6"/><path d="M15 48 v-8 M51 48 v-8"/><ellipse cx="33" cy="40" rx="18" ry="6"/><path d="M15 40 v-8 M51 40 v-8"/><ellipse cx="33" cy="32" rx="18" ry="6"/><path d="M33 6 v16 M37 10 h-6 a3 3 0 0 0 0 6 h4 a3 3 0 0 1 0 6 h-6" stroke="#8c2340"/></g></symbol>
+    <symbol id="dd-calc" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M16 8 h34 v50 h-34z M21 14 h24 v10 h-24z"/><path d="M23 32 h2 M32 32 h2 M41 32 h2 M23 41 h2 M32 41 h2 M41 41 h2 M23 50 h2 M32 50 h2 M41 50 h2" stroke-width="3"/></g></symbol>
+    <symbol id="dd-ideas" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M33 10 a14 14 0 0 0-8 25 c2 2 3 4 3 7 h10 c0-3 1-5 3-7 a14 14 0 0 0-8-25z M28 48 h10 M29 54 h8"/><path d="M33 3 v3 M14 12 l2 2 M52 12 l-2 2 M8 28 h3 M55 28 h3" stroke="#8c2340"/></g></symbol>
+    <symbol id="dd-guests" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M8 20 h50 v34 h-50z M8 20 l25 20 l25-20"/><path d="M33 33 c-3-5-10-3-8 2 c1 3 8 7 8 7 s7-4 8-7 c2-5-5-7-8-2z" stroke="#8c2340" transform="translate(0 -24)"/></g></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Sections"><div class="nav-in">
+  <a class="mono" href="#top" id="mono">Z <b>&amp;</b> P</a>
+  <div class="links" id="links"></div>
+  <button class="icon-btn gear" type="button" data-act="prefs" aria-label="Our details and settings" title="Our details and settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12l2-1-1-3-2 .3-1.3-1.3.3-2-3-1-1 2h-2L9 3 6 4l.3 2L5 7.3 3 7 2 10l2 1v2l-2 1 1 3 2-.3L6.3 18 6 20l3 1 1-2h2l1 2 3-1-.3-2 1.3-1.3 2 .3 1-3-2-1z"/></svg></button>
+</div></nav>
+
+<div id="page"></div>
+
+<footer class="wrap">
+  <svg class="ribbon" aria-hidden="true"><use href="#ribbon"/></svg>
+  <svg class="dog" viewBox="0 0 200 230" role="img" aria-label="Our French bulldog"><use href="#frenchie"/></svg>
+  <div class="hand">Planned with love, and a little wine.</div>
+</footer>
+
+<button class="music" id="music" type="button" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="note"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></svg>
+  <span id="music-label">Salim</span>
+</button>
+<audio id="audio" loop preload="none"></audio>
+<div id="modal-root"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<!--STORE-->
+<script type="module">
+/* =====================================================================
+   STORE ADAPTER
+   The UI only talks to `store`. On the real site, store-firebase.js sets
+   window.__storeFactory (Firebase: Google login + Firestore). Without it
+   (preview on claude.ai) the page's own database is used.
+   ===================================================================== */
+const COLLS = ["tasks","vendors","dates","budget","ideas","guests","scen"];
+function claudeStore(){
+  let db=null, assets=null, downloads=null;
+  return {
+    name:"claude", staticSong:null,
+    async init(){
+      if (!window.claude || !window.claude.use) return {ok:false, note:"This is a preview. Saving works on the real site."};
+      const [d,u,a,dl] = await Promise.all([claude.use("db"), claude.use("user"), claude.use("assets"), claude.use("downloads")]);
+      db=d; assets=a; downloads=dl;
+      if (!db) return {ok:false, note:"Your data can't be reached right now."};
+      let canWrite = true; if (u){ try { if ((await u.can("data.write"))===false) canWrite=false; } catch {} }
+      return {ok:true, canWrite, canUpload:!!assets, canSong:!!assets, canDownload:!!downloads};
+    },
+    watch(coll, cb, err){ return db.collection(coll).onSnapshot(s => cb(s.docs.map(d=>({...d.data(), id:d.id})), s.metadata.fromCache), err); },
+    watchSettings(cb, err){ return db.doc("settings/main").onSnapshot(s => cb(s.exists ? {...s.data()} : {}, s.metadata.fromCache), err); },
+    add(coll, data){ return db.collection(coll).add(data); },
+    put(coll, id, data){ return db.doc(coll+"/"+id).set(data); },
+    remove(coll, id){ return db.doc(coll+"/"+id).delete(); },
+    putSettings(data){ return db.doc("settings/main").set(data); },
+    async uploadImage(file){ return (await assets.upload(file)).id; },
+    async uploadAudio(file){ return (await assets.upload(file)).id; },
+    async unupload(id){ try { await assets.delete(id); } catch {} },
+    blobUrl(id){ return /^(data:|https:|\.?\/)/.test(id) ? id : "/_blob/" + encodeURIComponent(id); },
+    download(filename, data){ return downloads.save({filename, data}); }
+  };
+}
+const store = window.__storeFactory ? window.__storeFactory() : claudeStore();
+
+/* ============================== app ============================== */
+const SECTIONS = [["todo","To-do"],["venues","Venues"],["dates","Dates"],["budget","Budget"],["calculator","Per guest"],["ideas","Ideas"],["guests","Guests"]];
+const VENDOR_TYPES = ["Venue","Photographer","Videographer","DJ / Band","Officiant","Dress","Suit","Hair & makeup","Flowers & decor","Catering","Bar & wine","Invitations","Transport","Other"];
+const VENDOR_STATUS = ["To contact","Meeting set","Met them","Shortlist","Booked","Not for us"];
+const TASK_CATS = ["General","Venue","Vendors","Guests","Money","Outfits","Ceremony","Honeymoon"];
+const BUDGET_CATS = ["Venue & catering","Photo & video","Music","Outfits & beauty","Flowers & decor","Ceremony","Invitations","Rings","Transport","Other"];
+const IDEA_CATS = ["Decor","Music","Food & drinks","Outfits","Ceremony","Guest gifts","Other"];
+const REACTIONS = ["","Love it","Not sure","Not for me"];
+const GUEST_GROUPS = ["Family","Friends","Work","School / Army","Other"];
+const GUEST_STATUS = ["Coming","Maybe","Not coming"];
+const SWATCH = ["#1f3461","#8c2340","#3f7f9e","#b5651d","#5b7d3a","#7a5aa6","#c2477a","#2f6b4f"];
+
+const S = { settings:{}, tasks:[], vendors:[], dates:[], budget:[], ideas:[], guests:[], scen:[] };
+const cap = { ok:false, canWrite:true, canUpload:false, canSong:false, canDownload:false, needLogin:false, email:"" };
+let note = "";
+const ui = { taskFilter:"open", taskWho:"", vType:"", vStatus:"", gq:"", gSide:"", calY:null, calM:null, sel:null };
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const money = n => (n==null || !isFinite(n)) ? "—" : (n<0?"-":"") + "₪" + Math.abs(Math.round(n)).toLocaleString("en-US");
+const signed = n => (n>0?"+":"") + money(n);
+const pct = n => isFinite(n) ? Math.round(n) + "%" : "—";
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayIso = () => iso(new Date());
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const nice = s => { if(!s) return ""; const [y,m,d] = String(s).slice(0,10).split("-").map(Number); return y&&m&&d ? `${d} ${MONTHS[m-1]} ${y}` : esc(s); };
+const niceT = s => { if(!s) return ""; const t = String(s).slice(11,16); return nice(s) + (t ? ", " + t : ""); };
+const longDate = s => { try { return new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(s+"T12:00:00")); } catch { return nice(s); } };
+const hebDate = s => { try { return new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(new Date(s+"T12:00:00")); } catch { return ""; } };
+const safeUrl = u => /^https:\/\//i.test(String(u||"")) ? String(u) : "";
+const name1 = () => S.settings.name1 || "Ziv";
+const name2 = () => S.settings.name2 || "Partner";
+const whoLabel = w => w==="a" ? name1() : w==="b" ? name2() : w==="both" ? "Both" : "";
+const vendorById = id => S.vendors.find(v => v.id === id);
+const vColor = id => { let h=0; for (const c of String(id)) h = (h*31 + c.charCodeAt(0))>>>0; return SWATCH[h % SWATCH.length]; };
+const stars = n => n ? "★".repeat(n) + "☆".repeat(5-n) : "";
+const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON_EDIT = icon("M4 20h4L19 9l-4-4L4 16zM14 6l4 4");
+const ICON_DEL = icon("M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13");
+const ribbon = () => `<svg class="ribbon" viewBox="0 0 320 26" aria-hidden="true"><use href="#ribbon"/></svg>`;
+const totalBudget = () => num(S.settings.totalBudget);
+const guestTotals = () => { let sure=0, maybe=0, no=0; for (const g of S.guests){ const c = num(g.count)||1; if(g.status==="Not coming") no+=c; else if(g.status==="Maybe") maybe+=c; else sure+=c; } return {sure,maybe,no}; };
+const guestBase = () => { const t = guestTotals(); return (t.sure + t.maybe) || num(S.settings.guestEstimate) || 0; };
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>t.hidden=true,2600); }
+const canW = () => cap.ok && cap.canWrite;
+const dogEmpty = (text, coll, btn) => `<div class="empty"><svg viewBox="0 0 200 230" role="img" aria-label="French bulldog"><use href="#frenchie"/></svg><div class="hand">${esc(text)}</div>${coll && canW() ? `<button class="btn sm" data-act="add" data-c="${coll}">${esc(btn)}</button>` : ""}</div>`;
+
+/* ---------- forms ---------- */
+const SCHEMAS = {
+  tasks:{title:"a task", fields:[
+    {k:"title",l:"What needs doing",t:"text",req:1},
+    {k:"due",l:"Due by",t:"date",half:1},
+    {k:"who",l:"Who's on it",t:"who3",half:1},
+    {k:"category",l:"Category",t:"select",o:TASK_CATS,half:1},
+    {k:"notes",l:"Notes",t:"textarea"}]},
+  vendors:{title:"a venue or vendor", fields:[
+    {k:"name",l:"Name",t:"text",req:1},
+    {k:"type",l:"Type",t:"select",o:VENDOR_TYPES,half:1},
+    {k:"status",l:"Status",t:"select",o:VENDOR_STATUS,half:1},
+    {k:"contact",l:"Contact person",t:"text",half:1},
+    {k:"phone",l:"Phone",t:"tel",half:1},
+    {k:"location",l:"Location",t:"text",half:1},
+    {k:"meeting",l:"Meeting",t:"datetime-local",half:1},
+    {k:"link",l:"Website / Instagram",t:"url"},
+    {k:"pricePerPlate",l:"Price per plate (₪)",t:"number",half:1},
+    {k:"priceTotal",l:"Total quote (₪)",t:"number",half:1},
+    {k:"capacity",l:"Max guests",t:"number",half:1},
+    {k:"rating1",l:"rating",t:"stars",who:"a",half:1},
+    {k:"rating2",l:"rating",t:"stars",who:"b",half:1},
+    {k:"pros",l:"What we liked",t:"textarea"},
+    {k:"cons",l:"What we didn't",t:"textarea"},
+    {k:"notes",l:"Notes",t:"textarea"}]},
+  dates:{title:"an available date", fields:[
+    {k:"vendorId",l:"Venue",t:"vendor",req:1},
+    {k:"date",l:"Date",t:"date",req:1,half:1},
+    {k:"price",l:"Price per plate that day (₪)",t:"number",half:1},
+    {k:"note",l:"Note",t:"text"}]},
+  budget:{title:"a budget item", fields:[
+    {k:"name",l:"Item",t:"text",req:1},
+    {k:"category",l:"Category",t:"select",o:BUDGET_CATS,half:1},
+    {k:"vendorId",l:"Vendor",t:"vendor",half:1},
+    {k:"planned",l:"Planned (₪)",t:"number",half:1},
+    {k:"actual",l:"Actual cost (₪)",t:"number",half:1},
+    {k:"paid",l:"Paid so far (₪)",t:"number",half:1},
+    {k:"dueDate",l:"Next payment due",t:"date",half:1},
+    {k:"notes",l:"Notes",t:"textarea"}]},
+  ideas:{title:"an idea", fields:[
+    {k:"who",l:"Whose idea",t:"who2",half:1},
+    {k:"category",l:"Category",t:"select",o:IDEA_CATS,half:1},
+    {k:"text",l:"The idea",t:"textarea",req:1},
+    {k:"link",l:"Link (Pinterest, Instagram…)",t:"url"},
+    {k:"image",l:"Picture",t:"image"}]},
+  guests:{title:"a guest", fields:[
+    {k:"name",l:"Name",t:"text",req:1},
+    {k:"phone",l:"Phone",t:"tel",half:1},
+    {k:"side",l:"Side",t:"side",half:1},
+    {k:"group",l:"Group",t:"select",o:GUEST_GROUPS,half:1},
+    {k:"count",l:"How many (incl. +1s)",t:"number",def:1,half:1},
+    {k:"status",l:"Status",t:"select",o:GUEST_STATUS,half:1},
+    {k:"notes",l:"Notes",t:"text"}]}
+};
+function fieldHtml(f, val){
+  const id = "f_"+f.k, v = val ?? f.def ?? "";
+  const lab = f.t==="stars" ? `${whoLabel(f.who)}'s ${f.l}` : f.l;
+  const opt = (value, text, cur) => `<option value="${esc(value)}"${String(cur)===String(value)?" selected":""}>${esc(text)}</option>`;
+  let input;
+  switch(f.t){
+    case "textarea": input = `<textarea id="${id}">${esc(v)}</textarea>`; break;
+    case "select": input = `<select id="${id}">${f.o.map(o=>opt(o,o||"—",v)).join("")}</select>`; break;
+    case "who3": input = `<select id="${id}">${opt("","—",v)}${opt("a",name1(),v)}${opt("b",name2(),v)}${opt("both","Both",v)}</select>`; break;
+    case "who2": input = `<select id="${id}">${opt("a",name1(),v)}${opt("b",name2(),v)}</select>`; break;
+    case "side": input = `<select id="${id}">${opt("a",name1()+"'s side",v)}${opt("b",name2()+"'s side",v)}${opt("both","Both",v)}</select>`; break;
+    case "stars": input = `<select id="${id}">${opt("","—",v)}${[1,2,3,4,5].map(n=>opt(n,stars(n),v)).join("")}</select>`; break;
+    case "vendor": {
+      const vs = [...S.vendors].sort((a,b)=>(a.type==="Venue"?0:1)-(b.type==="Venue"?0:1) || String(a.name).localeCompare(b.name));
+      input = vs.length ? `<select id="${id}">${f.req?"":opt("","—",v)}${vs.map(x=>opt(x.id,x.name,v)).join("")}</select>`
+                        : `<div class="muted">No venues yet. Add one in the Venues section first.</div><input type="hidden" id="${id}" value="">`;
+      break; }
+    case "image": input = cap.canUpload ? `<input type="file" id="${id}" accept="image/*">${v?`<span class="muted">There's a picture already. Choosing a new file replaces it.</span>`:""}` : `<span class="muted">Picture uploads aren't available here.</span>`; break;
+    default: input = `<input type="${f.t}" id="${id}" value="${esc(v)}"${f.t==="number"?' inputmode="decimal" step="any"':""}${f.t==="url"?' placeholder="https://"':""}${f.req?" required":""}>`;
+  }
+  return `<label class="f" for="${id}">${esc(lab)}${f.req?' <span class="muted">*</span>':""}${input}</label>`;
+}
+function openForm(coll, id, preset){
+  if (!canW()) return toast(cap.needLogin ? "Sign in first" : cap.ok ? "You can view this page but not edit it." : note || "Saving isn't available here.");
+  const sch = SCHEMAS[coll]; const cur = id ? (S[coll].find(x=>x.id===id) || {}) : (preset || {});
+  let body = "", buf = [];
+  const flush = () => { if (buf.length){ body += `<div class="grid2">${buf.join("")}</div>`; buf=[]; } };
+  for (const f of sch.fields){ const h = fieldHtml(f, cur[f.k]); if (f.half) buf.push(h); else { flush(); body += h; } }
+  flush();
+  openSheet(`<form id="form" data-c="${coll}" data-id="${esc(id||"")}" novalidate>
+      <h2>${id?"Edit ":"Add "}${esc(sch.title)}</h2>${body}
+      <div class="foot"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div></form>`);
+}
+function openSheet(inner, focus=true){
+  $("#modal-root").innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
+  if (focus){ const first = $("#modal-root input:not([type=hidden]):not([type=file]), #modal-root textarea, #modal-root select"); first && first.focus(); }
+}
+function closeModal(){ $("#modal-root").innerHTML = ""; }
+async function submitForm(form){
+  const coll = form.dataset.c, id = form.dataset.id, sch = SCHEMAS[coll];
+  const out = {};
+  for (const f of sch.fields){
+    if (f.t==="image") continue;
+    const el = form.querySelector("#f_"+f.k); if (!el) continue;
+    let v = el.value.trim();
+    if (f.t==="number" || f.t==="stars") v = v==="" ? null : num(v);
+    if (f.req && (v===""||v==null)){ el.focus(); toast("Please fill in: "+f.l); return; }
+    out[f.k] = v;
+  }
+  if (out.link && !safeUrl(out.link)) { toast("Links need to start with https://"); return; }
+  const btn = form.querySelector("[type=submit]"); btn.disabled = true;
+  try {
+    const imgEl = form.querySelector("#f_image");
+    if (imgEl && imgEl.files && imgEl.files[0]) out.image = await store.uploadImage(imgEl.files[0]);
+    await save(coll, id, out);
+    closeModal(); toast("Saved");
+  } catch(e){ btn.disabled=false; toast(errMsg(e)); }
+}
+function errMsg(e){
+  const c = e && e.code;
+  if (c==="quota_exceeded" || c==="resource-exhausted") return "Storage is full. Delete a few old items and try again.";
+  if (c==="invalid_argument" || c==="permission-denied"){ cap.canWrite=false; render(); return "You don't have permission to save here."; }
+  return "That didn't save. Try again in a moment.";
+}
+async function save(coll, id, data){
+  if (id){ const prev = S[coll].find(x=>x.id===id) || {}; const body = {...prev, ...data}; delete body.id; await store.put(coll, id, body); }
+  else await store.add(coll, {...data, createdAt: Date.now()});
+}
+async function patch(coll, id, data){ const prev = S[coll].find(x=>x.id===id); if (!prev) return; const body={...prev,...data}; delete body.id; await store.put(coll, id, body); }
+async function saveSettings(data){ await store.putSettings({...S.settings, ...data}); }
+
+/* ---------- boot & render ---------- */
+let queued=false;
+function scheduleRender(){ if (queued) return; queued=true; requestAnimationFrame(()=>{ queued=false; render(); }); }
+async function boot(){
+  render();
+  let r; try { r = await store.init(); } catch { r = {ok:false, note:"Couldn't connect. Check the internet connection and reload."}; }
+  Object.assign(cap, r); note = r.note || "";
+  if (!r.ok){ render(); return; }
+  let pending = COLLS.length + 1, loaded=false;
+  const timer = setTimeout(()=>{ if(!loaded){ note="Still loading your data. If this keeps up, check the connection."; render(); } }, 10000);
+  const done = () => { if (--pending<=0 && !loaded){ loaded=true; if (note.startsWith("Still")) note=""; clearTimeout(timer); scheduleRender(); } };
+  for (const c of COLLS){ let first=true;
+    store.watch(c, (rows, fromCache) => { S[c]=rows; if(first && !fromCache){first=false;done();} scheduleRender(); }, () => { if(first){first=false;done();} }); }
+  let firstS=true;
+  store.watchSettings((s, fromCache) => { S.settings=s; if(firstS && !fromCache){firstS=false;done();} setupMusic(); scheduleRender(); }, () => { if(firstS){firstS=false;done();} });
+  setupMusic();
+}
+function render(){
+  const a = document.activeElement; const keepId = a && a.id && a.closest && a.closest("#page") ? a.id : null; const caret = keepId ? a.selectionStart : null;
+  $("#mono").innerHTML = `${esc(name1()[0]||"")} <b>&amp;</b> ${esc(name2()[0]||"")}`;
+  $("#links").innerHTML = SECTIONS.map(([k,l]) => `<a href="#${k}" data-sec="${k}">${l}</a>`).join("");
+  let banner = "";
+  if (cap.needLogin) banner = `<div class="banner">${esc(note || "Sign in to open our plan.")}<br><button class="btn" data-act="login">Sign in with Google</button></div>`;
+  else if (note) banner = `<div class="banner">${esc(note)}${cap.signedIn?`<br><button class="btn ghost sm" data-act="logout">Switch account</button>`:""}</div>`;
+  else if (cap.ok && !cap.canWrite) banner = `<div class="banner">You can look around, but you can't make changes.</div>`;
+  $("#page").innerHTML = banner + hero() + secTodo() + secVenues() + secDates() + secBudget() + secCalc() + secIdeas() + secGuests();
+  calcUpdate(); spy();
+  if (keepId){ const el = document.getElementById(keepId); if (el){ el.focus({preventScroll:true}); try{ if(caret!=null) el.setSelectionRange(caret,caret); }catch{} } }
+}
+function secHead(id, title, eyebrow, doodle, coll, btn){
+  return `<section class="sec wrap" id="${id}"><div class="sec-head">${ribbon()}<svg class="doodle" viewBox="0 0 66 66" aria-hidden="true"><use href="#dd-${doodle}"/></svg><h2>${title}</h2><div class="eyebrow">${eyebrow}</div>${coll && canW() ? `<div class="add"><button class="btn sm" data-act="add" data-c="${coll}">+ ${btn}</button></div>`:""}</div>`;
+}
+function rowActions(c, id){ return canW() ? `<div class="actions"><button class="icon-btn" title="Edit" aria-label="Edit" data-act="edit" data-c="${c}" data-id="${esc(id)}">${ICON_EDIT}</button><button class="icon-btn" title="Delete" aria-label="Delete" data-act="del" data-c="${c}" data-id="${esc(id)}">${ICON_DEL}</button></div>` : ""; }
+
+function hero(){
+  const wd = S.settings.weddingDate;
+  let when = `<div class="when muted">The date: <span class="hand">still choosing</span></div>`, count = "";
+  if (wd){ const ms = new Date(wd+"T19:00:00") - new Date(); const d = Math.max(0, Math.floor(ms/864e5)), h = Math.max(0, Math.floor(ms/36e5)%24), m = Math.max(0, Math.floor(ms/6e4)%60);
+    when = `<div class="when">${esc(longDate(wd))}</div><div class="muted" style="font-size:.88rem">${esc(hebDate(wd))}</div>`;
+    count = ms>0 ? `<div class="eyebrow" style="margin-top:16px">Counting days</div><div class="count" id="count"><div><b>${d}</b><span>days</span></div><div><b>${pad(h)}</b><span>hours</span></div><div><b>${pad(m)}</b><span>mins</span></div></div>` : `<div class="hand" style="font-size:1.8rem;margin-top:10px">Mazal tov!</div>`; }
+  const bg = S.settings.bgImages || [];
+  const art = bg.length ? `<img class="hero-photo" id="hero-photo" src="${esc(store.blobUrl(bg[0]))}" alt="">` : `<svg class="hero-art" viewBox="0 0 560 250" role="img" aria-label="Two glasses of red wine, a bottle and our French bulldog"><use href="#scene"/></svg>`;
+  const g = guestTotals(); const open = S.tasks.filter(t=>!t.done).length;
+  const actual = S.budget.reduce((s,b)=>s+num(b.actual),0), tb = totalBudget();
+  const venues = S.vendors.filter(v=>v.type==="Venue" && v.status!=="Not for us").length;
+  return `<header class="hero wrap" id="top">
+    <div class="eyebrow">We're planning our wedding</div>
+    <h1 class="names">${esc(name1())} <b>&amp;</b> ${esc(name2())}</h1>
+    ${art}${when}${count}
+    ${canW()?`<div class="quick"><button class="btn" data-act="add" data-c="tasks">+ Task</button><button class="btn ghost" data-act="add" data-c="vendors">+ Venue / vendor</button><button class="btn ghost" data-act="add" data-c="ideas">+ Idea</button><button class="btn ghost" data-act="prefs">Our details</button></div>`:""}
+    <div class="glance">
+      <a href="#todo"><b>${open}</b><span>tasks open</span></a>
+      <a href="#venues"><b>${venues}</b><span>venues in the running</span></a>
+      <a href="#budget"><b>${tb ? pct(actual/tb*100) : money(actual)}</b><span>${tb ? "of budget used" : "spent so far"}</span></a>
+      <a href="#guests"><b>${g.sure+g.maybe}</b><span>guests</span></a>
+    </div>
+  </header>`;
+}
+
+function byDue(a,b){ return (a.due?0:1)-(b.due?0:1) || String(a.due||"").localeCompare(b.due||"") || (a.createdAt||0)-(b.createdAt||0); }
+function taskItem(t){
+  const late = !t.done && t.due && t.due < todayIso();
+  return `<div class="item${t.done?" done":""}"><input type="checkbox" class="check" aria-label="Done" data-act="toggle" data-id="${esc(t.id)}"${t.done?" checked":""}${canW()?"":" disabled"}>
+    <div class="grow"><div class="t">${esc(t.title)}</div><div class="meta">${t.due?`<span class="${late?"late":""}">${late?"Overdue · ":"By "}${nice(t.due)}</span>`:""}${t.who?`<span class="chip ink">${esc(whoLabel(t.who))}</span>`:""}${t.category?`<span class="chip soft">${esc(t.category)}</span>`:""}</div>${t.notes?`<div class="muted" style="white-space:pre-wrap;font-size:.9rem">${esc(t.notes)}</div>`:""}</div>${rowActions("tasks",t.id)}</div>`;
+}
+function secTodo(){
+  let list = [...S.tasks];
+  if (ui.taskFilter==="open") list = list.filter(t=>!t.done); else if (ui.taskFilter==="done") list = list.filter(t=>t.done);
+  if (ui.taskWho) list = list.filter(t=>t.who===ui.taskWho || (ui.taskWho!=="both" && t.who==="both"));
+  list.sort((a,b)=>(a.done?1:0)-(b.done?1:0) || byDue(a,b));
+  const doneN = S.tasks.filter(t=>t.done).length;
+  const seg = (v,l) => `<button type="button" data-act="tf" data-v="${v}" aria-pressed="${ui.taskFilter===v}">${l}</button>`;
+  return secHead("todo","Things to do","The to-do list","tasks","tasks","Task") + (S.tasks.length ? `
+    <div class="toolbar"><div class="seg">${seg("open","Open")}${seg("done","Done")}${seg("all","All")}</div>
+    <select id="tw" aria-label="Who's on it"><option value="">Everyone</option><option value="a"${ui.taskWho==="a"?" selected":""}>${esc(name1())}</option><option value="b"${ui.taskWho==="b"?" selected":""}>${esc(name2())}</option><option value="both"${ui.taskWho==="both"?" selected":""}>Both</option></select></div>
+    <div class="frame"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="muted num" style="font-size:.88rem">${doneN} of ${S.tasks.length} done</span><div class="bar" style="flex:0 1 200px"><i style="width:${doneN/S.tasks.length*100}%"></i></div></div>
+    <div class="list">${list.map(taskItem).join("") || `<div class="hand" style="text-align:center">Nothing here. Pour a glass.</div>`}</div></div></section>`
+  : `<div class="frame">${dogEmpty("No tasks yet. What's the very first thing to do?","tasks","+ First task")}</div></section>`);
+}
+
+function vendorCard(v){
+  const st = v.status || "";
+  const cls = st==="Booked" ? "good" : st==="Not for us" ? "soft" : st==="Shortlist" ? "wine" : "ink";
+  const ds = S.dates.filter(d=>d.vendorId===v.id && d.date>=todayIso()).sort((a,b)=>a.date.localeCompare(b.date));
+  const link = safeUrl(v.link);
+  return `<div class="frame soft"${st==="Not for us"?' style="opacity:.6"':""}>
+    <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0"><div class="script" style="font-size:2rem;line-height:1.1;overflow-wrap:anywhere">${esc(v.name)}</div><div class="row" style="gap:6px;margin-top:2px">${v.type?`<span class="chip soft">${esc(v.type)}</span>`:""}${st?`<span class="chip ${cls}">${esc(st)}</span>`:""}</div></div>${rowActions("vendors",v.id)}</div>
+    <div style="display:flex;flex-direction:column;gap:3px;margin-top:10px;font-size:.93rem">
+      ${v.meeting?`<div><b>Meeting:</b> ${niceT(v.meeting)}</div>`:""}
+      ${v.contact||v.phone?`<div>${esc(v.contact)} ${v.phone?`<a class="phone" href="tel:${esc(String(v.phone).replace(/[^\d+]/g,""))}">${esc(v.phone)}</a>`:""}</div>`:""}
+      ${v.location?`<div class="muted">${esc(v.location)}</div>`:""}
+      ${v.pricePerPlate||v.priceTotal||v.capacity?`<div class="num">${[v.pricePerPlate?money(v.pricePerPlate)+" / plate":"", v.priceTotal?"Quote "+money(v.priceTotal):"", v.capacity?"Up to "+esc(v.capacity):""].filter(Boolean).join(" · ")}</div>`:""}
+      ${v.rating1||v.rating2?`<div class="row" style="gap:14px">${v.rating1?`<span>${esc(name1())} <span class="stars">${stars(v.rating1)}</span></span>`:""}${v.rating2?`<span>${esc(name2())} <span class="stars">${stars(v.rating2)}</span></span>`:""}</div>`:""}
+      ${v.pros?`<div><b style="color:var(--good)">+</b> ${esc(v.pros)}</div>`:""}
+      ${v.cons?`<div><b style="color:var(--wine)">−</b> ${esc(v.cons)}</div>`:""}
+      ${v.notes?`<div class="muted" style="white-space:pre-wrap">${esc(v.notes)}</div>`:""}
+      ${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Website / Instagram</a>`:""}
+      ${v.type==="Venue"?`<div style="margin-top:4px"><b>Free dates:</b> ${ds.length?ds.slice(0,6).map(d=>`<span class="chip ink" style="margin:2px">${nice(d.date)}</span>`).join("")+(ds.length>6?` <span class="muted">+${ds.length-6} more</span>`:""):`<span class="muted">none yet</span>`} ${canW()?`<button class="btn ghost sm" data-act="add-date" data-v="${esc(v.id)}">+ Date</button>`:""}</div>`:""}
+    </div></div>`;
+}
+function secVenues(){
+  let list = [...S.vendors];
+  if (ui.vType) list = list.filter(v=>v.type===ui.vType);
+  if (ui.vStatus) list = list.filter(v=>v.status===ui.vStatus);
+  const ord = s => { const i = VENDOR_STATUS.indexOf(s); return i<0?99:[4,3,2,1,0,5][i]; };
+  list.sort((a,b)=>ord(a.status)-ord(b.status) || (b.createdAt||0)-(a.createdAt||0));
+  const venues = S.vendors.filter(v=>v.type==="Venue");
+  const cmp = venues.length>=2 ? `<h3 class="script" style="font-size:2.2rem;text-align:center;margin:30px 0 10px">Venues side by side</h3><div class="tbl-wrap"><table><thead><tr><th>Venue</th><th>Status</th><th class="r">Per plate</th><th class="r">Quote</th><th class="r">Max</th><th>${esc(name1())}</th><th>${esc(name2())}</th><th class="r">Free dates</th></tr></thead><tbody>
+    ${venues.map(v=>`<tr><td><b>${esc(v.name)}</b></td><td>${esc(v.status||"")}</td><td class="r">${v.pricePerPlate?money(v.pricePerPlate):"—"}</td><td class="r">${v.priceTotal?money(v.priceTotal):"—"}</td><td class="r">${esc(v.capacity||"—")}</td><td class="stars">${stars(v.rating1)||"—"}</td><td class="stars">${stars(v.rating2)||"—"}</td><td class="r">${S.dates.filter(d=>d.vendorId===v.id&&d.date>=todayIso()).length}</td></tr>`).join("")}
+    </tbody></table></div>` : "";
+  return secHead("venues","Venues & people to meet","Places we've seen, vendors to talk to","venues","vendors","Venue / vendor") + (S.vendors.length ? `
+    <div class="toolbar"><select id="vt" aria-label="Type"><option value="">All types</option>${VENDOR_TYPES.map(t=>`<option${ui.vType===t?" selected":""}>${esc(t)}</option>`).join("")}</select>
+    <select id="vs" aria-label="Status"><option value="">Any status</option>${VENDOR_STATUS.map(t=>`<option${ui.vStatus===t?" selected":""}>${esc(t)}</option>`).join("")}</select></div>
+    <div class="cards">${list.map(vendorCard).join("") || `<div class="hand">Nothing matches those filters.</div>`}</div>${cmp}</section>`
+  : `<div class="frame">${dogEmpty("We haven't seen any places yet. Shall we add the first one?","vendors","+ Venue / vendor")}</div></section>`);
+}
+
+function secDates(){
+  const now = new Date(); if (ui.calY==null){ ui.calY = now.getFullYear(); ui.calM = now.getMonth(); }
+  const y = ui.calY, m = ui.calM; const first = new Date(y,m,1); const start = new Date(y,m,1-first.getDay());
+  const monthName = new Intl.DateTimeFormat("en-GB",{month:"long",year:"numeric"}).format(first);
+  const byDay = {}; for (const d of S.dates) (byDay[d.date] ||= []).push(d);
+  const meetDay = {}; for (const v of S.vendors) if (v.meeting) (meetDay[String(v.meeting).slice(0,10)] ||= []).push(v);
+  const tday = todayIso(), wd = S.settings.weddingDate;
+  const weeks = Math.ceil((first.getDay() + new Date(y,m+1,0).getDate())/7);
+  let cells = ["S","M","T","W","T","F","S"].map(d=>`<div class="dn">${d}</div>`).join("");
+  for (let i=0;i<weeks*7;i++){
+    const d = new Date(start); d.setDate(start.getDate()+i); const k = iso(d);
+    const av = byDay[k]||[], mt = meetDay[k]||[];
+    const cls = ["day", d.getMonth()!==m?"out":"", k===tday?"today":"", k===ui.sel?"sel":"", k===wd?"wed":""].filter(Boolean).join(" ");
+    cells += `<button type="button" class="${cls}" data-act="day" data-v="${k}" aria-label="${nice(k)}${av.length?`, ${av.length} venues free`:""}${mt.length?`, ${mt.length} meetings`:""}"><span class="d">${d.getDate()}</span><span class="dots">${av.map(a=>`<i class="dot" style="background:${vColor(a.vendorId)}"></i>`).join("")}${mt.map(()=>`<i class="mt"></i>`).join("")}</span></button>`;
+  }
+  const used = [...new Set(S.dates.map(d=>d.vendorId))].map(vendorById).filter(Boolean);
+  let detail = "";
+  if (ui.sel){
+    const av = byDay[ui.sel]||[], mt = meetDay[ui.sel]||[];
+    detail = `<div class="frame soft" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><div class="script" style="font-size:1.9rem;line-height:1.1">${esc(longDate(ui.sel))}</div><div class="muted" style="font-size:.86rem">${esc(hebDate(ui.sel))}</div></div>${canW()?`<button class="btn sm" data-act="add-date" data-d="${ui.sel}">+ A venue is free</button>`:""}</div>
+      <div class="list" style="margin-top:8px">${av.map(a=>{ const v=vendorById(a.vendorId); return `<div class="item"><i style="flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:${vColor(a.vendorId)}"></i><div class="grow"><div class="t">${esc(v?v.name:"Deleted venue")}</div><div class="meta">${a.price?`<span>${money(a.price)} / plate</span>`:""}${a.note?`<span>${esc(a.note)}</span>`:""}</div></div>${rowActions("dates",a.id)}</div>`; }).join("")}
+      ${mt.map(v=>`<div class="item"><i style="flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--wine);margin-top:8px"></i><div class="grow"><div class="t">Meeting: ${esc(v.name)}</div><div class="meta">${esc(String(v.meeting).slice(11,16))}</div></div></div>`).join("")}
+      ${!av.length && !mt.length ? `<div class="muted">Nothing on this day yet.</div>`:""}</div>
+      ${canW() && wd!==ui.sel ? `<div style="margin-top:8px"><button class="btn ghost sm" data-act="set-wed" data-v="${ui.sel}">This is the one: set as our wedding date</button></div>`:""}</div>`;
+  }
+  return secHead("dates","Save the dates","Which venue is free when","dates","dates","Free date") + `
+  <div class="frame double cal-frame">
+    <div class="cal-head"><button class="btn ghost sm" data-act="cal" data-v="-1" aria-label="Previous month">←</button><h3>${esc(monthName)}</h3><button class="btn ghost sm" data-act="cal" data-v="1" aria-label="Next month">→</button></div>
+    <div class="cal">${cells}</div>
+    <div class="legend">${used.map(v=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${vColor(v.id)}"></i>${esc(v.name)}</span>`).join("")}<span><i style="display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:var(--wine)"></i>Meeting</span>${wd?`<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--wine)"></i>Our day</span>`:""}</div>
+  </div>
+  <div class="cal-frame">${detail || `<div class="hand" style="text-align:center;margin-top:12px">Tap a day to see who's free, or to add a free date.</div>`}</div></section>`;
+}
+
+function secBudget(){
+  const rows = [...S.budget].sort((a,b)=>BUDGET_CATS.indexOf(a.category)-BUDGET_CATS.indexOf(b.category) || String(a.name).localeCompare(b.name));
+  const P = rows.reduce((s,b)=>s+num(b.planned),0), A = rows.reduce((s,b)=>s+num(b.actual),0), PD = rows.reduce((s,b)=>s+num(b.paid),0);
+  const tb = totalBudget();
+  const cats = BUDGET_CATS.map(c=>({c, p:rows.filter(r=>r.category===c).reduce((s,b)=>s+num(b.planned),0), a:rows.filter(r=>r.category===c).reduce((s,b)=>s+num(b.actual),0)})).filter(x=>x.p||x.a);
+  const max = Math.max(1,...cats.map(x=>Math.max(x.p,x.a)));
+  const upcoming = rows.filter(r=>r.dueDate && num(r.actual||r.planned)-num(r.paid)>0).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  return secHead("budget","The budget","What we planned and what it really costs","budget","budget","Budget item") + `
+  <div class="stats">
+    <div class="stat"><div class="k">Total budget</div><div class="v">${tb?money(tb):"—"}</div>${canW()?`<button class="btn ghost sm" data-act="prefs">${tb?"Change":"Set it"}</button>`:""}</div>
+    <div class="stat"><div class="k">Planned</div><div class="v">${money(P)}</div>${tb?`<div class="s">${pct(P/tb*100)} of budget</div>`:""}</div>
+    <div class="stat${tb&&A>tb?" warn":""}"><div class="k">Actual</div><div class="v">${money(A)}</div>${tb?`<div class="s">${money(tb-A)} left</div>`:""}</div>
+    <div class="stat"><div class="k">Paid so far</div><div class="v">${money(PD)}</div><div class="s">${money(Math.max(0,A-PD))} still to pay</div></div>
+  </div>
+  ${rows.length ? `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Category</th><th class="r">Planned</th><th class="r">Actual</th><th class="r">Difference</th><th class="r">Paid</th><th>Next payment</th><th></th></tr></thead><tbody>
+    ${rows.map(r=>{ const has = r.actual!=null && r.actual!==""; const d = num(r.actual)-num(r.planned); const v = r.vendorId && vendorById(r.vendorId);
+      return `<tr class="${has&&d>0?"over":""}"><td class="wrap"><b>${esc(r.name)}</b>${v?`<div class="muted" style="font-size:.85rem">${esc(v.name)}</div>`:""}</td><td>${esc(r.category||"")}</td><td class="r">${r.planned!=null?money(r.planned):"—"}</td><td class="r">${has?money(r.actual):"—"}</td><td class="r diff">${has&&r.planned!=null?signed(d):"—"}</td><td class="r">${r.paid?money(r.paid):"—"}</td><td>${r.dueDate?nice(r.dueDate):"—"}</td><td>${rowActions("budget",r.id)}</td></tr>`; }).join("")}
+    </tbody><tfoot><tr><td>Total</td><td></td><td class="r">${money(P)}</td><td class="r">${money(A)}</td><td class="r">${signed(A-P)}</td><td class="r">${money(PD)}</td><td></td><td></td></tr></tfoot></table></div>
+    ${cats.length ? `<div class="frame soft" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:10px">By category</div><div style="display:flex;flex-direction:column;gap:12px">${cats.map(x=>`<div><div class="row" style="justify-content:space-between"><span>${esc(x.c)}</span><span class="muted num" style="font-size:.88rem">${money(x.a)} of ${money(x.p)}</span></div>
+      <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px"><div class="bar" style="height:8px;border-color:var(--line)"><i style="width:${x.p/max*100}%;background:var(--sky)"></i></div><div class="bar${x.p&&x.a>x.p?" over":""}" style="height:8px"><i style="width:${x.a/max*100}%"></i></div></div></div>`).join("")}</div>
+      <div class="legend"><span><i style="display:inline-block;width:16px;height:8px;background:var(--sky);border-radius:4px"></i>Planned</span><span><i style="display:inline-block;width:16px;height:8px;background:var(--ink);border-radius:4px"></i>Actual</span><span><i style="display:inline-block;width:16px;height:8px;background:var(--wine);border-radius:4px"></i>Over plan</span></div></div>` : ""}
+    ${upcoming.length ? `<div class="frame soft" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:6px">Payments coming up</div><div class="list">${upcoming.map(r=>`<div class="item"><div class="grow"><div class="t">${esc(r.name)}</div><div class="meta"><span class="${r.dueDate<todayIso()?"late":""}">${nice(r.dueDate)}</span><span>${money(num(r.actual||r.planned)-num(r.paid))} left to pay</span></div></div></div>`).join("")}</div></div>` : ""}`
+  : `<div class="frame">${dogEmpty("No items yet. Add anything that costs money, even without a final price.","budget","+ First item")}</div>`}</section>`;
+}
+
+function draft(){ try { return JSON.parse(localStorage.getItem("calc")||"{}"); } catch { return {}; } }
+function setDraft(d){ try { localStorage.setItem("calc", JSON.stringify(d)); } catch {} }
+function scenCalc(s){ const G = num(s.guests), total = num(s.plate)*G + num(s.fixed); return { total, per: G?total/G:NaN, net: total - num(s.gift)*G }; }
+function secCalc(){
+  const d = draft(); const g = d.guests ?? (guestBase() || "");
+  const scen = [...S.scen].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  return secHead("calculator","Price per guest","Type a number, see where it lands","calc") + `
+  <div class="calc-grid">
+    <div class="frame"><h3>How much is that per guest?</h3>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <label class="f" for="c_amount">Amount (₪)<input type="number" id="c_amount" inputmode="decimal" value="${esc(d.amount??"")}" placeholder="e.g. 18000 for the photographer"></label>
+        <label class="f" for="c_guests">Number of guests<input type="number" id="c_guests" inputmode="numeric" value="${esc(g)}"></label>
+        <div class="muted" style="font-size:.85rem">${S.guests.length?`Guest list says ${guestBase()} (coming + maybe)`:S.settings.guestEstimate?`Your estimate: ${esc(S.settings.guestEstimate)}`:"Tip: set a guest estimate in Our details"}</div>
+      </div><div class="out" id="c_out1"></div></div>
+    <div class="frame"><h3>The whole wedding</h3>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="grid2"><label class="f" for="c_plate">Per plate (₪)<input type="number" id="c_plate" inputmode="decimal" value="${esc(d.plate??"")}"></label>
+        <label class="f" for="c_fixed">Everything else (₪)<input type="number" id="c_fixed" inputmode="decimal" value="${esc(d.fixed??"")}"></label></div>
+        ${S.budget.length?`<button class="btn ghost sm" type="button" data-act="fill-fixed" style="align-self:flex-start">Fill "everything else" from the budget</button>`:""}
+        <label class="f" for="c_gift">Average gift per guest (₪, optional)<input type="number" id="c_gift" inputmode="decimal" value="${esc(d.gift??"")}"></label>
+      </div><div class="out" id="c_out2"></div>
+      ${canW()?`<div class="row" style="margin-top:12px"><input type="text" id="c_name" placeholder="Name it, e.g. Garden venue, 250 guests" style="flex:1 1 180px"><button class="btn sm" type="button" data-act="save-scen">Save scenario</button></div>`:""}
+    </div>
+  </div>
+  ${scen.length ? `<div class="tbl-wrap" style="margin-top:16px"><table><thead><tr><th>Scenario</th><th class="r">Guests</th><th class="r">Per plate</th><th class="r">Total</th><th class="r">Per guest</th><th class="r">Of budget</th><th class="r">After gifts</th><th></th></tr></thead><tbody>
+    ${scen.map(s=>{ const r = scenCalc(s); return `<tr><td><b>${esc(s.name)}</b></td><td class="r">${esc(s.guests)}</td><td class="r">${money(s.plate)}</td><td class="r">${money(r.total)}</td><td class="r">${money(r.per)}</td><td class="r">${totalBudget()?pct(r.total/totalBudget()*100):"—"}</td><td class="r">${s.gift?money(r.net):"—"}</td><td>${canW()?`<button class="icon-btn" aria-label="Delete" data-act="del" data-c="scen" data-id="${esc(s.id)}">${ICON_DEL}</button>`:""}</td></tr>`; }).join("")}
+  </tbody></table></div>` : ""}</section>`;
+}
+function calcUpdate(){
+  if (!document.getElementById("c_amount")) return;
+  const v = id => document.getElementById(id).value;
+  const d = {amount:v("c_amount"), guests:v("c_guests"), plate:v("c_plate"), fixed:v("c_fixed"), gift:v("c_gift")};
+  setDraft(d);
+  const tb = totalBudget(), G = num(d.guests), amt = num(d.amount);
+  const actual = S.budget.reduce((s,b)=>s+num(b.actual),0);
+  const box = (k,val,sub,warn) => `<div class="stat${warn?" warn":""}"><div class="k">${k}</div><div class="v">${val}</div>${sub?`<div class="s">${sub}</div>`:""}</div>`;
+  $("#c_out1").innerHTML = amt ? box("Per guest", G?money(amt/G):"—", G?`${G} guests`:"add a guest count") + box("Of total budget", tb?pct(amt/tb*100):"—", tb?`of ${money(tb)}`:"no budget set") + box("Left if we book", tb?money(tb-actual-amt):"—", "", tb && tb-actual-amt<0) : `<div class="muted" style="grid-column:1/-1">Type the price of anything and see what it means per guest and against the budget.</div>`;
+  const r = scenCalc(d);
+  $("#c_out2").innerHTML = (num(d.plate)||num(d.fixed)) && G ? box("Total", money(r.total)) + box("Per guest", money(r.per)) + box("Vs. budget", tb?pct(r.total/tb*100):"—", tb?(r.total>tb?`${money(r.total-tb)} over`:`${money(tb-r.total)} left`):"no budget set", tb&&r.total>tb) + (num(d.gift)?box("After gifts", money(r.net), r.net<0?"we come out ahead":"from our pocket"):"") : `<div class="muted" style="grid-column:1/-1">Fill in a price per plate and a guest count to see the full picture.</div>`;
+}
+
+function ideaCard(i){
+  const link = safeUrl(i.link); const other = i.who==="a" ? name2() : name1();
+  const rc = i.reaction==="Love it"?"good":i.reaction==="Not for me"?"wine":"warn";
+  return `<div class="idea">${i.image?`<img src="${esc(store.blobUrl(i.image))}" alt="" loading="lazy">`:""}
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div class="txt" style="flex:1;min-width:0">${esc(i.text)}</div>${rowActions("ideas",i.id)}</div>
+    <div class="row" style="gap:6px;font-size:.88rem">${i.category?`<span class="chip soft">${esc(i.category)}</span>`:""}${i.reaction?`<span class="chip ${rc}">${esc(other)}: ${esc(i.reaction)}</span>`:""}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Link</a>`:""}</div>
+    ${canW()?`<div class="row" style="gap:4px"><span class="muted" style="font-size:.82rem">${esc(other)} says:</span>${REACTIONS.slice(1).map(r=>`<button class="btn ghost sm" style="padding:0 9px;font-size:.78rem${i.reaction===r?";background:var(--ink);color:var(--paper-2)":""}" data-act="react" data-id="${esc(i.id)}" data-v="${r}">${r}</button>`).join("")}</div>`:""}
+  </div>`;
+}
+function secIdeas(){
+  const col = w => { const list = S.ideas.filter(i=>i.who===w).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    return `<div><h3>${esc(whoLabel(w))}'s ideas</h3><div style="text-align:center;margin:4px 0 12px">${canW()?`<button class="btn ghost sm" data-act="add-idea" data-v="${w}">+ Idea</button>`:""}</div>
+      <div style="display:flex;flex-direction:column;gap:10px">${list.map(ideaCard).join("") || `<div class="muted" style="text-align:center">Nothing yet.</div>`}</div></div>`; };
+  const loved = S.ideas.filter(i=>i.reaction==="Love it");
+  return secHead("ideas","Ideas & dreams","Each of us, and what we both love","ideas") + `
+    ${loved.length?`<div class="frame soft" style="margin-bottom:18px;text-align:center"><div class="eyebrow">We both love</div><div class="row" style="justify-content:center;margin-top:6px">${loved.map(i=>`<span class="chip wine">${esc(String(i.text).slice(0,40))}</span>`).join("")}</div></div>`:""}
+    <div class="ideas">${col("a")}${col("b")}</div></section>`;
+}
+
+function secGuests(){
+  let list = [...S.guests];
+  const q = ui.gq.trim().toLowerCase();
+  if (q) list = list.filter(g => (String(g.name||"")+" "+String(g.phone||"")+" "+String(g.notes||"")).toLowerCase().includes(q));
+  if (ui.gSide) list = list.filter(g=>g.side===ui.gSide);
+  list.sort((a,b)=>String(a.name).localeCompare(b.name));
+  const t = guestTotals();
+  const bySide = s => S.guests.filter(g=>g.side===s && g.status!=="Not coming").reduce((x,g)=>x+(num(g.count)||1),0);
+  return secHead("guests","The guest list","Who's coming to celebrate with us","guests","guests","Guest") + (S.guests.length ? `
+  <div class="stats">
+    <div class="stat"><div class="k">Invited</div><div class="v">${t.sure+t.maybe}</div><div class="s">${t.sure} coming · ${t.maybe} maybe</div></div>
+    <div class="stat"><div class="k">${esc(name1())}'s side</div><div class="v">${bySide("a")}</div></div>
+    <div class="stat"><div class="k">${esc(name2())}'s side</div><div class="v">${bySide("b")}</div></div>
+    <div class="stat"><div class="k">Both</div><div class="v">${bySide("both")}</div></div>
+  </div>
+  <div class="toolbar"><input type="search" id="gq" placeholder="Search by name or phone" value="${esc(ui.gq)}" aria-label="Search guests">
+    <select id="gs" aria-label="Side"><option value="">Both sides</option><option value="a"${ui.gSide==="a"?" selected":""}>${esc(name1())}</option><option value="b"${ui.gSide==="b"?" selected":""}>${esc(name2())}</option><option value="both"${ui.gSide==="both"?" selected":""}>Both</option></select>
+    ${cap.canDownload?`<button class="btn ghost sm" data-act="export-guests">Export to Excel (CSV)</button>`:""}</div>
+  <div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Side</th><th>Group</th><th class="r">Count</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody>
+  ${list.map(g=>`<tr><td><b>${esc(g.name)}</b></td><td>${g.phone?`<a class="phone" href="tel:${esc(String(g.phone).replace(/[^\d+]/g,""))}">${esc(g.phone)}</a>`:"—"}</td><td>${esc(whoLabel(g.side))}</td><td>${esc(g.group||"")}</td><td class="r">${esc(g.count||1)}</td><td><span class="chip ${g.status==="Not coming"?"soft":g.status==="Maybe"?"warn":"good"}">${esc(g.status||"Coming")}</span></td><td class="wrap muted">${esc(g.notes||"")}</td><td>${rowActions("guests",g.id)}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">No matches.</td></tr>`}
+  </tbody></table></div></section>`
+  : `<div class="frame">${dogEmpty("The list is empty. Add people one by one, or import from Excel in Our details.","guests","+ First guest")}</div></section>`);
+}
+
+function openPrefs(){
+  const s = S.settings, bg = s.bgImages || [], w = canW();
+  openSheet(`<form id="prefs-form" novalidate><h2>Our details</h2>
+    <div class="grid2"><label class="f" for="p_name1">Your name<input type="text" id="p_name1" value="${esc(s.name1||"")}" placeholder="Ziv"></label>
+    <label class="f" for="p_name2">Your partner's name<input type="text" id="p_name2" value="${esc(s.name2||"")}" placeholder="Partner"></label></div>
+    <div class="grid2"><label class="f" for="p_date">Wedding date<input type="date" id="p_date" value="${esc(s.weddingDate||"")}"></label>
+    <label class="f" for="p_budget">Total budget (₪)<input type="number" id="p_budget" inputmode="decimal" value="${esc(s.totalBudget??"")}"></label></div>
+    <label class="f" for="p_guests">Guest estimate<input type="number" id="p_guests" inputmode="numeric" value="${esc(s.guestEstimate??"")}"></label>
+    ${w?`<div class="foot"><button class="btn" type="submit">Save details</button><button class="btn ghost" type="button" data-act="close">Close</button></div>`:""}
+    <h3>Background song</h3>
+    ${cap.canSong ? `<div class="muted">${s.songId?`Playing: <b>${esc(s.songName||"Salim")}</b>. It starts on your first tap, and the button in the corner mutes it.`:"No song yet. Upload an MP3 of Salim and it plays in the background."}</div>
+      <div><label class="btn ghost sm" for="p_song" style="cursor:pointer">${s.songId?"Replace song":"Upload song"}</label><input type="file" id="p_song" accept="audio/*" class="sr"></div>`
+      : `<div class="muted">The song plays from the file <b>salim.mp3</b> in the site's folder. It starts on your first tap, and the button in the corner mutes it.</div>`}
+    <h3>Photos for the top of the page</h3>
+    <div class="muted">Without photos, the wine-and-dog drawing shows. Add up to 6 of yours (or the dog's) and they rotate.</div>
+    ${bg.length?`<div class="row">${bg.map(id=>`<div style="position:relative"><img src="${esc(store.blobUrl(id))}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">${w?`<button type="button" class="icon-btn" style="position:absolute;top:-8px;right:-8px;background:var(--paper-2)" aria-label="Remove photo" data-act="rm-bg" data-v="${esc(id)}">✕</button>`:""}</div>`).join("")}</div>`:""}
+    ${w && cap.canUpload && bg.length<6?`<div><label class="btn ghost sm" for="p_bg" style="cursor:pointer">Add a photo</label><input type="file" id="p_bg" accept="image/*" class="sr"></div>`:""}
+    <h3>Import & backup</h3>
+    <div class="muted">Import guests from a CSV (save from Excel as CSV). Columns in order: name, phone, side (${esc(name1())} / ${esc(name2())} / both), group, how many.</div>
+    <div class="row">${w?`<label class="btn ghost sm" for="p_csv" style="cursor:pointer">Import guests</label><input type="file" id="p_csv" accept=".csv,text/csv" class="sr">`:""}${cap.canDownload?`<button type="button" class="btn ghost sm" data-act="export-all">Download a full backup</button>`:""}</div>
+    ${cap.email?`<h3>Account</h3><div class="row"><span class="muted">Signed in as ${esc(cap.email)}</span><button type="button" class="btn ghost sm" data-act="logout">Sign out</button></div>`:""}
+  </form>`, false);
+}
+
+/* ---------- scroll spy, countdown, hero photos ---------- */
+function spy(){
+  const y = window.scrollY + 120; let cur = "";
+  for (const [k] of SECTIONS){ const el = document.getElementById(k); if (el && el.offsetTop <= y) cur = k; }
+  document.querySelectorAll("#links a").forEach(a => { const on = a.dataset.sec===cur; if (on !== a.classList.contains("on")){ a.classList.toggle("on", on); if (on) try { a.scrollIntoView({block:"nearest",inline:"nearest"}); } catch {} } });
+}
+window.addEventListener("scroll", () => { clearTimeout(spy.t); spy.t = setTimeout(spy, 60); }, {passive:true});
+setInterval(() => { const el = document.getElementById("count"); const wd = S.settings.weddingDate; if (!el || !wd) return;
+  const ms = new Date(wd+"T19:00:00") - new Date(); if (ms<=0) return;
+  const b = el.querySelectorAll("b"); b[0].textContent = Math.floor(ms/864e5); b[1].textContent = pad(Math.floor(ms/36e5)%24); b[2].textContent = pad(Math.floor(ms/6e4)%60); }, 30000);
+setInterval(() => { const img = document.getElementById("hero-photo"); const bg = S.settings.bgImages||[]; if (!img || bg.length<2) return;
+  const i = (bg.indexOf(img.dataset.cur || bg[0]) + 1) % bg.length; img.dataset.cur = bg[i]; img.src = store.blobUrl(bg[i]); }, 8000);
+
+/* ---------- music ---------- */
+let musicWanted = true; try { musicWanted = localStorage.getItem("music")!=="off"; } catch {}
+let musicSrc = null;
+function setupMusic(){
+  const btn = $("#music"), au = $("#audio");
+  const src = S.settings.songId ? store.blobUrl(S.settings.songId) : store.staticSong;
+  if (!src || !cap.ok){ btn.hidden = true; return; }
+  btn.hidden = false;
+  $("#music-label").textContent = S.settings.songName ? S.settings.songName.replace(/\.[a-z0-9]+$/i,"").slice(0,24) : "Salim";
+  if (musicSrc !== src){ const playing = !au.paused; musicSrc = src; au.src = src; if (playing) au.play().catch(()=>{}); }
+  syncMusic();
+}
+function syncMusic(){ const on = !$("#audio").paused, b = $("#music"); b.classList.toggle("playing", on); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Mute" : "Play"; }
+$("#audio").addEventListener("play", syncMusic); $("#audio").addEventListener("pause", syncMusic);
+$("#audio").addEventListener("error", () => { if (store.staticSong && musicSrc===store.staticSong) $("#music").hidden = true; });
+function playMusic(){ const au=$("#audio"); if (!musicSrc) return; au.volume = .55; au.play().catch(()=>{}); }
+document.addEventListener("pointerdown", e => { if (e.target.closest("#music")) return; if (musicWanted && musicSrc && $("#audio").paused) playMusic(); }, {capture:true});
+$("#music").addEventListener("click", () => { const au=$("#audio"); if (au.paused){ musicWanted=true; playMusic(); } else { musicWanted=false; au.pause(); } try { localStorage.setItem("music", musicWanted?"on":"off"); } catch {} });
+
+/* ---------- csv & downloads ---------- */
+function parseCsv(text){
+  const rows=[]; let row=[], cell="", q=false;
+  for (let i=0;i<text.length;i++){ const c=text[i];
+    if (q){ if (c==='"'){ if (text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+    else if (c==='"') q=true; else if (c===","||c===";"||c==="\t"){ row.push(cell); cell=""; }
+    else if (c==="\n"){ row.push(cell); rows.push(row); row=[]; cell=""; } else if (c!=="\r") cell+=c; }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+const csvCell = v => { const s = String(v ?? ""); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+async function offer(filename, data){ try { await store.download(filename, data); } catch(e){ if (!e || e.code!=="declined") toast("The download didn't work"); } }
+
+/* ---------- events ---------- */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, c = b.dataset.c, id = b.dataset.id, v = b.dataset.v;
+  if (act==="close"){ if (e.target===b || b.tagName==="BUTTON") closeModal(); return; }
+  if (act==="add") return openForm(c);
+  if (act==="edit") return openForm(c, id);
+  if (act==="prefs") return openPrefs();
+  if (act==="login"){ try { await store.login(); location.reload(); } catch { toast("Sign-in didn't finish. Try again."); } return; }
+  if (act==="logout"){ try { await store.logout(); } catch {} location.reload(); return; }
+  if (act==="add-date") return openForm("dates", null, v ? {vendorId:v} : {date:b.dataset.d});
+  if (act==="add-idea") return openForm("ideas", null, {who:v});
+  if (act==="del"){
+    if (!b.classList.contains("armed")){ b.classList.add("armed"); toast("Tap again to delete"); setTimeout(()=>b.classList.remove("armed"),3000); return; }
+    try { await store.remove(c, id); toast("Deleted"); } catch(err){ toast(errMsg(err)); } return;
+  }
+  if (act==="toggle"){ const t = S.tasks.find(x=>x.id===id); if (!t) return; try { await patch("tasks", id, {done:!t.done}); } catch(err){ toast(errMsg(err)); render(); } return; }
+  if (act==="react"){ const i = S.ideas.find(x=>x.id===id); if (!i) return; try { await patch("ideas", id, {reaction: i.reaction===v ? "" : v}); } catch(err){ toast(errMsg(err)); } return; }
+  if (act==="tf"){ ui.taskFilter = v; render(); return; }
+  if (act==="cal"){ ui.calM += Number(v); if (ui.calM<0){ui.calM=11;ui.calY--;} if (ui.calM>11){ui.calM=0;ui.calY++;} render(); return; }
+  if (act==="day"){ ui.sel = ui.sel===v ? null : v; render(); return; }
+  if (act==="set-wed"){ try { await saveSettings({weddingDate:v}); toast("It's a date!"); } catch(err){ toast(errMsg(err)); } return; }
+  if (act==="fill-fixed"){ const sum = S.budget.filter(r=>r.category!==BUDGET_CATS[0]).reduce((s,r)=>s+num(r.actual||r.planned),0); $("#c_fixed").value = Math.round(sum); calcUpdate(); return; }
+  if (act==="save-scen"){
+    const nm = ($("#c_name").value||"").trim() || "Scenario " + (S.scen.length+1); const d = draft();
+    if (!num(d.guests) || !(num(d.plate)||num(d.fixed))) return toast("Add a price per plate and a guest count first");
+    try { await save("scen", null, {name:nm, guests:num(d.guests), plate:num(d.plate), fixed:num(d.fixed), gift:num(d.gift)}); toast("Scenario saved"); } catch(err){ toast(errMsg(err)); } return;
+  }
+  if (act==="rm-bg"){ try { await saveSettings({bgImages:(S.settings.bgImages||[]).filter(x=>x!==v)}); setTimeout(openPrefs, 300); } catch(err){ toast(errMsg(err)); } return; }
+  if (act==="export-guests"){
+    const lines = [["Name","Phone","Side","Group","Count","Status","Notes"], ...S.guests.map(g=>[g.name,g.phone,whoLabel(g.side),g.group,g.count||1,g.status||"Coming",g.notes])].map(r=>r.map(csvCell).join(","));
+    return offer("guests.csv", "﻿" + lines.join("\n"));
+  }
+  if (act==="export-all") return offer("wedding-backup.json", JSON.stringify({exportedAt:new Date().toISOString(), ...S}, null, 2));
+});
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (e.target.id==="form") return submitForm(e.target);
+  if (e.target.id==="prefs-form"){
+    const val = id => document.getElementById(id).value.trim();
+    try { await saveSettings({ name1:val("p_name1"), name2:val("p_name2"), weddingDate:val("p_date"), totalBudget: val("p_budget")===""?null:num(val("p_budget")), guestEstimate: val("p_guests")===""?null:num(val("p_guests")) }); closeModal(); toast("Saved"); }
+    catch(err){ toast(errMsg(err)); }
+  }
+});
+document.addEventListener("input", e => {
+  const id = e.target.id;
+  if (id && id.startsWith("c_") && id!=="c_name") return calcUpdate();
+  if (id==="gq"){ ui.gq = e.target.value; render(); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target, id = t.id;
+  if (id==="tw"){ ui.taskWho = t.value; render(); }
+  else if (id==="vt"){ ui.vType = t.value; render(); }
+  else if (id==="vs"){ ui.vStatus = t.value; render(); }
+  else if (id==="gs"){ ui.gSide = t.value; render(); }
+  else if (id==="p_song" && t.files[0]){
+    const f = t.files[0]; toast("Uploading the song…");
+    try { const nid = await store.uploadAudio(f); const old = S.settings.songId; await saveSettings({songId:nid, songName:f.name}); musicWanted = true; toast("Song added. Tap anywhere to play."); if (old) store.unupload(old); setTimeout(openPrefs, 300); }
+    catch(err){ toast(err && err.code==="quota_exceeded" ? "Not enough space for that file" : "The upload didn't work"); }
+  }
+  else if (id==="p_bg" && t.files[0]){
+    toast("Uploading the photo…");
+    try { const nid = await store.uploadImage(t.files[0]); await saveSettings({bgImages:[...(S.settings.bgImages||[]), nid].slice(0,6)}); toast("Photo added"); setTimeout(openPrefs, 300); }
+    catch { toast("The upload didn't work"); }
+  }
+  else if (id==="p_csv" && t.files[0]){
+    let rows = parseCsv(await t.files[0].text());
+    if (rows.length && /name|שם/i.test(rows[0][0]||"")) rows = rows.slice(1);
+    const sideOf = s => { s = String(s||"").trim().toLowerCase(); if (s && s.includes(name1().toLowerCase())) return "a"; if (s && s.includes(name2().toLowerCase())) return "b"; return "both"; };
+    let n = 0; toast(`Importing ${rows.length} guests…`);
+    for (const r of rows){ const nm = (r[0]||"").trim(); if (!nm) continue;
+      try { await save("guests", null, {name:nm, phone:(r[1]||"").trim(), side:sideOf(r[2]), group:(r[3]||"").trim()||"Other", count:num(r[4])||1, status:"Coming", notes:""}); n++; }
+      catch(err){ toast(errMsg(err)); break; } }
+    toast(`Imported ${n} guests`); t.value = "";
+  }
+});
+document.addEventListener("keydown", e => { if (e.key==="Escape" && $("#modal-root").innerHTML) closeModal(); });
+
+boot();
+</script>
