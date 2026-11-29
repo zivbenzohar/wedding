@@ -30,7 +30,7 @@ window.__storeFactory = () => ({
     const user = await new Promise(r => { const off = onAuthStateChanged(auth, u => { off(); r(u); }); });
     if (!user) return { ok: false, needLogin: true, note: "This is our private planner. Sign in to open it." };
     try { await getDoc(doc(db, "settings", "main")); }
-    catch { return { ok: false, signedIn: true, note: `${user.email} doesn't have access. Sign in with one of our two accounts.` }; }
+    catch (e) { return { ok: false, signedIn: true, email: user.email, code: (e && e.code) || "", note: "" }; }
     return { ok: true, canWrite: true, canUpload: true, canSong: false, canDownload: true, email: user.email };
   },
   login() { return signInWithPopup(auth, new GoogleAuthProvider()); },
