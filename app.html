@@ -6,9 +6,9 @@
 /* Layout: one long sketchbook landing page on cream paper. Sticky slim nav, illustrated hero with countdown,
    then one framed section per planning area separated by drawn ribbons. Single deliberate light look. */
 :root{
-  --paper:#f3eee3; --paper-2:#fbf8f1; --ink:#1f3461; --ink-soft:#5b6d93; --sky:#d3def0;
-  --wine:#8c2340; --wine-wash:rgba(140,35,64,.12); --line:rgba(31,52,97,.26);
-  --good:#2f6b4f; --warn:#b5651d;
+  --paper:#f4efe2; --paper-2:#fbf8f0; --ink:#2c5a3c; --ink-soft:#5f7a64; --sky:#d4e3cb; --deep:#234a31; --accent:#c86b52; --leaf:#cfe0c4;
+  --wine:#8c2340; --wine-wash:rgba(140,35,64,.12); --line:rgba(44,90,60,.28);
+  --good:#3d7d4f; --warn:#b5651d;
   --f-script:"Pinyon Script","Snell Roundhand",cursive;
   --f-body:"Jost","Avenir Next",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --f-hand:"Caveat","Bradley Hand",cursive;
@@ -31,7 +31,7 @@ a{color:var(--wine)}
 .wrap{max-width:var(--col);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(243,238,227,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(244,239,226,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:14px;max-width:1180px;margin-inline:auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
 .mono{font-family:var(--f-script);font-size:1.9rem;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap}
 .mono b{color:var(--wine);font-weight:400}
@@ -46,10 +46,10 @@ a{color:var(--wine)}
 h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .eyebrow{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft)}
 .script{font-family:var(--f-script);font-weight:400}
-.hand{font-family:var(--f-hand);color:var(--wine);font-size:1.3rem;line-height:1.3}
+.hand{font-family:var(--f-hand);color:var(--accent);font-size:1.3rem;line-height:1.3}
 .muted{color:var(--ink-soft)}
 .num{font-variant-numeric:tabular-nums}
-.ribbon{display:block;width:min(340px,86%);height:28px;margin:0 auto;color:var(--wine)}
+.ribbon{display:block;width:min(340px,86%);height:28px;margin:0 auto;color:var(--accent)}
 
 /* hero */
 .hero{text-align:center;padding-block:34px 10px}
@@ -79,7 +79,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 
 /* buttons & inputs */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 18px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper-2);font-weight:500;font-size:.92rem;letter-spacing:.04em;cursor:pointer;text-decoration:none}
-.btn:hover{background:#2b4479}
+.btn:hover{background:var(--deep)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--wine-wash)}
 .btn.sm{padding:3px 12px;font-size:.84rem}
@@ -199,6 +199,80 @@ footer svg.dog{width:120px;height:auto}
 @media (max-width:700px){.calc-grid{grid-template-columns:1fr}}
 .calc-grid h3{font-family:var(--f-script);font-size:2rem;margin-bottom:6px}
 .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+
+/* ===== green garden theme ===== */
+.acc{stroke:var(--accent)}
+.hero{position:relative;text-align:center;padding:40px 0 70px;overflow:hidden}
+.hero-in{position:relative;max-width:1100px;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero .eyebrow{color:var(--ink)}
+.hero .names{font-size:clamp(3.6rem,12vw,8rem);color:var(--ink);margin:10px 0 0;text-shadow:3px 3px 0 var(--leaf)}
+.hero .names b{color:var(--accent)}
+.hero .tag{font-family:var(--f-hand);font-size:clamp(1.35rem,3.6vw,1.8rem);color:var(--ink-soft);margin-top:4px}
+.hero .when{font-size:1.1rem}
+.hero .ring-frame{position:relative;padding:30px 44px 26px;border:2px solid var(--ink);border-radius:var(--r-hand);background:var(--paper-2);box-shadow:0 0 0 6px var(--paper-2),0 0 0 8px var(--ink),10px 12px 0 8px var(--leaf);max-width:640px;z-index:1}
+.fd{position:absolute;color:var(--ink);height:auto;animation:bob 6s ease-in-out infinite}
+.fd-vespa{width:220px;left:0;top:300px;animation-delay:-1s}
+.fd-dog{width:170px;right:2%;top:290px;animation-delay:-3s}
+.fd-ring{width:84px;left:9%;top:40px;animation-delay:-2s}
+.fd-cheers{width:150px;right:6%;top:30px;animation-delay:-4s}
+.fd-cocktail{width:72px;left:7%;top:480px;animation-delay:-5s}
+.fd-sprig{width:46px;right:13%;top:470px;transform:rotate(18deg);animation:none}
+.fd-sprig.l{left:19%;right:auto;top:70px;transform:rotate(-24deg)}
+@keyframes bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -10px;rotate:2deg}}
+@media (prefers-reduced-motion:reduce){.fd{animation:none}}
+@media (max-width:900px){
+  .hero{padding:20px 0 60px}
+  .hero-in{min-height:0}
+  .doodle-row{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-bottom:18px;flex-wrap:nowrap}
+  .fd{position:static;width:auto}
+  .fd-vespa{height:62px}.fd-dog{height:78px}.fd-ring{height:50px}.fd-cheers{height:58px}.fd-cocktail{height:60px}
+  .fd-sprig{display:none}
+  .hero .ring-frame{padding:22px 18px 20px;margin-inline:6px}
+}
+@media (max-width:380px){.fd-ring{display:none}}
+@media (min-width:901px){.doodle-row{display:contents}}
+
+/* full-width bands with scalloped edges */
+.band{position:relative}
+.band.green{background:var(--ink);color:var(--paper-2);margin-block:56px;--ink-soft:#cfe0c4;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px);background-size:14px 14px}
+.band.green::before,.band.green::after{content:"";position:absolute;left:0;right:0;height:22px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22'%3E%3Cpath d='M0 22 C12 22 12 3 24 3 C36 3 36 22 48 22Z' fill='%232c5a3c'/%3E%3C/svg%3E") repeat-x 0 0/48px 22px}
+.band.green::before{top:-21px}
+.band.green::after{bottom:-21px;transform:scaleY(-1)}
+.band.green .sec{padding-block:40px 46px}
+.band.green .sec-head h2,.band.green .ideas h3,.band.green > .wrap > h3,.band.green .script{color:var(--paper-2)}
+.band.green .ribbon{color:var(--leaf)}
+.band.green .hand{color:#f4c7ae}
+.band.green .btn{background:var(--paper-2);color:var(--ink);border-color:var(--paper-2)}
+.band.green .btn:hover{background:#fff}
+.band.green .btn.ghost{background:transparent;color:var(--paper-2);border-color:var(--paper-2)}
+.band.green .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.band.green :is(.frame,.idea,.stat,.tbl-wrap,.glance a){color:var(--ink);--ink-soft:#5f7a64}
+.band.green :is(.frame,.idea,.stat,.tbl-wrap) .script{color:var(--ink)}
+.band.green :is(.frame,.idea,.stat,.tbl-wrap) .hand{color:var(--accent)}
+.band.green :is(.frame,.idea,.stat,.tbl-wrap) .btn{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
+.band.green :is(.frame,.idea,.stat,.tbl-wrap) .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.band.green .frame,.band.green .idea,.band.green .stat{box-shadow:5px 6px 0 var(--deep)}
+.band.green .frame.double{box-shadow:0 0 0 4px var(--paper-2),0 0 0 5.5px var(--ink),7px 8px 0 5px var(--deep)}
+.band.green select,.band.green input{background:var(--paper-2);color:var(--ink)}
+
+/* countdown band */
+.countband .wrap{text-align:center;padding-block:34px 40px}
+.countband .eyebrow{color:var(--leaf)}
+.countband .big{font-family:var(--f-script);font-size:clamp(2.4rem,7vw,3.6rem);line-height:1.1}
+.countband .count b{font-size:2.8rem}
+.countband .count span{color:var(--leaf)}
+.countband .glance{margin-top:24px}
+
+/* section heads: flanking doodles */
+.sec-head{position:relative}
+.sec-head .side{position:absolute;top:34px;width:110px;height:110px;color:inherit;opacity:.9}
+.sec-head .side.l{left:0;transform:rotate(-8deg)}
+.sec-head .side.r{right:0;transform:rotate(8deg)}
+@media (max-width:760px){.sec-head .side{display:none}}
+.sec-head .doodle{color:inherit}
+footer{color:var(--ink)}
 </style>
 
 <!-- shared drawing defs: sketchy line wobble + watercolor bleed + illustrations -->
@@ -214,7 +288,7 @@ footer svg.dog{width:120px;height:auto}
         <path d="M56 72 C40 44 38 18 52 12 C66 14 78 40 82 62Z M144 72 C160 44 162 18 148 12 C134 14 122 40 118 62Z" fill="#d9b48c"/>
         <path d="M86 150 L100 157 L86 164Z M114 150 L100 157 L114 164Z" fill="#8c2340"/>
       </g>
-      <g fill="none" stroke="#1f3461" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
         <path d="M58 74 C40 44 38 16 52 10 C66 12 78 40 84 62"/>
         <path d="M142 74 C160 44 162 16 148 10 C134 12 122 40 116 62"/>
         <path d="M55 24 C62 34 68 48 72 60 M145 24 C138 34 132 48 128 60" stroke-width="1.4"/>
@@ -225,26 +299,26 @@ footer svg.dog{width:120px;height:auto}
         <path d="M70 140 C54 162 50 200 60 216 L140 216 C150 200 146 162 130 140"/>
         <path d="M84 176 L84 214 M116 176 L116 214"/>
         <path d="M74 214 Q84 206 94 214 M106 214 Q116 206 126 214" stroke-width="1.8"/>
-        <path d="M86 150 L100 157 L86 164Z M114 150 L100 157 L114 164Z" stroke="#8c2340" stroke-width="2"/>
+        <path d="M86 150 L100 157 L86 164Z M114 150 L100 157 L114 164Z" class="acc" stroke-width="2"/>
         <path d="M94 186 Q100 192 106 186" stroke-width="1.4"/>
       </g>
-      <g fill="#1f3461"><circle cx="82" cy="100" r="7.5"/><circle cx="118" cy="100" r="7.5"/><path d="M90 114 Q100 106 110 114 Q106 123 100 123 Q94 123 90 114Z"/></g>
+      <g fill="currentColor"><circle cx="82" cy="100" r="7.5"/><circle cx="118" cy="100" r="7.5"/><path d="M90 114 Q100 106 110 114 Q106 123 100 123 Q94 123 90 114Z"/></g>
       <g fill="#fbf8f1"><circle cx="84.5" cy="97.5" r="2.2"/><circle cx="120.5" cy="97.5" r="2.2"/></g>
-      <path d="M96 140 Q100 148 104 140" fill="#c9566f" stroke="#1f3461" stroke-width="1.4"/>
+      <path d="M96 140 Q100 148 104 140" fill="#c9566f" stroke="currentColor" stroke-width="1.4"/>
     </symbol>
     <symbol id="glasses" viewBox="0 0 300 230">
       <g transform="rotate(-38 220 60)">
-        <path d="M200 20 L240 20 L240 110 C240 125 232 130 232 140 L232 170 L208 170 L208 140 C208 130 200 125 200 110Z" fill="#3f5f9a" opacity=".22" filter="url(#wash)"/>
-        <g fill="none" stroke="#1f3461" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <path d="M200 20 L240 20 L240 110 C240 125 232 130 232 140 L232 170 L208 170 L208 140 C208 130 200 125 200 110Z" fill="var(--accent)" opacity=".22" filter="url(#wash)"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
           <path d="M200 20 L240 20 L240 110 C240 125 232 130 232 140 L232 172 L208 172 L208 140 C208 130 200 125 200 110Z"/>
           <path d="M206 50 L234 50 L234 88 L206 88Z" stroke-width="1.5"/>
           <path d="M212 60 Q220 56 228 60 M212 70 L228 70 M212 78 L224 78" stroke-width="1.2"/>
-          <path d="M206 172 L234 172 L234 178 L206 178Z" stroke="#8c2340"/>
+          <path d="M206 172 L234 172 L234 178 L206 178Z" class="acc"/>
         </g>
       </g>
       <g transform="rotate(-12 95 120)">
         <path d="M62 86 C64 112 78 124 96 125 C114 124 128 112 130 86 Q96 94 62 86Z" fill="#8c2340" opacity=".6" filter="url(#wash)"/>
-        <g fill="none" stroke="#1f3461" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
           <path d="M58 44 C54 92 70 126 96 128 C122 126 138 92 134 44"/>
           <path d="M96 128 L96 196 M70 204 Q96 190 122 204"/>
           <path d="M66 58 C66 74 70 88 76 96" stroke-width="1.3" opacity=".6"/>
@@ -252,32 +326,81 @@ footer svg.dog{width:120px;height:auto}
       </g>
       <g transform="rotate(10 175 125)">
         <path d="M144 96 C146 118 158 128 174 129 C190 128 202 118 204 96 Q174 103 144 96Z" fill="#8c2340" opacity=".55" filter="url(#wash)"/>
-        <g fill="none" stroke="#1f3461" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
           <path d="M140 56 C136 100 150 130 174 132 C198 130 212 100 208 56"/>
           <path d="M174 132 L174 198 M150 206 Q174 193 198 206"/>
         </g>
       </g>
-      <g fill="none" stroke="#8c2340" stroke-width="2" stroke-linecap="round" filter="url(#sk)">
+      <g fill="none" class="acc" stroke-width="2" stroke-linecap="round" filter="url(#sk)">
         <path d="M136 28 L136 42 M129 35 L143 35"/><path d="M40 30 L40 40 M35 35 L45 35"/><path d="M262 150 L262 162 M256 156 L268 156"/>
       </g>
-      <g fill="none" stroke="#1f3461" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)">
         <circle cx="34" cy="190" r="6"/><circle cx="44" cy="196" r="6"/><circle cx="36" cy="201" r="6"/><circle cx="46" cy="207" r="6"/><path d="M40 184 C42 176 50 174 54 176"/>
       </g>
     </symbol>
     <symbol id="scene" viewBox="0 0 560 250">
       <use href="#glasses" x="0" y="10" width="300" height="230"/>
       <use href="#frenchie" x="330" y="34" width="180" height="207"/>
-      <path d="M10 242 C90 234 180 246 280 240 S460 234 550 242" fill="none" stroke="#1f3461" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)"/>
-      <g fill="none" stroke="#8c2340" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)"><path d="M520 70 c8 -10 18 -2 10 6 c-6 6 -14 -2 -6 -8 c10 -6 20 4 14 12"/><path d="M318 40 l0 12 M312 46 l12 0"/></g>
+      <path d="M10 242 C90 234 180 246 280 240 S460 234 550 242" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)"/>
+      <g fill="none" class="acc" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)"><path d="M520 70 c8 -10 18 -2 10 6 c-6 6 -14 -2 -6 -8 c10 -6 20 4 14 12"/><path d="M318 40 l0 12 M312 46 l12 0"/></g>
     </symbol>
-    <symbol id="dd-tasks" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M18 12 h30 v42 h-30z"/><path d="M26 8 h14 v8 h-14z"/><path d="M24 26 l3 3 5-6 M36 27 h7 M24 37 l3 3 5-6 M36 38 h7 M24 47 h3 M36 48 h7"/></g></symbol>
-    <symbol id="dd-venues" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M10 56 h46 M14 56 V30 M52 56 V30 M10 30 h46 L33 12z M24 56 V40 a9 9 0 0 1 18 0 v16"/><path d="M33 12 v-4 M30 18 q3 3 6 0" stroke="#8c2340"/></g></symbol>
-    <symbol id="dd-dates" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M10 16 h46 v40 h-46z M10 26 h46 M22 10 v10 M44 10 v10"/><path d="M33 40 c-3-5-10-3-8 2 c1 3 8 7 8 7 s7-4 8-7 c2-5-5-7-8-2z" stroke="#8c2340"/></g></symbol>
-    <symbol id="dd-budget" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><ellipse cx="33" cy="48" rx="18" ry="6"/><path d="M15 48 v-8 M51 48 v-8"/><ellipse cx="33" cy="40" rx="18" ry="6"/><path d="M15 40 v-8 M51 40 v-8"/><ellipse cx="33" cy="32" rx="18" ry="6"/><path d="M33 6 v16 M37 10 h-6 a3 3 0 0 0 0 6 h4 a3 3 0 0 1 0 6 h-6" stroke="#8c2340"/></g></symbol>
-    <symbol id="dd-calc" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M16 8 h34 v50 h-34z M21 14 h24 v10 h-24z"/><path d="M23 32 h2 M32 32 h2 M41 32 h2 M23 41 h2 M32 41 h2 M41 41 h2 M23 50 h2 M32 50 h2 M41 50 h2" stroke-width="3"/></g></symbol>
-    <symbol id="dd-ideas" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M33 10 a14 14 0 0 0-8 25 c2 2 3 4 3 7 h10 c0-3 1-5 3-7 a14 14 0 0 0-8-25z M28 48 h10 M29 54 h8"/><path d="M33 3 v3 M14 12 l2 2 M52 12 l-2 2 M8 28 h3 M55 28 h3" stroke="#8c2340"/></g></symbol>
-    <symbol id="dd-guests" viewBox="0 0 66 66"><g fill="none" stroke="#1f3461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M8 20 h50 v34 h-50z M8 20 l25 20 l25-20"/><path d="M33 33 c-3-5-10-3-8 2 c1 3 8 7 8 7 s7-4 8-7 c2-5-5-7-8-2z" stroke="#8c2340" transform="translate(0 -24)"/></g></symbol>
-  </defs>
+    <symbol id="dd-tasks" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M18 12 h30 v42 h-30z"/><path d="M26 8 h14 v8 h-14z"/><path d="M24 26 l3 3 5-6 M36 27 h7 M24 37 l3 3 5-6 M36 38 h7 M24 47 h3 M36 48 h7"/></g></symbol>
+    <symbol id="dd-venues" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M10 56 h46 M14 56 V30 M52 56 V30 M10 30 h46 L33 12z M24 56 V40 a9 9 0 0 1 18 0 v16"/><path d="M33 12 v-4 M30 18 q3 3 6 0" class="acc"/></g></symbol>
+    <symbol id="dd-dates" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M10 16 h46 v40 h-46z M10 26 h46 M22 10 v10 M44 10 v10"/><path d="M33 40 c-3-5-10-3-8 2 c1 3 8 7 8 7 s7-4 8-7 c2-5-5-7-8-2z" class="acc"/></g></symbol>
+    <symbol id="dd-budget" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><ellipse cx="33" cy="48" rx="18" ry="6"/><path d="M15 48 v-8 M51 48 v-8"/><ellipse cx="33" cy="40" rx="18" ry="6"/><path d="M15 40 v-8 M51 40 v-8"/><ellipse cx="33" cy="32" rx="18" ry="6"/><path d="M33 6 v16 M37 10 h-6 a3 3 0 0 0 0 6 h4 a3 3 0 0 1 0 6 h-6" class="acc"/></g></symbol>
+    <symbol id="dd-calc" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M16 8 h34 v50 h-34z M21 14 h24 v10 h-24z"/><path d="M23 32 h2 M32 32 h2 M41 32 h2 M23 41 h2 M32 41 h2 M41 41 h2 M23 50 h2 M32 50 h2 M41 50 h2" stroke-width="3"/></g></symbol>
+    <symbol id="dd-ideas" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M33 10 a14 14 0 0 0-8 25 c2 2 3 4 3 7 h10 c0-3 1-5 3-7 a14 14 0 0 0-8-25z M28 48 h10 M29 54 h8"/><path d="M33 3 v3 M14 12 l2 2 M52 12 l-2 2 M8 28 h3 M55 28 h3" class="acc"/></g></symbol>
+    <symbol id="dd-guests" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M8 20 h50 v34 h-50z M8 20 l25 20 l25-20"/><path d="M33 33 c-3-5-10-3-8 2 c1 3 8 7 8 7 s7-4 8-7 c2-5-5-7-8-2z" class="acc" transform="translate(0 -24)"/></g></symbol>
+  
+    <symbol id="vespa" viewBox="0 0 140 100">
+      <path d="M18 70 C14 50 30 40 52 42 C66 43 72 52 72 66 L18 70Z" fill="var(--accent)" opacity=".28" filter="url(#wash)"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <circle cx="32" cy="78" r="13"/><circle cx="32" cy="78" r="4"/><circle cx="110" cy="78" r="13"/><circle cx="110" cy="78" r="4"/>
+        <path d="M16 70 C12 50 28 40 52 42 C66 43 73 52 72 68 L46 68"/>
+        <path d="M46 68 L90 68 C92 52 94 36 92 20"/>
+        <path d="M92 56 C100 52 118 54 122 70"/>
+        <path d="M30 40 C34 32 58 32 62 38 C58 42 36 42 30 40Z"/>
+        <path d="M92 20 L86 12 M78 11 L98 8"/><circle cx="100" cy="17" r="4.5"/>
+        <path d="M80 11 L76 4 C74 1 79 -1 80 2"/>
+        <path d="M22 54 h10 M52 52 h8"/>
+      </g>
+      <path d="M2 94 C30 90 70 96 138 92" fill="none" class="acc" stroke-width="1.6" stroke-linecap="round" filter="url(#sk)"/>
+    </symbol>
+    <symbol id="ring" viewBox="0 0 80 90">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <circle cx="40" cy="60" r="24"/><circle cx="40" cy="60" r="18.5"/>
+        <path d="M27 24 L33 15 L47 15 L53 24 L40 37Z M27 24 H53 M33 15 L37 24 L40 37 M47 15 L43 24 L40 37"/>
+      </g>
+      <g fill="none" class="acc" stroke-width="2" stroke-linecap="round" filter="url(#sk)"><path d="M12 10 v10 M7 15 h10 M68 6 v7 M64.5 9.5 h7 M70 34 v5 M67.5 36.5 h5"/></g>
+    </symbol>
+    <symbol id="cocktail" viewBox="0 0 80 110">
+      <path d="M15 22 L65 22 L40 50Z" fill="var(--accent)" opacity=".3" filter="url(#wash)"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <path d="M8 14 L72 14 L40 52Z"/><path d="M15 22 H65"/>
+        <path d="M40 52 V94 M24 100 Q40 92 56 100"/>
+        <path d="M58 2 L34 36"/>
+        <path d="M62 14 C62 6 72 4 76 10"/>
+      </g>
+      <circle cx="42" cy="25" r="5.5" fill="none" class="acc" stroke-width="2.2" filter="url(#sk)"/>
+    </symbol>
+    <symbol id="cheers" viewBox="0 0 130 120">
+      <g transform="rotate(-14 34 70)">
+        <path d="M15.5 28 C17 40 23 48 34 48 C45 48 51 40 52.5 28Z" fill="var(--accent)" opacity=".45" filter="url(#wash)"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M14 10 C12 36 22 48 34 48 C46 48 56 36 54 10Z"/><path d="M34 48 V88 M20 92 Q34 86 48 92"/></g>
+      </g>
+      <g transform="rotate(14 96 70)">
+        <path d="M77.5 28 C79 40 85 48 96 48 C107 48 113 40 114.5 28Z" fill="var(--accent)" opacity=".45" filter="url(#wash)"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M76 10 C74 36 84 48 96 48 C108 48 118 36 116 10Z"/><path d="M96 48 V88 M82 92 Q96 86 110 92"/></g>
+      </g>
+      <g fill="none" class="acc" stroke-width="2" stroke-linecap="round" filter="url(#sk)"><path d="M65 2 v9 M57 6 l4 5 M73 6 l-4 5"/></g>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 60 120">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
+        <path d="M30 118 C28 80 32 40 30 4"/>
+        <path d="M30 96 C18 92 12 82 14 74 C24 76 30 86 30 96Z M30 76 C42 72 48 62 46 54 C36 56 30 66 30 76Z M30 56 C18 52 12 42 14 34 C24 36 30 46 30 56Z M30 36 C42 32 46 22 44 14 C36 16 30 26 30 36Z"/>
+      </g>
+    </symbol>
+</defs>
 </svg>
 
 <nav class="nav" aria-label="Sections"><div class="nav-in">
@@ -542,34 +665,54 @@ function render(){
   calcUpdate(); spy();
   if (keepId){ const el = document.getElementById(keepId); if (el){ el.focus({preventScroll:true}); try{ if(caret!=null) el.setSelectionRange(caret,caret); }catch{} } }
 }
+const GREEN = new Set(["venues","budget","ideas"]);
+const SIDES = {todo:["cocktail","ring"],venues:["vespa","sprig"],dates:["ring","cheers"],budget:["cheers","cocktail"],calculator:["sprig","vespa"],ideas:["frenchie","cheers"],guests:["cheers","frenchie"]};
 function secHead(id, title, eyebrow, doodle, coll, btn){
-  return `<section class="sec wrap" id="${id}"><div class="sec-head">${ribbon()}<svg class="doodle" viewBox="0 0 66 66" aria-hidden="true"><use href="#dd-${doodle}"/></svg><h2>${title}</h2><div class="eyebrow">${eyebrow}</div>${coll && canW() ? `<div class="add"><button class="btn sm" data-act="add" data-c="${coll}">+ ${btn}</button></div>`:""}</div>`;
+  const sd = SIDES[id] || [];
+  const side = (n,c) => n ? `<svg class="side ${c}" viewBox="${n==="frenchie"?"0 0 200 230":n==="vespa"?"0 0 140 100":n==="ring"?"0 0 80 90":n==="cocktail"?"0 0 80 110":n==="sprig"?"0 0 60 120":"0 0 130 120"}" aria-hidden="true"><use href="#${n}"/></svg>` : "";
+  return `<section class="band${GREEN.has(id)?" green":""}" id="${id}"><div class="sec wrap"><div class="sec-head">${side(sd[0],"l")}${side(sd[1],"r")}${ribbon()}<svg class="doodle" viewBox="0 0 66 66" aria-hidden="true"><use href="#dd-${doodle}"/></svg><h2>${title}</h2><div class="eyebrow">${eyebrow}</div>${coll && canW() ? `<div class="add"><button class="btn sm" data-act="add" data-c="${coll}">+ ${btn}</button></div>`:""}</div>`;
 }
 function rowActions(c, id){ return canW() ? `<div class="actions"><button class="icon-btn" title="Edit" aria-label="Edit" data-act="edit" data-c="${c}" data-id="${esc(id)}">${ICON_EDIT}</button><button class="icon-btn" title="Delete" aria-label="Delete" data-act="del" data-c="${c}" data-id="${esc(id)}">${ICON_DEL}</button></div>` : ""; }
 
 function hero(){
   const wd = S.settings.weddingDate;
-  let when = `<div class="when muted">The date: <span class="hand">still choosing</span></div>`, count = "";
+  let when = `<div class="when muted">The date: <span class="hand">still choosing</span></div>`, count = `<div class="big">Pick a date</div><div class="muted" style="margin-top:4px">and the countdown starts right here.</div>`;
   if (wd){ const ms = new Date(wd+"T19:00:00") - new Date(); const d = Math.max(0, Math.floor(ms/864e5)), h = Math.max(0, Math.floor(ms/36e5)%24), m = Math.max(0, Math.floor(ms/6e4)%60);
     when = `<div class="when">${esc(longDate(wd))}</div><div class="muted" style="font-size:.88rem">${esc(hebDate(wd))}</div>`;
-    count = ms>0 ? `<div class="eyebrow" style="margin-top:16px">Counting days</div><div class="count" id="count"><div><b>${d}</b><span>days</span></div><div><b>${pad(h)}</b><span>hours</span></div><div><b>${pad(m)}</b><span>mins</span></div></div>` : `<div class="hand" style="font-size:1.8rem;margin-top:10px">Mazal tov!</div>`; }
+    count = ms>0 ? `<div class="big">Happily ever after in</div><div class="count" id="count"><div><b>${d}</b><span>days</span></div><div><b>${pad(h)}</b><span>hours</span></div><div><b>${pad(m)}</b><span>mins</span></div></div>` : `<div class="big">Mazal tov!</div>`; }
   const bg = S.settings.bgImages || [];
-  const art = bg.length ? `<img class="hero-photo" id="hero-photo" src="${esc(store.blobUrl(bg[0]))}" alt="">` : `<svg class="hero-art" viewBox="0 0 560 250" role="img" aria-label="Two glasses of red wine, a bottle and our French bulldog"><use href="#scene"/></svg>`;
+  const photo = bg.length ? `<img class="hero-photo" id="hero-photo" src="${esc(store.blobUrl(bg[0]))}" alt="">` : "";
   const g = guestTotals(); const open = S.tasks.filter(t=>!t.done).length;
   const actual = S.budget.reduce((s,b)=>s+num(b.actual),0), tb = totalBudget();
   const venues = S.vendors.filter(v=>v.type==="Venue" && v.status!=="Not for us").length;
-  return `<header class="hero wrap" id="top">
-    <div class="eyebrow">We're planning our wedding</div>
-    <h1 class="names">${esc(name1())} <b>&amp;</b> ${esc(name2())}</h1>
-    ${art}${when}${count}
-    ${canW()?`<div class="quick"><button class="btn" data-act="add" data-c="tasks">+ Task</button><button class="btn ghost" data-act="add" data-c="vendors">+ Venue / vendor</button><button class="btn ghost" data-act="add" data-c="ideas">+ Idea</button><button class="btn ghost" data-act="prefs">Our details</button></div>`:""}
+  const fd = (n, c, vb, label) => `<svg class="fd ${c}" viewBox="${vb}" role="img" aria-label="${label}"><use href="#${n}"/></svg>`;
+  return `<header class="hero" id="top"><div class="hero-in wrap">
+    <div class="doodle-row">
+      ${fd("ring","fd-ring","0 0 80 90","A ring")}
+      ${fd("vespa","fd-vespa","0 0 140 100","A Vespa")}
+      ${fd("frenchie","fd-dog","0 0 200 230","Our French bulldog")}
+      ${fd("cocktail","fd-cocktail","0 0 80 110","A cocktail")}
+      ${fd("cheers","fd-cheers","0 0 130 120","Two glasses of wine")}
+    </div>
+    <svg class="fd fd-sprig" viewBox="0 0 60 120" aria-hidden="true"><use href="#sprig"/></svg><svg class="fd fd-sprig l" viewBox="0 0 60 120" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="ring-frame">
+      <div class="eyebrow">We're planning our wedding</div>
+      <h1 class="names">${esc(name1())} <b>&amp;</b> ${esc(name2())}</h1>
+      <div class="tag">a garden, good wine, our people &amp; one very small dog</div>
+      ${ribbon()}
+      ${photo}${when}
+      ${canW()?`<div class="quick"><button class="btn" data-act="add" data-c="tasks">+ Task</button><button class="btn ghost" data-act="add" data-c="vendors">+ Venue / vendor</button><button class="btn ghost" data-act="add" data-c="ideas">+ Idea</button><button class="btn ghost" data-act="prefs">Our details</button></div>`:""}
+    </div>
+  </div></header>
+  <section class="band green countband" aria-label="Countdown"><div class="wrap">
+    ${count}
     <div class="glance">
       <a href="#todo"><b>${open}</b><span>tasks open</span></a>
       <a href="#venues"><b>${venues}</b><span>venues in the running</span></a>
       <a href="#budget"><b>${tb ? pct(actual/tb*100) : money(actual)}</b><span>${tb ? "of budget used" : "spent so far"}</span></a>
       <a href="#guests"><b>${g.sure+g.maybe}</b><span>guests</span></a>
     </div>
-  </header>`;
+  </div></section>`;
 }
 
 function byDue(a,b){ return (a.due?0:1)-(b.due?0:1) || String(a.due||"").localeCompare(b.due||"") || (a.createdAt||0)-(b.createdAt||0); }
@@ -589,8 +732,8 @@ function secTodo(){
     <div class="toolbar"><div class="seg">${seg("open","Open")}${seg("done","Done")}${seg("all","All")}</div>
     <select id="tw" aria-label="Who's on it"><option value="">Everyone</option><option value="a"${ui.taskWho==="a"?" selected":""}>${esc(name1())}</option><option value="b"${ui.taskWho==="b"?" selected":""}>${esc(name2())}</option><option value="both"${ui.taskWho==="both"?" selected":""}>Both</option></select></div>
     <div class="frame"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="muted num" style="font-size:.88rem">${doneN} of ${S.tasks.length} done</span><div class="bar" style="flex:0 1 200px"><i style="width:${doneN/S.tasks.length*100}%"></i></div></div>
-    <div class="list">${list.map(taskItem).join("") || `<div class="hand" style="text-align:center">Nothing here. Pour a glass.</div>`}</div></div></section>`
-  : `<div class="frame">${dogEmpty("No tasks yet. What's the very first thing to do?","tasks","+ First task")}</div></section>`);
+    <div class="list">${list.map(taskItem).join("") || `<div class="hand" style="text-align:center">Nothing here. Pour a glass.</div>`}</div></div></div></section>`
+  : `<div class="frame">${dogEmpty("No tasks yet. What's the very first thing to do?","tasks","+ First task")}</div></div></section>`);
 }
 
 function vendorCard(v){
@@ -626,8 +769,8 @@ function secVenues(){
   return secHead("venues","Venues & people to meet","Places we've seen, vendors to talk to","venues","vendors","Venue / vendor") + (S.vendors.length ? `
     <div class="toolbar"><select id="vt" aria-label="Type"><option value="">All types</option>${VENDOR_TYPES.map(t=>`<option${ui.vType===t?" selected":""}>${esc(t)}</option>`).join("")}</select>
     <select id="vs" aria-label="Status"><option value="">Any status</option>${VENDOR_STATUS.map(t=>`<option${ui.vStatus===t?" selected":""}>${esc(t)}</option>`).join("")}</select></div>
-    <div class="cards">${list.map(vendorCard).join("") || `<div class="hand">Nothing matches those filters.</div>`}</div>${cmp}</section>`
-  : `<div class="frame">${dogEmpty("We haven't seen any places yet. Shall we add the first one?","vendors","+ Venue / vendor")}</div></section>`);
+    <div class="cards">${list.map(vendorCard).join("") || `<div class="hand">Nothing matches those filters.</div>`}</div>${cmp}</div></section>`
+  : `<div class="frame">${dogEmpty("We haven't seen any places yet. Shall we add the first one?","vendors","+ Venue / vendor")}</div></div></section>`);
 }
 
 function secDates(){
@@ -661,7 +804,7 @@ function secDates(){
     <div class="cal">${cells}</div>
     <div class="legend">${used.map(v=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${vColor(v.id)}"></i>${esc(v.name)}</span>`).join("")}<span><i style="display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:var(--wine)"></i>Meeting</span>${wd?`<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--wine)"></i>Our day</span>`:""}</div>
   </div>
-  <div class="cal-frame">${detail || `<div class="hand" style="text-align:center;margin-top:12px">Tap a day to see who's free, or to add a free date.</div>`}</div></section>`;
+  <div class="cal-frame">${detail || `<div class="hand" style="text-align:center;margin-top:12px">Tap a day to see who's free, or to add a free date.</div>`}</div></div></section>`;
 }
 
 function secBudget(){
@@ -686,7 +829,7 @@ function secBudget(){
       <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px"><div class="bar" style="height:8px;border-color:var(--line)"><i style="width:${x.p/max*100}%;background:var(--sky)"></i></div><div class="bar${x.p&&x.a>x.p?" over":""}" style="height:8px"><i style="width:${x.a/max*100}%"></i></div></div></div>`).join("")}</div>
       <div class="legend"><span><i style="display:inline-block;width:16px;height:8px;background:var(--sky);border-radius:4px"></i>Planned</span><span><i style="display:inline-block;width:16px;height:8px;background:var(--ink);border-radius:4px"></i>Actual</span><span><i style="display:inline-block;width:16px;height:8px;background:var(--wine);border-radius:4px"></i>Over plan</span></div></div>` : ""}
     ${upcoming.length ? `<div class="frame soft" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:6px">Payments coming up</div><div class="list">${upcoming.map(r=>`<div class="item"><div class="grow"><div class="t">${esc(r.name)}</div><div class="meta"><span class="${r.dueDate<todayIso()?"late":""}">${nice(r.dueDate)}</span><span>${money(num(r.actual||r.planned)-num(r.paid))} left to pay</span></div></div></div>`).join("")}</div></div>` : ""}`
-  : `<div class="frame">${dogEmpty("No items yet. Add anything that costs money, even without a final price.","budget","+ First item")}</div>`}</section>`;
+  : `<div class="frame">${dogEmpty("No items yet. Add anything that costs money, even without a final price.","budget","+ First item")}</div>`}</div></section>`;
 }
 
 function draft(){ try { return JSON.parse(localStorage.getItem("calc")||"{}"); } catch { return {}; } }
@@ -715,7 +858,7 @@ function secCalc(){
   </div>
   ${scen.length ? `<div class="tbl-wrap" style="margin-top:16px"><table><thead><tr><th>Scenario</th><th class="r">Guests</th><th class="r">Per plate</th><th class="r">Total</th><th class="r">Per guest</th><th class="r">Of budget</th><th class="r">After gifts</th><th></th></tr></thead><tbody>
     ${scen.map(s=>{ const r = scenCalc(s); return `<tr><td><b>${esc(s.name)}</b></td><td class="r">${esc(s.guests)}</td><td class="r">${money(s.plate)}</td><td class="r">${money(r.total)}</td><td class="r">${money(r.per)}</td><td class="r">${totalBudget()?pct(r.total/totalBudget()*100):"—"}</td><td class="r">${s.gift?money(r.net):"—"}</td><td>${canW()?`<button class="icon-btn" aria-label="Delete" data-act="del" data-c="scen" data-id="${esc(s.id)}">${ICON_DEL}</button>`:""}</td></tr>`; }).join("")}
-  </tbody></table></div>` : ""}</section>`;
+  </tbody></table></div>` : ""}</div></section>`;
 }
 function calcUpdate(){
   if (!document.getElementById("c_amount")) return;
@@ -746,7 +889,7 @@ function secIdeas(){
   const loved = S.ideas.filter(i=>i.reaction==="Love it");
   return secHead("ideas","Ideas & dreams","Each of us, and what we both love","ideas") + `
     ${loved.length?`<div class="frame soft" style="margin-bottom:18px;text-align:center"><div class="eyebrow">We both love</div><div class="row" style="justify-content:center;margin-top:6px">${loved.map(i=>`<span class="chip wine">${esc(String(i.text).slice(0,40))}</span>`).join("")}</div></div>`:""}
-    <div class="ideas">${col("a")}${col("b")}</div></section>`;
+    <div class="ideas">${col("a")}${col("b")}</div></div></section>`;
 }
 
 function secGuests(){
@@ -769,8 +912,8 @@ function secGuests(){
     ${cap.canDownload?`<button class="btn ghost sm" data-act="export-guests">Export to Excel (CSV)</button>`:""}</div>
   <div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Side</th><th>Group</th><th class="r">Count</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody>
   ${list.map(g=>`<tr><td><b>${esc(g.name)}</b></td><td>${g.phone?`<a class="phone" href="tel:${esc(String(g.phone).replace(/[^\d+]/g,""))}">${esc(g.phone)}</a>`:"—"}</td><td>${esc(whoLabel(g.side))}</td><td>${esc(g.group||"")}</td><td class="r">${esc(g.count||1)}</td><td><span class="chip ${g.status==="Not coming"?"soft":g.status==="Maybe"?"warn":"good"}">${esc(g.status||"Coming")}</span></td><td class="wrap muted">${esc(g.notes||"")}</td><td>${rowActions("guests",g.id)}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">No matches.</td></tr>`}
-  </tbody></table></div></section>`
-  : `<div class="frame">${dogEmpty("The list is empty. Add people one by one, or import from Excel in Our details.","guests","+ First guest")}</div></section>`);
+  </tbody></table></div></div></section>`
+  : `<div class="frame">${dogEmpty("The list is empty. Add people one by one, or import from Excel in Our details.","guests","+ First guest")}</div></div></section>`);
 }
 
 function openPrefs(){
