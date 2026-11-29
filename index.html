@@ -495,6 +495,7 @@ footer .hand{margin-top:6px}
 <footer class="wrap">
   <svg class="dog" viewBox="0 0 200 240" role="img" aria-label="Our French bulldog"><use href="#frenchie"/></svg>
   <p class="hand">Planned with love, a little wine, and one very small dog.</p>
+  <p class="muted" id="status" style="font-size:.8rem;margin-top:10px"></p>
 </footer>
 
 <button class="music" id="music" type="button" aria-pressed="false" hidden>
@@ -743,6 +744,7 @@ function render(){
   const banner = !cap.ok && !cap.needLogin && !cap.denied && note ? `<div class="banner wrap">${esc(note)}</div>` : "";
   const hh = hero(); if (hh !== render.hero){ render.hero = hh; $("#hero-root").innerHTML = hh; }
   $("#page").innerHTML = banner + glance() + secTodo() + secVenues() + secDates() + secBudget() + secCalc() + secIdeas() + secGuests();
+  { const st = $("#status"); if (st) st.textContent = cap.ok ? `Connected as ${cap.email||""}. Saving is on.` : cap.needLogin ? "Not signed in." : cap.denied ? `Signed in as ${cap.email||""}, but the database said no (${cap.code||"no code"}).` : (note||""); }
   calcUpdate(); spy();
   if (keepId){ const el = document.getElementById(keepId); if (el){ el.focus({preventScroll:true}); try{ if(caret!=null) el.setSelectionRange(caret,caret); }catch{} } }
 }
@@ -1127,7 +1129,8 @@ document.addEventListener("click", async e => {
   if (act==="add") return openForm(c);
   if (act==="edit") return openForm(c, id);
   if (act==="prefs") return openPrefs();
-  if (act==="login"){ try { await store.login(); location.reload(); } catch { toast("Sign-in didn't finish. Try again."); } return; }
+  if (act==="login"){ try { await store.login(); location.reload(); } catch(err){ const c = (err && err.code) || "unknown";
+    openSheet(`<h2>Sign-in didn't finish</h2><p>${c.includes("popup-blocked")||c.includes("operation-not-supported")||c.includes("web-storage")?"This browser blocked the Google sign-in window. Open the site in Safari or Chrome itself (not inside another app) and try again.":c.includes("popup-closed")||c.includes("cancelled")?"The Google window was closed before sign-in finished.":"Google sign-in returned an error."}</p><p class="muted" style="font-size:.85rem;margin-top:8px">Error code: ${esc(c)}</p><div class="foot"><button class="btn" data-act="login">Try again</button><button class="btn ghost" type="button" data-act="close">Close</button></div>`, false); } return; }
   if (act==="logout"){ try { await store.logout(); } catch {} location.reload(); return; }
   if (act==="add-date") return openForm("dates", null, v ? {vendorId:v} : {date:b.dataset.d});
   if (act==="add-idea") return openForm("ideas", null, {who:v});
