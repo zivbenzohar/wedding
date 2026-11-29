@@ -1,12 +1,11 @@
 rules_version = '2';
 // Only the two of us can read or write anything.
-// Replace the two addresses with your Google (Gmail) addresses, then paste
-// this whole file into Firebase console > Firestore Database > Rules > Publish.
+// Paste this whole file into Firebase console > Firestore Database > Rules > Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isUs() {
       return request.auth != null
-        && request.auth.token.email in ['YOUR_EMAIL@gmail.com', 'PARTNER_EMAIL@gmail.com'];
+        && request.auth.token.email in ['ziv.ben.zohar@gmail.com', 'ido2666@gmail.com', 'Ido2666@gmail.com'];
     }
     match /{document=**} {
       allow read, write: if isUs();

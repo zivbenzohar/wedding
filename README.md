@@ -10,7 +10,7 @@ Plain HTML/CSS/JS, hosted on GitHub Pages, data in Firebase (Firestore) behind G
 - `store-firebase.js` – Google sign-in and saving to Firestore.
 - `firebase-config.js` – the Firebase project's web settings.
 - `firestore.rules` – who may read/write (only the two of us).
-- `salim.mp3` – the background song (add it yourself; the music button appears once the file exists).
+- Background song: Salim, played from YouTube (video id in `app.html`, `SONG_YT`).
 
 ## One-time setup
 1. **Firebase → Authentication → Sign-in method:** enable **Google**.

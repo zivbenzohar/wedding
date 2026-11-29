@@ -25,7 +25,6 @@ async function imageToDataUrl(file, max = 1000, quality = 0.72) {
 
 window.__storeFactory = () => ({
   name: "firebase",
-  staticSong: "salim.mp3",
   async init() {
     if (!configured) return { ok: false, note: "Almost there: firebase-config.js still needs your project's settings." };
     const user = await new Promise(r => { const off = onAuthStateChanged(auth, u => { off(); r(u); }); });
@@ -43,7 +42,7 @@ window.__storeFactory = () => ({
   remove(c, id) { return deleteDoc(doc(db, c, id)); },
   putSettings(data) { return setDoc(doc(db, "settings", "main"), data); },
   uploadImage(file) { return imageToDataUrl(file); },
-  uploadAudio() { return Promise.reject(new Error("Put salim.mp3 in the site folder instead.")); },
+  uploadAudio() { return Promise.reject(new Error("The song plays from YouTube.")); },
   unupload() {},
   blobUrl(id) { return id; },
   download(filename, data) {

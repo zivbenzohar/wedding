@@ -299,6 +299,7 @@ footer svg.dog{width:120px;height:auto}
   <span id="music-label">Salim</span>
 </button>
 <audio id="audio" loop preload="none"></audio>
+<div style="position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none" aria-hidden="true"><div id="ytp"></div></div>
 <div id="modal-root"></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -784,7 +785,7 @@ function openPrefs(){
     <h3>Background song</h3>
     ${cap.canSong ? `<div class="muted">${s.songId?`Playing: <b>${esc(s.songName||"Salim")}</b>. It starts on your first tap, and the button in the corner mutes it.`:"No song yet. Upload an MP3 of Salim and it plays in the background."}</div>
       <div><label class="btn ghost sm" for="p_song" style="cursor:pointer">${s.songId?"Replace song":"Upload song"}</label><input type="file" id="p_song" accept="audio/*" class="sr"></div>`
-      : `<div class="muted">The song plays from the file <b>salim.mp3</b> in the site's folder. It starts on your first tap, and the button in the corner mutes it.</div>`}
+      : `<div class="muted"><b>Salim</b> plays from YouTube. It starts on your first tap, and the button in the corner mutes it.</div>`}
     <h3>Photos for the top of the page</h3>
     <div class="muted">Without photos, the wine-and-dog drawing shows. Add up to 6 of yours (or the dog's) and they rotate.</div>
     ${bg.length?`<div class="row">${bg.map(id=>`<div style="position:relative"><img src="${esc(store.blobUrl(id))}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">${w?`<button type="button" class="icon-btn" style="position:absolute;top:-8px;right:-8px;background:var(--paper-2)" aria-label="Remove photo" data-act="rm-bg" data-v="${esc(id)}">✕</button>`:""}</div>`).join("")}</div>`:""}
@@ -809,24 +810,45 @@ setInterval(() => { const el = document.getElementById("count"); const wd = S.se
 setInterval(() => { const img = document.getElementById("hero-photo"); const bg = S.settings.bgImages||[]; if (!img || bg.length<2) return;
   const i = (bg.indexOf(img.dataset.cur || bg[0]) + 1) % bg.length; img.dataset.cur = bg[i]; img.src = store.blobUrl(bg[i]); }, 8000);
 
-/* ---------- music ---------- */
+/* ---------- music ----------
+   Salim plays from YouTube (hidden mini player). An uploaded song (preview only) wins if present.
+   Browsers only allow sound after a tap, so it starts on the first tap anywhere. */
+const SONG_YT = "3mhmmra_s5c";
 let musicWanted = true; try { musicWanted = localStorage.getItem("music")!=="off"; } catch {}
-let musicSrc = null;
+let musicSrc = null, mode = null, yt = null, ytReady = false, ytPlaying = false, ytPending = false;
+function loadYT(){
+  if (window.YT || document.getElementById("yt-api")) return;
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player("ytp", { width:200, height:113, videoId:SONG_YT,
+      playerVars:{ loop:1, playlist:SONG_YT, controls:0, playsinline:1, rel:0, modestbranding:1 },
+      events:{ onReady:() => { ytReady = true; try { yt.setVolume(55); } catch {} if (ytPending) yt.playVideo(); },
+               onStateChange:e => { ytPlaying = e.data === 1; syncMusic(); },
+               onError:() => { $("#music").hidden = true; } } });
+  };
+  const sc = document.createElement("script"); sc.id = "yt-api"; sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc);
+}
 function setupMusic(){
   const btn = $("#music"), au = $("#audio");
-  const src = S.settings.songId ? store.blobUrl(S.settings.songId) : store.staticSong;
-  if (!src || !cap.ok){ btn.hidden = true; return; }
-  btn.hidden = false;
-  $("#music-label").textContent = S.settings.songName ? S.settings.songName.replace(/\.[a-z0-9]+$/i,"").slice(0,24) : "Salim";
-  if (musicSrc !== src){ const playing = !au.paused; musicSrc = src; au.src = src; if (playing) au.play().catch(()=>{}); }
-  syncMusic();
+  if (!cap.ok){ btn.hidden = true; return; }
+  if (S.settings.songId){
+    mode = "audio"; const src = store.blobUrl(S.settings.songId);
+    $("#music-label").textContent = S.settings.songName ? S.settings.songName.replace(/\.[a-z0-9]+$/i,"").slice(0,24) : "Salim";
+    if (musicSrc !== src){ const playing = !au.paused; musicSrc = src; au.src = src; if (playing) au.play().catch(()=>{}); }
+  } else if (SONG_YT && store.name !== "claude"){
+    mode = "yt"; $("#music-label").textContent = "Salim"; loadYT();
+  } else { btn.hidden = true; return; }
+  btn.hidden = false; syncMusic();
 }
-function syncMusic(){ const on = !$("#audio").paused, b = $("#music"); b.classList.toggle("playing", on); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Mute" : "Play"; }
+const isPlaying = () => mode==="yt" ? ytPlaying : !$("#audio").paused;
+function syncMusic(){ const on = isPlaying(), b = $("#music"); b.classList.toggle("playing", on); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Mute" : "Play"; }
 $("#audio").addEventListener("play", syncMusic); $("#audio").addEventListener("pause", syncMusic);
-$("#audio").addEventListener("error", () => { if (store.staticSong && musicSrc===store.staticSong) $("#music").hidden = true; });
-function playMusic(){ const au=$("#audio"); if (!musicSrc) return; au.volume = .55; au.play().catch(()=>{}); }
-document.addEventListener("pointerdown", e => { if (e.target.closest("#music")) return; if (musicWanted && musicSrc && $("#audio").paused) playMusic(); }, {capture:true});
-$("#music").addEventListener("click", () => { const au=$("#audio"); if (au.paused){ musicWanted=true; playMusic(); } else { musicWanted=false; au.pause(); } try { localStorage.setItem("music", musicWanted?"on":"off"); } catch {} });
+function playMusic(){
+  if (mode==="yt"){ if (ytReady) yt.playVideo(); else ytPending = true; return; }
+  const au=$("#audio"); if (!musicSrc) return; au.volume = .55; au.play().catch(()=>{});
+}
+function pauseMusic(){ if (mode==="yt"){ ytPending = false; if (ytReady) yt.pauseVideo(); } else $("#audio").pause(); }
+document.addEventListener("pointerdown", e => { if (e.target.closest("#music")) return; if (musicWanted && mode && !isPlaying()) playMusic(); }, {capture:true});
+$("#music").addEventListener("click", () => { if (!isPlaying()){ musicWanted=true; playMusic(); } else { musicWanted=false; pauseMusic(); } try { localStorage.setItem("music", musicWanted?"on":"off"); } catch {} });
 
 /* ---------- csv & downloads ---------- */
 function parseCsv(text){
