@@ -1,7 +1,7 @@
 <title>Our Wedding Plan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Jost:wght@300;400;500;600&family=Mea+Culpa&family=Amatic+SC:wght@400;700&family=Shantell+Sans:ital,wght@0,300..700;1,300..700&family=Playpen+Sans+Hebrew:wght@300..600&display=swap">
 <style>
 /* World: a garden-party sketchbook. Deep garden green and warm cream bands with scalloped edges,
    cream line-art doodles (Vespa, wine, cocktail, ring) and one coloured French bulldog.
@@ -338,6 +338,146 @@ footer .hand{margin-top:6px}
 @media (max-width:700px){.calc-grid{grid-template-columns:1fr}}
 .calc-grid h3{font-family:var(--f-display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:1.5rem;margin-bottom:10px;letter-spacing:-.01em}
 
+/* ===== v4: hand-lettered layer ===== */
+:root{--f-scr:"Mea Culpa","Fraunces",cursive;--f-cap:"Amatic SC","Playpen Sans Hebrew",sans-serif;--f-note:"Shantell Sans","Playpen Sans Hebrew","Jost",sans-serif;--tape:rgba(236,214,170,.72)}
+.scr{font-family:var(--f-scr);font-weight:400;font-style:normal;letter-spacing:0;text-transform:none}
+.cap{font-family:var(--f-cap);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-style:normal}
+.hand{font-family:var(--f-note);font-style:italic;font-weight:500;font-size:1.06rem;line-height:1.45}
+[dir=auto]{unicode-bidi:plaintext}
+
+/* hero */
+.names{font-family:var(--f-scr);font-style:normal;font-weight:400;font-variation-settings:normal;font-size:clamp(4.4rem,13vw,8.2rem);line-height:.9;letter-spacing:0;text-shadow:0 6px 30px rgba(8,26,16,.25)}
+.names em{font-family:var(--f-scr);font-weight:400;font-size:.8em;color:var(--accent-2);transform:none;padding:0 .04em}
+.tag{font-family:var(--f-cap);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(1.7rem,4.4vw,2.5rem);color:var(--leaf);margin-top:2px;line-height:1}
+.moon-line{color:var(--accent-2);font-size:1.02rem;margin-top:4px}
+.hero .names{margin-top:4px;padding-bottom:.12em}
+.when{font-family:var(--f-note);font-size:1.02rem}
+.when .hand{font-size:1.1rem}
+.count b{font-family:var(--f-cap);font-size:3rem;font-weight:700;letter-spacing:.02em}
+.ha-vespa{color:var(--deep)}
+.ha-vespa{filter:drop-shadow(0 0 0 #fffcf5) drop-shadow(0 12px 16px rgba(8,26,16,.3))}
+.ha-dog{width:230px}
+.polas{display:flex;justify-content:center;align-items:flex-end;margin-bottom:18px;min-height:20px}
+.pola{position:relative;margin:0 -14px;width:138px;padding:8px 8px 0;background:#fffcf5;border:0;border-radius:3px;box-shadow:0 2px 4px rgba(8,26,16,.2),0 18px 30px -12px rgba(8,26,16,.6);color:var(--ink);cursor:pointer;font:inherit;transition:transform .5s var(--ease)}
+.pola img,.pola .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e6dfcf;border-radius:1px}
+.pola .ph{display:grid;place-items:center;font-family:var(--f-note);font-size:.88rem;color:var(--ink-soft);border:1.5px dashed var(--line-2)}
+.pola figcaption{font-family:var(--f-scr);font-size:1.7rem;line-height:1.5;text-align:center;color:var(--ink)}
+.pola::before{content:"";position:absolute;top:-10px;left:50%;width:62px;height:20px;transform:translateX(-50%) rotate(-4deg);background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pola.p0{transform:rotate(-7deg)}.pola.p1{transform:rotate(4deg) translateY(-10px);z-index:1}.pola.p2{transform:rotate(9deg)}
+.pola:hover{transform:rotate(0) translateY(-8px) scale(1.04);z-index:3}
+.pola.solo{transform:rotate(-4deg)}
+@media (max-width:700px){.pola{width:108px}.pola figcaption{font-size:1.35rem}}
+
+/* section titles: script + hand caps */
+.sec-head h2{font-family:var(--f-cap);font-variation-settings:normal;letter-spacing:0;line-height:.95;font-size:clamp(3.2rem,9vw,5rem)}
+.sec-head h2 .cap{letter-spacing:.03em}
+.sec-head h2 .scr{font-size:.8em;color:var(--accent);margin:0 .06em;display:inline-block;transform:rotate(-4deg) translateY(.06em)}
+.band.green .sec-head h2 .scr{color:var(--accent-2)}
+.sec-head .sub{font-family:var(--f-note);font-style:italic;font-weight:400;font-size:1.05rem;margin-top:6px}
+.sheet h2{font-family:var(--f-cap);font-style:normal;font-variation-settings:normal;font-size:2.8rem;line-height:1;margin-bottom:16px;letter-spacing:.02em}
+.sheet h2 .scr{color:var(--accent);font-size:.85em;margin-right:.08em}
+.mini-title{text-align:center;font-family:var(--f-cap);font-size:2.4rem;margin:38px 0 14px;line-height:1}
+.mini-title .scr{color:var(--accent);font-size:.9em}
+.ideas h3{font-family:var(--f-cap);font-style:normal;font-variation-settings:normal;font-size:2.4rem;letter-spacing:.02em}
+.ideas h3 .scr{color:var(--accent-2);font-size:.85em}
+.glance b{font-family:var(--f-cap);font-weight:700;font-size:3.2rem}
+.glance span{font-family:var(--f-note);font-style:italic;font-weight:500;font-size:.95rem}
+.stat .v{font-family:var(--f-cap);font-weight:700;font-size:2.4rem;letter-spacing:.02em}
+
+/* user content in a hand that reads well */
+.item .t,.tl-item .t,.ticket .t,.idea .txt,td b,.vname{font-family:var(--f-note)}
+
+/* to-do: notebook + timeline */
+.notebook{position:relative;background:var(--paper-2);border-radius:6px 22px 22px 6px;padding:22px 22px 26px 64px;box-shadow:var(--shadow);
+  background-image:repeating-linear-gradient(transparent 0 43px,rgba(42,90,61,.12) 43px 44px),linear-gradient(90deg,transparent 46px,rgba(210,111,79,.35) 46px 47.5px,transparent 47.5px);background-position:0 18px,0 0}
+.notebook::before{content:"";position:absolute;left:14px;top:22px;bottom:22px;width:14px;background:radial-gradient(circle at 7px 7px,var(--paper) 5px,rgba(31,70,50,.25) 5.5px,transparent 6.5px) 0 0/14px 44px repeat-y}
+.nb-head{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:-4px 0 10px}
+.nb-head .hand{color:var(--accent)}
+.nb-prog{width:min(220px,45%);height:14px;overflow:visible}
+.nb-prog path{fill:none;stroke-width:5;stroke-linecap:round}
+.nb-track{stroke:var(--sage)}.nb-fill{stroke:var(--green);transition:stroke-dasharray .8s var(--ease)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl-item{position:relative;display:flex;align-items:flex-start;gap:14px;padding:12px 0 12px;min-height:44px}
+.tl-item + .tl-item{border-top:1px dashed transparent}
+.tl-date{flex:none;width:52px;margin-left:-58px;text-align:center;font-family:var(--f-cap);line-height:.9;color:var(--green)}
+.tl-date b{display:block;font-size:1.9rem;font-weight:700}
+.tl-date span{font-size:1rem;font-weight:700;letter-spacing:.08em}
+.tl-date.none span{font-size:.95rem;color:var(--ink-soft);line-height:1}
+.tl-date.late{color:var(--wine)}
+.tl-pin{flex:none;padding-top:2px}
+.check{width:26px;height:26px;border:0;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 2.5C7 2 2.6 6.5 2.8 12.6c.2 6.4 4.8 10.8 10.6 10.6 6-.2 10-4.6 9.8-10.6C23 7 19.4 2.4 12.4 3.2' fill='none' stroke='%232a5a3d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.check:checked{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 2.5C7 2 2.6 6.5 2.8 12.6c.2 6.4 4.8 10.8 10.6 10.6 6-.2 10-4.6 9.8-10.6C23 7 19.4 2.4 12.4 3.2' fill='%232a5a3d' stroke='%232a5a3d' stroke-width='2'/%3E%3Cpath d='M7.5 13.5c1.8 1 3 2.4 3.8 4.2 2.4-5 5-8 8.4-10.4' fill='none' stroke='%23fffcf5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;animation:popcheck .45s var(--ease)}
+@keyframes popcheck{0%{transform:scale(.6) rotate(-20deg)}100%{transform:none}}
+.tl-item .t{font-size:1.12rem;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.tl-item.done .t{color:var(--ink-soft);text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 C20 3 40 8 60 4 S90 5 99 5' fill='none' stroke='%23d26f4f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 55%/100% .5em no-repeat;display:inline}
+.tl-item.done .tl-date{opacity:.45}
+.tl-item .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:.84rem}
+.who{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:50%;font-family:var(--f-cap);font-weight:700;font-size:1rem;line-height:1;color:var(--paper-2);background:var(--green)}
+.who-b{background:var(--accent)}.who-both{background:var(--deep);border-radius:13px}
+.ttag{font-family:var(--f-note);font-style:italic;color:var(--ink-soft)}
+.tl-item .late{font-family:var(--f-cap);font-weight:700;font-size:1.05rem;letter-spacing:.06em;color:var(--wine);transform:rotate(-3deg);display:inline-block}
+.note-txt{font-family:var(--f-note);font-size:.9rem;color:var(--ink-soft);white-space:pre-wrap;margin-top:4px}
+.tl-item .actions{opacity:.35;transition:opacity .2s}
+.tl-item:hover .actions,.tl-item:focus-within .actions{opacity:1}
+@media (hover:none){.tl-item .actions{opacity:.8}}
+@media (max-width:600px){.notebook{padding:18px 12px 22px 60px}.notebook::before{left:8px}}
+
+/* venues: taped cards with a status stamp */
+.vcard{padding-top:26px;border-radius:4px 4px 18px 4px}
+.vcard::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cards .vcard:nth-child(3n+1){rotate:-.6deg}.cards .vcard:nth-child(3n+2){rotate:.5deg}
+.vtype{font-family:var(--f-cap);font-weight:700;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vname{font-size:1.4rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere;padding-right:70px}
+.stamp{position:absolute;top:18px;right:14px;font-family:var(--f-cap);font-weight:700;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border:2px solid currentColor;border-radius:8px;transform:rotate(8deg);opacity:.85;line-height:1.2;max-width:110px;text-align:center}
+.stamp.s-good{color:var(--good)}.stamp.s-wine{color:var(--accent)}.stamp.s-ink{color:var(--green)}.stamp.s-soft{color:var(--ink-soft)}
+.vcard .actions{position:absolute;bottom:10px;right:10px}
+.vcard > div:last-child{padding-bottom:26px}
+
+/* dates: ticket stubs */
+.tickets{display:flex;flex-direction:column;gap:12px}
+.tickets.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ticket{position:relative;display:flex;align-items:stretch;background:var(--paper-2);border-radius:14px;box-shadow:var(--shadow);color:var(--ink);min-height:84px;
+  -webkit-mask:radial-gradient(circle 9px at 78px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 78px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 78px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 78px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket[role=button]{cursor:pointer;transition:transform .3s var(--ease)}
+.ticket[role=button]:hover{transform:translateY(-3px) rotate(-.5deg)}
+.stub{flex:none;width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--vc,var(--green));color:#fffcf5;font-family:var(--f-cap);font-weight:700;line-height:.95;border-right:2px dashed rgba(255,252,245,.7)}
+.stub b{font-size:2.3rem}
+.stub span{font-size:1.02rem;letter-spacing:.1em}
+.tk-body{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.ticket .t{font-weight:600;font-size:1.08rem;overflow-wrap:anywhere}
+.ticket .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-soft)}
+.ticket .actions{align-self:center;padding-right:8px}
+
+/* ideas: pinned notes */
+.idea{position:relative;border-radius:3px;padding:20px 16px 14px;background:#fffcf5;border:0}
+.idea::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(3deg);background:var(--tape)}
+.ideas > div > div > .idea:nth-child(odd){rotate:-1.2deg}.ideas > div > div > .idea:nth-child(even){rotate:1deg}
+.idea:nth-child(3n){background:#fdf0e6}
+.idea .txt{font-size:1.08rem;line-height:1.45}
+.idea img{border-radius:2px}
+.idea.has-img{padding-top:12px}
+
+/* forms that feel written, not filled */
+.sheet{background:var(--paper-2) linear-gradient(transparent,transparent)}
+.sheet label.f{font-family:var(--f-cap);font-weight:700;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green);gap:0}
+.sheet :is(input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=tel],input[type=url],input[type=email],select,textarea){
+  font-family:var(--f-note);font-size:1.1rem;text-transform:none;letter-spacing:0;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--line-2);border-radius:0;padding:8px 2px;box-shadow:none}
+.sheet :is(input,select,textarea):focus{border-bottom:2px solid var(--accent);box-shadow:none;background:rgba(242,201,182,.15)}
+.sheet textarea{border:2px dashed var(--line-2);border-radius:12px;padding:10px}
+.sheet .foot{margin-top:20px}
+.toast{font-family:var(--f-note);font-style:italic}
+footer .hand{font-size:1.05rem}
+.calc-grid :is(input,select){font-family:var(--f-note)}
+.notebook{padding-left:86px;background-image:repeating-linear-gradient(transparent 0 43px,rgba(42,90,61,.12) 43px 44px),linear-gradient(90deg,transparent 72px,rgba(210,111,79,.35) 72px 73.5px,transparent 73.5px)}
+.notebook::before{left:10px}
+.tl-date{width:54px;margin-left:-72px}
+@media (max-width:700px){.ha-dog{width:128px}}
+@media (max-width:600px){.notebook{padding:16px 12px 22px 66px;background-image:repeating-linear-gradient(transparent 0 43px,rgba(42,90,61,.12) 43px 44px),linear-gradient(90deg,transparent 56px,rgba(210,111,79,.35) 56px 57.5px,transparent 57.5px)}.notebook::before{display:none}.tl-date{width:46px;margin-left:-60px}.tl-item{gap:10px}}
+.cal-head h3,.calc-grid h3,h3.script,.frame .script{font-family:var(--f-cap);font-style:normal;font-variation-settings:normal;font-weight:700;letter-spacing:.04em}
+.cal-head h3{font-size:2.3rem}.calc-grid h3{font-size:2rem}
+h3.script{font-size:2.4rem!important}
+.band.green h3.script{color:var(--paper-2)}
+
 </style>
 
 <!-- shared drawing defs: sketchy line wobble + watercolor bleed + illustrations -->
@@ -346,32 +486,53 @@ footer .hand{margin-top:6px}
     <filter id="sk"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
     <filter id="wash"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7"/><feGaussianBlur stdDeviation="0.6"/></filter>
     <symbol id="ribbon" viewBox="0 0 320 26"><path d="M2 14 C30 2 52 24 82 13 S128 3 146 12 c12 6 6 16 -3 11 c-8 -5 5 -15 16 -10 c10 4 -1 14 -6 8 c-4 -6 12 -10 22 -7 C190 18 214 4 240 13 S290 22 318 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" filter="url(#sk)"/></symbol>
-    <symbol id="frenchie" viewBox="0 0 200 240"><g stroke="#20342a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M58 150 C36 172 30 206 36 236 L164 236 C170 206 164 172 142 150Z" fill="#e3c39b"/>
-  <path d="M84 168 C78 192 80 214 88 232 L112 232 C120 214 122 192 116 168Z" fill="#f6ead8" stroke="none"/>
-  <path d="M70 190 C66 206 66 222 68 236" fill="none"/>
-  <path d="M130 190 C134 206 134 222 132 236" fill="none"/>
-  <path d="M48 236 C48 226 68 224 76 232 C78 236 74 238 70 238 L52 238 C49 238 48 237 48 236Z" fill="#e3c39b"/>
-  <path d="M152 236 C152 226 132 224 124 232 C122 236 126 238 130 238 L148 238 C151 238 152 237 152 236Z" fill="#e3c39b"/>
-  <path d="M57 230 v6 M64 229 v7 M143 230 v6 M136 229 v7" stroke-width="2"/>
-  <path d="M54 98 C38 80 26 52 30 30 C32 20 44 16 56 22 C74 32 86 52 92 76Z" fill="#e3c39b"/>
-  <path d="M146 98 C162 80 174 52 170 30 C168 20 156 16 144 22 C126 32 114 52 108 76Z" fill="#e3c39b"/>
-  <path d="M56 86 C46 72 40 54 42 38 C50 32 60 38 68 46 C76 56 82 66 84 76Z" fill="#e7a99a" stroke="none"/>
-  <path d="M144 86 C154 72 160 54 158 38 C150 32 140 38 132 46 C124 56 118 66 116 76Z" fill="#e7a99a" stroke="none"/>
-  <path d="M54 86 C76 66 124 66 146 86 C164 102 168 130 158 148 C148 166 124 172 100 172 C76 172 52 166 42 148 C32 130 36 102 54 86Z" fill="#e3c39b"/>
-  <path d="M68 128 C68 114 86 108 100 113 C114 108 132 114 132 128 C134 150 120 162 100 162 C80 162 66 150 68 128Z" fill="#3b2f27" stroke="none"/>
-  <path d="M88 84 C95 90 105 90 112 84 M93 76 C97 79 103 79 107 76" fill="none" stroke-width="2.2"/>
-  
-  <circle cx="70" cy="114" r="11.5" fill="#20342a"/><circle cx="130" cy="114" r="11.5" fill="#20342a"/>
-  <circle cx="74" cy="109" r="3.4" fill="#fff" stroke="none"/><circle cx="134" cy="109" r="3.4" fill="#fff" stroke="none"/>
-  <path d="M84 125 C84 116 116 116 116 125 C116 133 107 137 100 137 C93 137 84 133 84 125Z" fill="#14211a" stroke="#14211a"/>
-  <path d="M91 122 C94 119 98 119 100 121" stroke="#7d8a84" stroke-width="1.8" fill="none"/>
-  <path d="M100 137 V143 M100 143 C92 153 76 155 66 145 M100 143 C108 153 124 155 134 145" fill="none" stroke="#e3c39b" stroke-width="2.6"/>
-  <path d="M93 151 C95 160 105 160 107 151" fill="#e2788a" stroke="#14211a" stroke-width="2"/>
-  <path d="M58 158 C78 174 122 174 142 158" fill="none" stroke="#c86b52" stroke-width="4.5"/>
-  <path d="M100 174 L80 163 L82 185Z M100 174 L120 163 L118 185Z" fill="#c86b52"/>
-  <circle cx="100" cy="174" r="5" fill="#a8523d"/>
-</g></symbol>
+    <symbol id="frenchie" viewBox="0 0 200 240">
+  <clipPath id="moonClip"><path d="M58 150 C36 172 30 206 36 236 L164 236 C170 206 164 172 142 150Z M54 86 C76 66 124 66 146 86 C164 102 168 130 158 148 C148 166 124 172 100 172 C76 172 52 166 42 148 C32 130 36 102 54 86Z M54 98 C36 78 24 46 28 22 C30 12 42 8 54 14 C74 26 88 50 94 76Z M146 98 C164 78 176 46 172 22 C170 12 158 8 146 14 C126 26 112 50 106 76Z"/></clipPath>
+
+<g stroke-linecap="round" stroke-linejoin="round">
+  <!-- sticker halo -->
+  <g fill="#fffcf5" stroke="#fffcf5" stroke-width="12">
+    <path d="M58 150 C36 172 30 206 36 236 L164 236 C170 206 164 172 142 150Z"/>
+    <path d="M54 98 C36 78 24 46 28 22 C30 12 42 8 54 14 C74 26 88 50 94 76Z"/><path d="M146 98 C164 78 176 46 172 22 C170 12 158 8 146 14 C126 26 112 50 106 76Z"/>
+    <path d="M54 86 C76 66 124 66 146 86 C164 102 168 130 158 148 C148 166 124 172 100 172 C76 172 52 166 42 148 C32 130 36 102 54 86Z"/>
+    <path d="M44 236 C44 226 70 222 80 232 L80 240 L44 240Z M156 236 C156 226 130 222 120 232 L120 240 L156 240Z"/>
+  </g>
+  <g fill="#5b4636" stroke="#1b1511" stroke-width="3">
+    <path d="M58 150 C36 172 30 206 36 236 L164 236 C170 206 164 172 142 150Z"/>
+    <path d="M54 98 C36 78 24 46 28 22 C30 12 42 8 54 14 C74 26 88 50 94 76Z"/><path d="M146 98 C164 78 176 46 172 22 C170 12 158 8 146 14 C126 26 112 50 106 76Z"/>
+  </g>
+  <path d="M56 86 C44 68 38 46 40 30 C48 26 58 32 66 42 C76 54 82 66 86 78Z M144 86 C156 68 162 46 160 30 C152 26 142 32 134 42 C124 54 118 66 114 78Z" fill="#8e6556"/>
+  <path d="M54 86 C76 66 124 66 146 86 C164 102 168 130 158 148 C148 166 124 172 100 172 C76 172 52 166 42 148 C32 130 36 102 54 86Z" fill="#5b4636" stroke="#1b1511" stroke-width="3"/>
+  <!-- brindle -->
+  <g clip-path="url(#moonClip)" fill="none" stroke="#2c211a" stroke-width="3.2" opacity=".85">
+    <path d="M40 120 C46 112 50 104 52 94 M48 140 C56 128 60 118 62 104 M150 118 C156 110 158 100 158 92 M140 140 C150 128 154 116 156 106 M60 82 C64 76 70 72 76 70 M124 70 C132 72 138 78 142 84"/>
+    <path d="M42 180 C52 170 58 160 60 150 M40 206 C52 196 60 182 64 168 M44 228 C54 220 62 208 66 196 M160 180 C150 170 144 160 142 152 M162 206 C150 196 142 182 138 168 M158 228 C148 220 140 208 136 196"/>
+    <path d="M38 40 C44 50 48 60 50 72 M162 40 C156 50 152 60 150 72" stroke-width="2.4"/>
+  </g>
+  <!-- white chest blaze -->
+  <path d="M86 170 C82 186 82 204 88 222 C92 232 108 232 112 222 C118 204 118 186 114 170Z" fill="#f4eee4"/>
+  <!-- legs + paws -->
+  <path d="M70 190 C66 206 66 222 68 236 M130 190 C134 206 134 222 132 236" fill="none" stroke="#1b1511" stroke-width="3"/>
+  <path d="M46 236 C46 226 68 224 76 232 C78 236 74 238 70 238 L50 238 C47 238 46 237 46 236Z" fill="#5b4636" stroke="#1b1511" stroke-width="3"/>
+  <path d="M154 236 C154 226 132 224 124 232 C122 236 126 238 130 238 L150 238 C153 238 154 237 154 236Z" fill="#f4eee4" stroke="#1b1511" stroke-width="3"/>
+  <!-- dark muzzle -->
+  <path d="M68 130 C68 116 86 110 100 115 C114 110 132 116 132 130 C134 150 120 162 100 162 C80 162 66 150 68 130Z" fill="#1f1814"/>
+  <path d="M88 86 C95 92 105 92 112 86" fill="none" stroke="#2c211a" stroke-width="2.4"/>
+  <!-- eyes: amber -->
+  <circle cx="70" cy="113" r="12" fill="#1b1511"/><circle cx="130" cy="113" r="12" fill="#1b1511"/>
+  <circle cx="70" cy="113" r="8.5" fill="#a8692c"/><circle cx="130" cy="113" r="8.5" fill="#a8692c"/>
+  <circle cx="70" cy="114" r="5" fill="#120d0a"/><circle cx="130" cy="114" r="5" fill="#120d0a"/>
+  <circle cx="73.5" cy="109" r="2.8" fill="#fff"/><circle cx="133.5" cy="109" r="2.8" fill="#fff"/>
+  <!-- nose -->
+  <path d="M85 126 C85 117 115 117 115 126 C115 134 107 138 100 138 C93 138 85 134 85 126Z" fill="#0d0a08"/>
+  <path d="M92 122 C95 119 99 119 101 121" stroke="#6b6460" stroke-width="1.8" fill="none"/>
+  <path d="M100 138 V144 M100 144 C92 153 78 155 68 146 M100 144 C108 153 122 155 132 146" fill="none" stroke="#4a3a30" stroke-width="2.4"/>
+  <path d="M92 151 C94 162 106 162 108 151" fill="#e2788a" stroke="#0d0a08" stroke-width="2"/>
+  <!-- black collar + moon tag -->
+  <path d="M56 158 C78 176 122 176 144 158" fill="none" stroke="#151515" stroke-width="6"/>
+  <path d="M106 176 A9 9 0 1 1 96 168 A7 7 0 1 0 106 176Z" fill="#e9c46a" stroke="#8a6a1c" stroke-width="1.6"/>
+</g>
+</symbol>
     <symbol id="glasses" viewBox="0 0 300 230">
       <g transform="rotate(-38 220 60)">
         <path d="M200 20 L240 20 L240 110 C240 125 232 130 232 140 L232 170 L208 170 L208 140 C208 130 200 125 200 110Z" fill="var(--accent)" opacity=".22" filter="url(#wash)"/>
@@ -419,7 +580,7 @@ footer .hand{margin-top:6px}
     <symbol id="dd-guests" viewBox="0 0 66 66"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)"><path d="M8 20 h50 v34 h-50z M8 20 l25 20 l25-20"/><path d="M33 33 c-3-5-10-3-8 2 c1 3 8 7 8 7 s7-4 8-7 c2-5-5-7-8-2z" class="acc" transform="translate(0 -24)"/></g></symbol>
   
     <symbol id="vespa" viewBox="0 0 140 100">
-      <path d="M18 70 C14 50 30 40 52 42 C66 43 72 52 72 66 L18 70Z" fill="var(--accent)" opacity=".28" filter="url(#wash)"/>
+      <path d="M18 70 C14 50 30 40 52 42 C66 43 72 52 72 66 L18 70Z" fill="#fffcf5"/>
       <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sk)">
         <circle cx="32" cy="78" r="13"/><circle cx="32" cy="78" r="4"/><circle cx="110" cy="78" r="13"/><circle cx="110" cy="78" r="4"/>
         <path d="M16 70 C12 50 28 40 52 42 C66 43 73 52 72 68 L46 68"/>
@@ -482,7 +643,7 @@ footer .hand{margin-top:6px}
 <button class="fab" id="fab" type="button" data-act="quick" aria-label="Add something"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add</span></button>
 
 <footer class="wrap">
-  <svg class="dog" viewBox="0 0 200 240" role="img" aria-label="Our French bulldog"><use href="#frenchie"/></svg>
+  <svg class="dog" viewBox="0 0 200 240" role="img" aria-label="Moon, our French bulldog"><use href="#frenchie"/></svg>
   <p class="hand">Planned with love, a little wine, and one very small dog.</p>
   <p class="muted" id="status" style="font-size:.8rem;margin-top:10px"></p>
 </footer>
@@ -565,7 +726,7 @@ const longDate = s => { try { return new Intl.DateTimeFormat("en-GB",{weekday:"l
 const hebDate = s => { try { return new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(new Date(s+"T12:00:00")); } catch { return ""; } };
 const safeUrl = u => /^https:\/\//i.test(String(u||"")) ? String(u) : "";
 const name1 = () => S.settings.name1 || "Ziv";
-const name2 = () => S.settings.name2 || "Partner";
+const name2 = () => S.settings.name2 || "Ido";
 const whoLabel = w => w==="a" ? name1() : w==="b" ? name2() : w==="both" ? "Both" : "";
 const vendorById = id => S.vendors.find(v => v.id === id);
 const vColor = id => { let h=0; for (const c of String(id)) h = (h*31 + c.charCodeAt(0))>>>0; return SWATCH[h % SWATCH.length]; };
@@ -667,8 +828,8 @@ function openForm(coll, id, preset){
   for (const f of sch.fields){ const h = fieldHtml(f, cur[f.k]); if (f.half) buf.push(h); else { flush(); body += h; } }
   flush();
   openSheet(`<form id="form" data-c="${coll}" data-id="${esc(id||"")}" novalidate>
-      <h2>${id?"Edit ":"Add "}${esc(sch.title)}</h2>${body}
-      <div class="foot"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div></form>`);
+      <h2><span class="scr">${id?"edit":"add"}</span> <span class="cap">${esc(sch.title)}</span></h2>${body}
+      <div class="foot"><button class="btn lg" type="submit">${id?"Save changes":"Add it"}</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div></form>`);
 }
 function openSheet(inner, focus=true){
   $("#modal-root").innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
@@ -737,13 +898,14 @@ function render(){
   calcUpdate(); spy();
   if (keepId){ const el = document.getElementById(keepId); if (el){ el.focus({preventScroll:true}); try{ if(caret!=null) el.setSelectionRange(caret,caret); }catch{} } }
 }
+const TITLES = {todo:`<span class="cap">Things</span> <span class="scr">to do</span>`, venues:`<span class="cap">Venues</span> <span class="scr">&amp; people to meet</span>`, dates:`<span class="scr">save the</span> <span class="cap">Dates</span>`, budget:`<span class="scr">the</span> <span class="cap">Budget</span>`, calculator:`<span class="cap">Price</span> <span class="scr">per guest</span>`, ideas:`<span class="cap">Ideas</span> <span class="scr">&amp; dreams</span>`, guests:`<span class="scr">the</span> <span class="cap">Guest list</span>`};
 const GREEN = new Set(["venues","budget","ideas"]);
 const SIDES = {todo:["cocktail","ring"],venues:["vespa","sprig"],dates:["ring","cheers"],budget:["cheers","cocktail"],calculator:["sprig","vespa"],ideas:["frenchie","cheers"],guests:["cheers","frenchie"]};
 const VB = {frenchie:"0 0 200 240",vespa:"0 0 140 100",ring:"0 0 80 90",cocktail:"0 0 80 110",sprig:"0 0 60 120",cheers:"0 0 130 120"};
 function secHead(id, title, sub, doodle, coll, btn){
   const sd = SIDES[id] || [];
   const side = (n,c) => n ? `<svg class="side ${c}${n==="frenchie"?" dog":""}" viewBox="${VB[n]}" aria-hidden="true"><use href="#${n}"/></svg>` : "";
-  return `<section class="band${GREEN.has(id)?" green":""}" id="${id}"><div class="sec wrap"><div class="sec-head">${side(sd[0],"l")}${side(sd[1],"r")}<svg class="doodle" viewBox="0 0 66 66" aria-hidden="true"><use href="#dd-${doodle}"/></svg><h2>${title}</h2><svg class="squiggle" viewBox="0 0 320 26" aria-hidden="true"><use href="#ribbon"/></svg><p class="sub">${sub}</p>${coll ? `<div class="add"><button class="btn" data-act="add" data-c="${coll}">+ ${btn}</button></div>`:""}</div>`;
+  return `<section class="band${GREEN.has(id)?" green":""}" id="${id}"><div class="sec wrap"><div class="sec-head">${side(sd[0],"l")}${side(sd[1],"r")}<svg class="doodle" viewBox="0 0 66 66" aria-hidden="true"><use href="#dd-${doodle}"/></svg><h2>${TITLES[id] || esc(title)}</h2><svg class="squiggle" viewBox="0 0 320 26" aria-hidden="true"><use href="#ribbon"/></svg><p class="sub">${sub}</p>${coll ? `<div class="add"><button class="btn" data-act="add" data-c="${coll}">+ ${btn}</button></div>`:""}</div>`;
 }
 function rowActions(c, id){ return canW() ? `<div class="actions"><button class="icon-btn" title="Edit" aria-label="Edit" data-act="edit" data-c="${c}" data-id="${esc(id)}">${ICON_EDIT}</button><button class="icon-btn" title="Delete" aria-label="Delete" data-act="del" data-c="${c}" data-id="${esc(id)}">${ICON_DEL}</button></div>` : ""; }
 
@@ -775,6 +937,11 @@ function openQuick(){
   const opts = [["tasks","A task","Something to do, with a date"],["vendors","A venue or vendor","A place we saw or someone to meet"],["dates","A free date","When a venue is available"],["budget","A budget item","Planned and actual cost"],["ideas","An idea","Yours, or theirs"],["guests","A guest","Name, phone, how many"]];
   openSheet(`<h2>What are we adding?</h2><div class="quick-grid">${opts.map(([c,t,d])=>`<button class="qopt" type="button" data-act="add" data-c="${c}"><b>${t}</b><span>${d}</span></button>`).join("")}</div><div class="foot"><button class="btn ghost" type="button" data-act="close">Close</button></div>`, false);
 }
+function polas(){
+  const pics = (S.settings.bgImages||[]).slice(0,3), caps = ["us","us, again","always us"];
+  if (!pics.length) return `<div class="polas"><button class="pola solo" type="button" data-act="prefs" aria-label="Add our photos"><span class="ph">+ add our photo</span><figcaption>us</figcaption></button></div>`;
+  return `<div class="polas">${pics.map((src,i)=>`<figure class="pola ${pics.length===1?"solo":"p"+i}" style="margin-block:0"><img src="${esc(store.blobUrl(src))}" alt="Us" loading="lazy"><figcaption>${caps[i]}</figcaption></figure>`).join("")}</div>`;
+}
 function hero(){
   const wd = S.settings.weddingDate;
   let when = `<p class="when">The date: <span class="hand">still choosing</span></p>`;
@@ -790,15 +957,17 @@ function hero(){
       ${art("ring","ha ha-ring draw","An engagement ring")}
       ${art("cheers","ha ha-cheers draw","Two glasses of red wine")}
       ${art("vespa","ha ha-vespa draw","A Vespa")}
-      <svg class="ha ha-dog" viewBox="0 0 200 240" role="img" aria-label="Our French bulldog"><use href="#frenchie"/></svg>
+      <svg class="ha ha-dog" viewBox="0 0 200 240" role="img" aria-label="Moon, our French bulldog"><use href="#frenchie"/></svg>
       ${art("sprig","ha ha-sprig1 draw")}${art("sprig","ha ha-sprig2 draw")}
       <svg class="ha st st1" viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg><svg class="ha st st2" viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg><svg class="ha st st3" viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg>
       <svg class="ha hr hr1" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg><svg class="ha hr hr2" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg>
     </div>
     <div class="hero-copy wrap">
+      ${polas()}
       <h1 class="names"><span>${esc(name1())}</span> <em>&amp;</em> <span>${esc(name2())}</span></h1>
-      <p class="tag">are planning a wedding</p>
-      ${photo}${when}
+      <p class="tag">are getting married</p>
+      <p class="moon-line hand">and Moon is coming too</p>
+      ${when}
       ${actions}
     </div>
   </header>`;
@@ -817,10 +986,15 @@ function glance(){
 }
 
 function byDue(a,b){ return (a.due?0:1)-(b.due?0:1) || String(a.due||"").localeCompare(b.due||"") || (a.createdAt||0)-(b.createdAt||0); }
+const MON_CAPS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const DOW = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const whoBadge = w => w ? `<span class="who who-${w}" title="${esc(whoLabel(w))}">${w==="both" ? esc(name1()[0]||"")+"+"+esc(name2()[0]||"") : esc((whoLabel(w)||"")[0]||"")}</span>` : "";
 function taskItem(t){
   const late = !t.done && t.due && t.due < todayIso();
-  return `<div class="item${t.done?" done":""}"><input type="checkbox" class="check" aria-label="Done" data-act="toggle" data-id="${esc(t.id)}"${t.done?" checked":""}${canW()?"":" disabled"}>
-    <div class="grow"><div class="t">${esc(t.title)}</div><div class="meta">${t.due?`<span class="${late?"late":""}">${late?"Overdue · ":"By "}${nice(t.due)}</span>`:""}${t.who?`<span class="chip ink">${esc(whoLabel(t.who))}</span>`:""}${t.category?`<span class="chip soft">${esc(t.category)}</span>`:""}</div>${t.notes?`<div class="muted" style="white-space:pre-wrap;font-size:.9rem">${esc(t.notes)}</div>`:""}</div>${rowActions("tasks",t.id)}</div>`;
+  const d = t.due ? new Date(t.due+"T12:00:00") : null;
+  const date = d ? `<div class="tl-date${late?" late":""}"><b>${d.getDate()}</b><span>${MON_CAPS[d.getMonth()]}</span></div>` : `<div class="tl-date none"><span>some<br>day</span></div>`;
+  return `<li class="tl-item${t.done?" done":""}${late?" is-late":""}">${date}<span class="tl-pin"><input type="checkbox" class="check" aria-label="Done" data-act="toggle" data-id="${esc(t.id)}"${t.done?" checked":""}></span>
+    <div class="grow"><div class="t" dir="auto">${esc(t.title)}</div><div class="meta">${whoBadge(t.who)}${t.category?`<span class="ttag">#${esc(t.category.toLowerCase())}</span>`:""}${late?`<span class="late">overdue!</span>`:""}</div>${t.notes?`<div class="note-txt" dir="auto">${esc(t.notes)}</div>`:""}</div>${rowActions("tasks",t.id)}</li>`;
 }
 function secTodo(){
   let list = [...S.tasks];
@@ -832,8 +1006,8 @@ function secTodo(){
   return secHead("todo","Things to do","The to-do list","tasks","tasks","Task") + (S.tasks.length ? `
     <div class="toolbar"><div class="seg">${seg("open","Open")}${seg("done","Done")}${seg("all","All")}</div>
     <select id="tw" aria-label="Who's on it"><option value="">Everyone</option><option value="a"${ui.taskWho==="a"?" selected":""}>${esc(name1())}</option><option value="b"${ui.taskWho==="b"?" selected":""}>${esc(name2())}</option><option value="both"${ui.taskWho==="both"?" selected":""}>Both</option></select></div>
-    <div class="frame"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="muted num" style="font-size:.88rem">${doneN} of ${S.tasks.length} done</span><div class="bar" style="flex:0 1 200px"><i style="width:${doneN/S.tasks.length*100}%"></i></div></div>
-    <div class="list">${list.map(taskItem).join("") || `<div class="hand" style="text-align:center">Nothing here. Pour a glass.</div>`}</div></div></div></section>`
+    <div class="notebook"><div class="nb-head"><span class="hand">${doneN} of ${S.tasks.length} done</span><svg class="nb-prog" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7 C40 3 80 11 120 6 S180 4 197 7" class="nb-track"/><path d="M3 7 C40 3 80 11 120 6 S180 4 197 7" class="nb-fill" pathLength="1" style="stroke-dasharray:${doneN/S.tasks.length} 1"/></svg></div>
+    <ol class="tl">${list.map(taskItem).join("") || `<li class="hand" style="text-align:center;list-style:none;padding:20px 0">Nothing here. Pour a glass.</li>`}</ol></div></div></section>`
   : `<div class="frame">${dogEmpty("No tasks yet. What's the very first thing to do?","tasks","+ First task")}</div></div></section>`);
 }
 
@@ -842,8 +1016,8 @@ function vendorCard(v){
   const cls = st==="Booked" ? "good" : st==="Not for us" ? "soft" : st==="Shortlist" ? "wine" : "ink";
   const ds = S.dates.filter(d=>d.vendorId===v.id && d.date>=todayIso()).sort((a,b)=>a.date.localeCompare(b.date));
   const link = safeUrl(v.link);
-  return `<div class="frame soft"${st==="Not for us"?' style="opacity:.6"':""}>
-    <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0"><div class="script" style="font-size:1.45rem;line-height:1.2;overflow-wrap:anywhere">${esc(v.name)}</div><div class="row" style="gap:6px;margin-top:2px">${v.type?`<span class="chip soft">${esc(v.type)}</span>`:""}${st?`<span class="chip ${cls}">${esc(st)}</span>`:""}</div></div>${rowActions("vendors",v.id)}</div>
+  return `<div class="frame soft vcard"${st==="Not for us"?' style="opacity:.6"':""}>${st?`<span class="stamp s-${cls}">${esc(st)}</span>`:""}
+    <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0"><div class="vtype">${esc(v.type||"")}</div><div class="vname" dir="auto">${esc(v.name)}</div></div>${rowActions("vendors",v.id)}</div>
     <div style="display:flex;flex-direction:column;gap:3px;margin-top:10px;font-size:.93rem">
       ${v.meeting?`<div><b>Meeting:</b> ${niceT(v.meeting)}</div>`:""}
       ${v.contact||v.phone?`<div>${esc(v.contact)} ${v.phone?`<a class="phone" href="tel:${esc(String(v.phone).replace(/[^\d+]/g,""))}">${esc(v.phone)}</a>`:""}</div>`:""}
@@ -874,6 +1048,10 @@ function secVenues(){
   : `<div class="frame">${dogEmpty("We haven't seen any places yet. Shall we add the first one?","vendors","+ Venue / vendor")}</div></div></section>`);
 }
 
+function ticket(a, actions){
+  const v = vendorById(a.vendorId), d = new Date(a.date+"T12:00:00");
+  return `<div class="ticket" style="--vc:${vColor(a.vendorId)}"${actions?"":` data-act="day" data-v="${a.date}" role="button" tabindex="0"`}><div class="stub"><span>${DOW[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON_CAPS[d.getMonth()]}</span></div><div class="tk-body"><div class="t" dir="auto">${esc(v?v.name:"Deleted venue")}</div><div class="meta">${a.price?`<span>${money(a.price)} / plate</span>`:""}${a.note?`<span dir="auto">${esc(a.note)}</span>`:""}${!a.price&&!a.note?`<span>free that day</span>`:""}</div></div>${actions?rowActions("dates",a.id):""}</div>`;
+}
 function secDates(){
   const now = new Date(); if (ui.calY==null){ ui.calY = now.getFullYear(); ui.calM = now.getMonth(); }
   const y = ui.calY, m = ui.calM; const first = new Date(y,m,1); const start = new Date(y,m,1-first.getDay());
@@ -894,7 +1072,7 @@ function secDates(){
   if (ui.sel){
     const av = byDay[ui.sel]||[], mt = meetDay[ui.sel]||[];
     detail = `<div class="frame soft" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><div class="script" style="font-size:1.5rem;line-height:1.2">${esc(longDate(ui.sel))}</div><div class="muted" style="font-size:.86rem">${esc(hebDate(ui.sel))}</div></div>${canW()?`<button class="btn sm" data-act="add-date" data-d="${ui.sel}">+ A venue is free</button>`:""}</div>
-      <div class="list" style="margin-top:8px">${av.map(a=>{ const v=vendorById(a.vendorId); return `<div class="item"><i style="flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:${vColor(a.vendorId)}"></i><div class="grow"><div class="t">${esc(v?v.name:"Deleted venue")}</div><div class="meta">${a.price?`<span>${money(a.price)} / plate</span>`:""}${a.note?`<span>${esc(a.note)}</span>`:""}</div></div>${rowActions("dates",a.id)}</div>`; }).join("")}
+      <div class="tickets" style="margin-top:12px">${av.map(a=>ticket(a, true)).join("")}
       ${mt.map(v=>`<div class="item"><i style="flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--wine);margin-top:8px"></i><div class="grow"><div class="t">Meeting: ${esc(v.name)}</div><div class="meta">${esc(String(v.meeting).slice(11,16))}</div></div></div>`).join("")}
       ${!av.length && !mt.length ? `<div class="muted">Nothing on this day yet.</div>`:""}</div>
       ${canW() && wd!==ui.sel ? `<div style="margin-top:8px"><button class="btn ghost sm" data-act="set-wed" data-v="${ui.sel}">This is the one: set as our wedding date</button></div>`:""}</div>`;
@@ -905,7 +1083,8 @@ function secDates(){
     <div class="cal">${cells}</div>
     <div class="legend">${used.map(v=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${vColor(v.id)}"></i>${esc(v.name)}</span>`).join("")}<span><i style="display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:var(--wine)"></i>Meeting</span>${wd?`<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--wine)"></i>Our day</span>`:""}</div>
   </div>
-  <div class="cal-frame">${detail || `<div class="hand" style="text-align:center;margin-top:12px">Tap a day to see who's free, or to add a free date.</div>`}</div></div></section>`;
+  <div class="cal-frame">${detail || `<div class="hand" style="text-align:center;margin-top:14px">Tap a day to see who's free, or to add a free date.</div>`}</div>
+  ${(()=>{ const up = S.dates.filter(d=>d.date>=tday).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8); return up.length ? `<h3 class="mini-title"><span class="scr">coming</span> <span class="cap">up</span></h3><div class="tickets grid">${up.map(a=>ticket(a,false)).join("")}</div>` : ""; })()}</div></section>`;
 }
 
 function secBudget(){
@@ -977,15 +1156,15 @@ function calcUpdate(){
 function ideaCard(i){
   const link = safeUrl(i.link); const other = i.who==="a" ? name2() : name1();
   const rc = i.reaction==="Love it"?"good":i.reaction==="Not for me"?"wine":"warn";
-  return `<div class="idea">${i.image?`<img src="${esc(store.blobUrl(i.image))}" alt="" loading="lazy">`:""}
-    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div class="txt" style="flex:1;min-width:0">${esc(i.text)}</div>${rowActions("ideas",i.id)}</div>
+  return `<div class="idea${i.image?" has-img":""}">${i.image?`<img src="${esc(store.blobUrl(i.image))}" alt="" loading="lazy">`:""}
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div class="txt" dir="auto" style="flex:1;min-width:0">${esc(i.text)}</div>${rowActions("ideas",i.id)}</div>
     <div class="row" style="gap:6px;font-size:.88rem">${i.category?`<span class="chip soft">${esc(i.category)}</span>`:""}${i.reaction?`<span class="chip ${rc}">${esc(other)}: ${esc(i.reaction)}</span>`:""}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Link</a>`:""}</div>
     ${canW()?`<div class="row" style="gap:4px"><span class="muted" style="font-size:.82rem">${esc(other)} says:</span>${REACTIONS.slice(1).map(r=>`<button class="btn ghost sm" style="padding:0 9px;font-size:.78rem${i.reaction===r?";background:var(--ink);color:var(--paper-2)":""}" data-act="react" data-id="${esc(i.id)}" data-v="${r}">${r}</button>`).join("")}</div>`:""}
   </div>`;
 }
 function secIdeas(){
   const col = w => { const list = S.ideas.filter(i=>i.who===w).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    return `<div><h3>${esc(whoLabel(w))}'s ideas</h3><div style="text-align:center;margin:4px 0 12px">${canW()?`<button class="btn ghost sm" data-act="add-idea" data-v="${w}">+ Idea</button>`:""}</div>
+    return `<div><h3><span class="scr">${esc(whoLabel(w))}'s</span> <span class="cap">ideas</span></h3><div style="text-align:center;margin:4px 0 12px">${canW()?`<button class="btn ghost sm" data-act="add-idea" data-v="${w}">+ Idea</button>`:""}</div>
       <div style="display:flex;flex-direction:column;gap:10px">${list.map(ideaCard).join("") || `<div class="muted" style="text-align:center">Nothing yet.</div>`}</div></div>`; };
   const loved = S.ideas.filter(i=>i.reaction==="Love it");
   return secHead("ideas","Ideas & dreams","Each of us, and what we both love","ideas") + `
@@ -1021,7 +1200,7 @@ function openPrefs(){
   const s = S.settings, bg = s.bgImages || [], w = canW();
   openSheet(`<form id="prefs-form" novalidate><h2>Our details</h2>
     <div class="grid2"><label class="f" for="p_name1">Your name<input type="text" id="p_name1" value="${esc(s.name1||"")}" placeholder="Ziv"></label>
-    <label class="f" for="p_name2">Your partner's name<input type="text" id="p_name2" value="${esc(s.name2||"")}" placeholder="Partner"></label></div>
+    <label class="f" for="p_name2">Your partner's name<input type="text" id="p_name2" value="${esc(s.name2||"")}" placeholder="Ido"></label></div>
     <div class="grid2"><label class="f" for="p_date">Wedding date<input type="date" id="p_date" value="${esc(s.weddingDate||"")}"></label>
     <label class="f" for="p_budget">Total budget (₪)<input type="number" id="p_budget" inputmode="decimal" value="${esc(s.totalBudget??"")}"></label></div>
     <label class="f" for="p_guests">Guest estimate<input type="number" id="p_guests" inputmode="numeric" value="${esc(s.guestEstimate??"")}"></label>
@@ -1030,10 +1209,10 @@ function openPrefs(){
     ${cap.canSong ? `<div class="muted">${s.songId?`Playing: <b>${esc(s.songName||"Salim")}</b>. It starts on your first tap, and the button in the corner mutes it.`:"No song yet. Upload an MP3 of Salim and it plays in the background."}</div>
       <div><label class="btn ghost sm" for="p_song" style="cursor:pointer">${s.songId?"Replace song":"Upload song"}</label><input type="file" id="p_song" accept="audio/*" class="sr"></div>`
       : `<div class="muted"><b>Salim</b> plays from YouTube. It starts on your first tap, and the button in the corner mutes it.</div>`}
-    <h3>Photos for the top of the page</h3>
-    <div class="muted">Without photos, the wine-and-dog drawing shows. Add up to 6 of yours (or the dog's) and they rotate.</div>
+    <h3>Our polaroids</h3>
+    <div class="muted">Up to 3 photos show as polaroids at the top. They're stored in our private database, so only the two of us can see them.</div>
     ${bg.length?`<div class="row">${bg.map(id=>`<div style="position:relative"><img src="${esc(store.blobUrl(id))}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">${w?`<button type="button" class="icon-btn" style="position:absolute;top:-8px;right:-8px;background:var(--paper-2)" aria-label="Remove photo" data-act="rm-bg" data-v="${esc(id)}">✕</button>`:""}</div>`).join("")}</div>`:""}
-    ${w && cap.canUpload && bg.length<6?`<div><label class="btn ghost sm" for="p_bg" style="cursor:pointer">Add a photo</label><input type="file" id="p_bg" accept="image/*" class="sr"></div>`:""}
+    ${w && cap.canUpload && bg.length<3?`<div><label class="btn ghost sm" for="p_bg" style="cursor:pointer">Add a photo</label><input type="file" id="p_bg" accept="image/*" class="sr"></div>`:""}
     <h3>Import & backup</h3>
     <div class="muted">Import guests from a CSV (save from Excel as CSV). Columns in order: name, phone, side (${esc(name1())} / ${esc(name2())} / both), group, how many.</div>
     <div class="row">${w?`<label class="btn ghost sm" for="p_csv" style="cursor:pointer">Import guests</label><input type="file" id="p_csv" accept=".csv,text/csv" class="sr">`:""}${cap.canDownload?`<button type="button" class="btn ghost sm" data-act="export-all">Download a full backup</button>`:""}</div>
@@ -1173,7 +1352,7 @@ document.addEventListener("change", async e => {
   }
   else if (id==="p_bg" && t.files[0]){
     toast("Uploading the photo…");
-    try { const nid = await store.uploadImage(t.files[0]); await saveSettings({bgImages:[...(S.settings.bgImages||[]), nid].slice(0,6)}); toast("Photo added"); setTimeout(openPrefs, 300); }
+    try { const nid = await store.uploadImage(t.files[0]); await saveSettings({bgImages:[...(S.settings.bgImages||[]), nid].slice(-3)}); toast("Photo added"); setTimeout(openPrefs, 300); }
     catch { toast("The upload didn't work"); }
   }
   else if (id==="p_csv" && t.files[0]){

@@ -11,7 +11,7 @@ const auth = app ? getAuth(app) : null;
 const db = app ? getFirestore(app) : null;
 
 // Shrink a photo so it fits inside a Firestore document (max ~1 MB).
-async function imageToDataUrl(file, max = 1000, quality = 0.72) {
+async function imageToDataUrl(file, max = 900, quality = 0.7) {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
