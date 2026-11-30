@@ -2,15 +2,15 @@
 <script>document.documentElement.lang="he";document.documentElement.dir="rtl";</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Ms+Madi&family=Jost:wght@300;400;500&family=Heebo:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Gveret+Levin&family=Rubik:wght@300;400;500&display=swap">
 <style>
 /* World: wedding stationery. Warm paper, one bottle-green ink, hairline rules, a fine pen for drawings.
-   Type: Cormorant Garamond (display + content), Ms Madi (the signed names, one script word per heading), Jost (small tracked labels, UI).
+   Type: Gveret Levin (Hebrew handwritten display), Rubik (all text and UI), Ms Madi (the signed Latin names only).
    Rhythm: generous whitespace, centred invitation composition, drawings placed with intent. */
 :root{
   --paper:#f5f0e6; --paper-2:#fbf8f2; --ink:#1f4a30; --ink-2:#2f5c40; --ink-soft:#5f7566; --deep:#163923;
   --hair:rgba(31,74,48,.22); --hair-2:rgba(31,74,48,.45); --wash:rgba(31,74,48,.06); --sage:#e6ead9; --wine:#8f2c37;
-  --f-disp:"Cormorant Garamond","Heebo",Georgia,serif; --f-scr:"Ms Madi","Heebo",cursive; --f-ui:"Jost","Heebo",system-ui,sans-serif; --f-he:"Heebo",sans-serif; --he-hw:200; --he-bw:300;
+  --f-disp:"Rubik",system-ui,sans-serif; --f-scr:"Ms Madi","Gveret Levin",cursive; --f-ui:"Rubik",system-ui,sans-serif; --f-he:"Gveret Levin","Rubik",cursive; --he-hw:400; --he-bw:300; --ease-out:cubic-bezier(.23,1,.32,1);
   --ease:cubic-bezier(.16,1,.3,1); --col:980px; --tape:rgba(214,196,152,.55);
   color-scheme:light;
 }
@@ -291,7 +291,7 @@ h3.script{font-family:var(--f-disp)!important;font-style:normal;text-transform:u
 .stub span{font-size:.8rem;letter-spacing:.2em;font-weight:500;color:var(--ink-soft)}
 .tk-body{flex:1;min-width:0;padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
 .ticket .t{font-family:var(--f-disp);font-size:1.25rem;font-weight:500;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px}
-.ticket .t::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--vc,var(--ink))}
+.ticket .t::before{content:none}
 .ticket .meta{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--f-disp);font-style:italic;font-size:1rem;color:var(--ink-soft)}
 .ticket .actions{align-self:center;padding-inline-end:8px}
 
@@ -458,11 +458,63 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
   .arrow.prev{right:22px}.arrow.next{left:22px}
   .arrow[disabled]{opacity:0;pointer-events:none}
 }
-/* Hebrew type set (option 1: Heebo) */
-.sec-head h2 .cap,.tag,.sheet h2 .cap,.mini-title,.ideas h3,h3.script,.cal-head h3,.calc-grid h3,.names .he{font-weight:var(--he-hw)!important}
-.sec-head .sub,.hand,.moon-line,.stat .s,.ticket .meta,.item .meta,.legend,.toast,.banner,.note-txt,.tnote{font-weight:var(--he-bw)}
-.tag{letter-spacing:.02em;font-size:clamp(1.6rem,6vw,2rem)}
-.sec-head h2 .cap{font-size:clamp(2.6rem,10vw,3.8rem)}
+/* ===== v9 type system: Gveret Levin (display, handwritten) + Rubik (everything else) ===== */
+body{font-weight:400}
+::selection{background:rgba(31,74,48,.16);color:var(--ink)}
+input,textarea{caret-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+/* display roles: handwritten, never below ~1.5rem */
+.sec-head h2 .cap{font-weight:400!important;font-size:clamp(2.9rem,12vw,3.8rem);line-height:1;letter-spacing:0}
+.tag{font-family:var(--f-he);font-weight:400!important;font-size:clamp(2rem,8vw,2.4rem);letter-spacing:0;margin-top:10px}
+.sheet h2 .cap{font-weight:400!important;font-size:2.1rem}
+.mini-title,.ideas h3,h3.script,.cal-head h3,.calc-grid h3{font-family:var(--f-he)!important;font-weight:400!important;font-size:1.9rem!important;letter-spacing:0!important}
+.qopt b{font-family:var(--f-he);font-weight:400;font-size:1.6rem}
+.quick button{font-weight:400}
+.names .amp{font-family:"Ms Madi",cursive;font-style:normal;font-size:.5em;color:var(--ink-soft)}
+.names .he{font-weight:400}
+/* one heading, no kicker: the English script line above Hebrew titles is gone */
+.sec-head h2 .scr,.mini-title .scr{display:none}
+/* text roles: Rubik */
+.sec-head .sub,.hand,.moon-line,.stat .s,.ticket .meta,.item .meta,.legend,.toast,.banner,.note-txt,.tnote,.qopt span,.when .heb{font-family:var(--f-ui);font-style:normal;font-weight:300}
+.sec-head .sub{font-size:1.02rem;margin-top:8px}
+.moon-line{font-size:1.05rem}
+.when{font-family:var(--f-ui);font-weight:400;font-size:1.1rem}
+.tbody .t,.vname,.idea .txt,.ticket .t,.item .t,td{font-family:var(--f-ui)}
+.tbody .t{font-size:1.06rem;font-weight:400;line-height:1.45}
+.vname{font-size:1.45rem;font-weight:500;line-height:1.2}
+.idea .txt{font-size:1.12rem;font-weight:400}
+.ticket .t{font-size:1.08rem;font-weight:500}
+td{font-size:1rem}
+.glance b,.stat .v,.count b,.stub b{font-family:var(--f-ui);font-weight:300;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cal .d{font-family:var(--f-ui);font-weight:300;font-size:1rem}
+input,textarea,select{font-family:var(--f-ui)!important;font-size:1.06rem!important;font-weight:400}
+.links a{font-size:.92rem;font-weight:400}
+.links a.on{font-weight:500}
+/* section heads: quieter */
+.sec-head{margin-bottom:28px}
+.sec-head .doodle{width:52px;height:52px;margin-bottom:6px}
+.sec-head .add .btn{background:transparent;color:var(--ink);border-color:var(--hair-2)}
+.sec-head .add .btn:hover{border-color:var(--ink)}
+/* press feedback */
+.btn,.quick button,.tcheck,.qadd button,.fab,.music,.pager button,.tfilter button,.qopt,.cal .day,.sw span{transition-property:transform,background,color,border-color,box-shadow,opacity,width;transition-duration:160ms;transition-timing-function:var(--ease-out)}
+.btn:active,.quick button:active,.tcheck:active,.qadd button:active,.fab:active,.music:active,.tfilter button:active,.qopt:active,.cal .day:active{transform:scale(.96)}
+.tbody:active .t{opacity:.6}
+/* bottom dock: +, dots, music icon */
+@media (max-width:640px){.music{padding:0;width:50px;height:50px;justify-content:center;gap:0}.music span{display:none}}
+/* tab strip fades at its edges */
+.links{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding-inline:12px}
+/* first reveal of a section: content rises in, staggered, once */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reveal .ti,.reveal .vcard,.reveal .ticket,.reveal .idea,.reveal .stat,.reveal .qadd,.reveal .tfilter,.reveal .cal-frame{animation:rise 520ms var(--ease-out) both}
+.reveal :is(.ti,.vcard,.ticket,.idea,.stat):nth-child(2){animation-delay:50ms}
+.reveal :is(.ti,.vcard,.ticket,.idea,.stat):nth-child(3){animation-delay:95ms}
+.reveal :is(.ti,.vcard,.ticket,.idea,.stat):nth-child(4){animation-delay:130ms}
+.reveal :is(.ti,.vcard,.ticket,.idea,.stat):nth-child(n+5){animation-delay:160ms}
+.reveal .qadd,.reveal .tfilter{animation-delay:30ms}
+@media (prefers-reduced-motion:reduce){.reveal *{animation:none!important}.btn:active,.quick button:active{transform:none}}
+/* sheet enters like an iOS drawer */
+.sheet{animation:sheetIn 420ms cubic-bezier(.32,.72,0,1) both}
+@keyframes sheetIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 </style>
 
 <!-- shared drawing defs: sketchy line wobble + watercolor bleed + illustrations -->
@@ -955,7 +1007,7 @@ function secHead(id, title, sub, doodle, coll, btn){
 let secIO = null;
 function observeSecs(){
   if (RM || !("IntersectionObserver" in window)){ document.querySelectorAll(".band").forEach(b=>{ b.classList.add("seen"); SEEN.add(b.id); }); return; }
-  secIO ||= new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){ e.target.classList.add("seen"); SEEN.add(e.target.id); secIO.unobserve(e.target); } }, {threshold:.18});
+  secIO ||= new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting){ const t = e.target; t.classList.add("seen","reveal"); SEEN.add(t.id); secIO.unobserve(t); setTimeout(()=>{ const now = document.getElementById(t.id); now && now.classList.remove("reveal"); }, 1100); } }, {threshold:.18});
   document.querySelectorAll(".band:not(.seen)").forEach(b => secIO.observe(b));
 }
 function rowActions(c, id){ return canW() ? `<div class="actions"><button class="icon-btn" title="עריכה" aria-label="עריכה" data-act="edit" data-c="${c}" data-id="${esc(id)}">${ICON_EDIT}</button><button class="icon-btn" title="מחיקה" aria-label="מחיקה" data-act="del" data-c="${c}" data-id="${esc(id)}">${ICON_DEL}</button></div>` : ""; }
