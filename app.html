@@ -2,15 +2,15 @@
 <script>document.documentElement.lang="he";document.documentElement.dir="rtl";</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Gveret+Levin&family=Rubik:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Amatic+SC:wght@400;700&family=Playpen+Sans+Hebrew:wght@300;400;500;600&display=swap">
 <style>
 /* World: wedding stationery. Warm paper, one bottle-green ink, hairline rules, a fine pen for drawings.
-   Type: Gveret Levin (Hebrew handwritten display), Rubik (all text and UI), Ms Madi (the signed Latin names only).
+   Type: Amatic SC (Hebrew scribbled marker display), Playpen Sans Hebrew (handwritten text and UI), Ms Madi (the signed Latin names only).
    Rhythm: generous whitespace, centred invitation composition, drawings placed with intent. */
 :root{
   --paper:#f5f0e6; --paper-2:#fbf8f2; --ink:#1f4a30; --ink-2:#2f5c40; --ink-soft:#5f7566; --deep:#163923;
   --hair:rgba(31,74,48,.22); --hair-2:rgba(31,74,48,.45); --wash:rgba(31,74,48,.06); --sage:#e6ead9; --wine:#8f2c37;
-  --f-disp:"Rubik",system-ui,sans-serif; --f-scr:"Ms Madi","Gveret Levin",cursive; --f-ui:"Rubik",system-ui,sans-serif; --f-he:"Gveret Levin","Rubik",cursive; --he-hw:400; --he-bw:300; --ease-out:cubic-bezier(.23,1,.32,1);
+  --f-disp:"Playpen Sans Hebrew",system-ui,sans-serif; --f-scr:"Ms Madi","Amatic SC",cursive; --f-ui:"Playpen Sans Hebrew",system-ui,sans-serif; --f-he:"Amatic SC","Playpen Sans Hebrew",cursive; --he-hw:700; --he-bw:300; --ease-out:cubic-bezier(.23,1,.32,1);
   --ease:cubic-bezier(.16,1,.3,1); --col:980px; --tape:rgba(214,196,152,.55);
   color-scheme:light;
 }
@@ -458,52 +458,53 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
   .arrow.prev{right:22px}.arrow.next{left:22px}
   .arrow[disabled]{opacity:0;pointer-events:none}
 }
-/* ===== v9 type system: Gveret Levin (display, handwritten) + Rubik (everything else) ===== */
+/* ===== v10 type system: Amatic SC (scribbled marker display) + Playpen Sans Hebrew (handwritten text) ===== */
 body{font-weight:400}
 ::selection{background:rgba(31,74,48,.16);color:var(--ink)}
 input,textarea{caret-color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
-/* display roles: handwritten, never below ~1.5rem */
-.sec-head h2 .cap{font-weight:400!important;font-size:clamp(2.9rem,12vw,3.8rem);line-height:1;letter-spacing:0}
-.tag{font-family:var(--f-he);font-weight:400!important;font-size:clamp(2rem,8vw,2.4rem);letter-spacing:0;margin-top:10px}
-.sheet h2 .cap{font-weight:400!important;font-size:2.1rem}
-.mini-title,.ideas h3,h3.script,.cal-head h3,.calc-grid h3{font-family:var(--f-he)!important;font-weight:400!important;font-size:1.9rem!important;letter-spacing:0!important}
-.qopt b{font-family:var(--f-he);font-weight:400;font-size:1.6rem}
+.sec-head h2 .cap{font-weight:700!important;font-size:clamp(3.4rem,15vw,4.6rem);line-height:.95;letter-spacing:.01em}
+.tag{font-family:var(--f-he);font-weight:700!important;font-size:clamp(2.6rem,11vw,3.2rem);line-height:1;letter-spacing:.02em;margin-top:12px}
+.sheet h2 .cap{font-weight:700!important;font-size:2.7rem;line-height:1}
+.mini-title,.ideas h3,h3.script,.cal-head h3,.calc-grid h3{font-family:var(--f-he)!important;font-weight:700!important;font-size:2.4rem!important;letter-spacing:.01em!important;line-height:1.05}
+.qopt b{font-family:var(--f-he);font-weight:700;font-size:2rem;line-height:1}
 .quick button{font-weight:400}
 .names .amp{font-family:"Ms Madi",cursive;font-style:normal;font-size:.5em;color:var(--ink-soft)}
-.names .he{font-weight:400}
-/* one heading, no kicker: the English script line above Hebrew titles is gone */
+.names .he{font-weight:700}
 .sec-head h2 .scr,.mini-title .scr{display:none}
-/* text roles: Rubik */
 .sec-head .sub,.hand,.moon-line,.stat .s,.ticket .meta,.item .meta,.legend,.toast,.banner,.note-txt,.tnote,.qopt span,.when .heb{font-family:var(--f-ui);font-style:normal;font-weight:300}
-.sec-head .sub{font-size:1.02rem;margin-top:8px}
-.moon-line{font-size:1.05rem}
-.when{font-family:var(--f-ui);font-weight:400;font-size:1.1rem}
+.sec-head .sub{font-size:1rem;margin-top:6px}
+.moon-line{font-size:1.02rem}
+.when{font-family:var(--f-ui);font-weight:400;font-size:1.05rem}
 .tbody .t,.vname,.idea .txt,.ticket .t,.item .t,td{font-family:var(--f-ui)}
-.tbody .t{font-size:1.06rem;font-weight:400;line-height:1.45}
-.vname{font-size:1.45rem;font-weight:500;line-height:1.2}
-.idea .txt{font-size:1.12rem;font-weight:400}
-.ticket .t{font-size:1.08rem;font-weight:500}
-td{font-size:1rem}
+.tbody .t{font-size:1.02rem;font-weight:400;line-height:1.5}
+.vname{font-size:1.35rem;font-weight:500;line-height:1.25}
+.idea .txt{font-size:1.06rem;font-weight:400}
+.ticket .t{font-size:1.04rem;font-weight:500}
+td{font-size:.96rem}
 .glance b,.stat .v,.count b,.stub b{font-family:var(--f-ui);font-weight:300;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.cal .d{font-family:var(--f-ui);font-weight:300;font-size:1rem}
-input,textarea,select{font-family:var(--f-ui)!important;font-size:1.06rem!important;font-weight:400}
-.links a{font-size:.92rem;font-weight:400}
+.glance b,.count b{font-size:2.1rem}.stat .v{font-size:1.75rem}
+.cal .d{font-family:var(--f-ui);font-weight:300;font-size:.98rem}
+input,textarea,select{font-family:var(--f-ui)!important;font-size:1.02rem!important;font-weight:400}
+.links a{font-size:.9rem;font-weight:400}
 .links a.on{font-weight:500}
-/* section heads: quieter */
-.sec-head{margin-bottom:28px}
-.sec-head .doodle{width:52px;height:52px;margin-bottom:6px}
+/* Hebrew reads from the right: section heads and all content right-aligned */
+.sec-head{text-align:right;max-width:none;margin:0 0 26px}
+.sec-head .doodle{margin:0 0 4px 0;width:50px;height:50px}
+.sec-head .add{display:flex;justify-content:flex-start;margin-top:16px}
+.lay-l .sec-head,.lay-r .sec-head{text-align:right}
+.tfilter{justify-content:flex-start}
+.tempty,.cal-frame .hand{text-align:right!important}
+.ideas h3{text-align:right}
+.mini-title{text-align:right}
+h3.script{text-align:right!important}
 .sec-head .add .btn{background:transparent;color:var(--ink);border-color:var(--hair-2)}
 .sec-head .add .btn:hover{border-color:var(--ink)}
-/* press feedback */
 .btn,.quick button,.tcheck,.qadd button,.fab,.music,.pager button,.tfilter button,.qopt,.cal .day,.sw span{transition-property:transform,background,color,border-color,box-shadow,opacity,width;transition-duration:160ms;transition-timing-function:var(--ease-out)}
 .btn:active,.quick button:active,.tcheck:active,.qadd button:active,.fab:active,.music:active,.tfilter button:active,.qopt:active,.cal .day:active{transform:scale(.96)}
 .tbody:active .t{opacity:.6}
-/* bottom dock: +, dots, music icon */
 @media (max-width:640px){.music{padding:0;width:50px;height:50px;justify-content:center;gap:0}.music span{display:none}}
-/* tab strip fades at its edges */
 .links{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);padding-inline:12px}
-/* first reveal of a section: content rises in, staggered, once */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .reveal .ti,.reveal .vcard,.reveal .ticket,.reveal .idea,.reveal .stat,.reveal .qadd,.reveal .tfilter,.reveal .cal-frame{animation:rise 520ms var(--ease-out) both}
 .reveal :is(.ti,.vcard,.ticket,.idea,.stat):nth-child(2){animation-delay:50ms}
@@ -512,9 +513,11 @@ input,textarea,select{font-family:var(--f-ui)!important;font-size:1.06rem!import
 .reveal :is(.ti,.vcard,.ticket,.idea,.stat):nth-child(n+5){animation-delay:160ms}
 .reveal .qadd,.reveal .tfilter{animation-delay:30ms}
 @media (prefers-reduced-motion:reduce){.reveal *{animation:none!important}.btn:active,.quick button:active{transform:none}}
-/* sheet enters like an iOS drawer */
 .sheet{animation:sheetIn 420ms cubic-bezier(.32,.72,0,1) both}
 @keyframes sheetIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.hero-moon{width:clamp(118px,31vw,150px);bottom:18px}
+.invite{padding-bottom:clamp(200px,52vw,230px)!important}
+footer svg.dog{width:110px}
 </style>
 
 <!-- shared drawing defs: sketchy line wobble + watercolor bleed + illustrations -->
@@ -666,7 +669,7 @@ input,textarea,select{font-family:var(--f-ui)!important;font-size:1.06rem!import
         <path d="M30 96 C18 92 12 82 14 74 C24 76 30 86 30 96Z M30 76 C42 72 48 62 46 54 C36 56 30 66 30 76Z M30 56 C18 52 12 42 14 34 C24 36 30 46 30 56Z M30 36 C42 32 46 22 44 14 C36 16 30 26 30 36Z"/>
       </g>
     </symbol>
-<filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter><filter id="pen2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="1" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><symbol id="d-bow" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 46 C38 30 18 26 15 39 C13 52 34 55 49 48 M50 46 C62 30 82 26 85 39 C87 52 66 55 51 48 M45 44 C44 51 56 51 55 44 C55 39 45 39 45 44Z M47 50 C43 62 37 72 28 84 L35 82 L33 89 M53 50 C57 62 63 72 73 84 L66 83 L69 90 M23 40 C30 37 38 41 44 45 M77 40 C70 37 62 41 56 45" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-tower" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M42 14 H58 M42 14 C42 21 58 21 58 14 M50 19.5 V26 M45 26.5 C48 25 52 25 55 26.5 M32 33 H48 M32 33 C32 40 48 40 48 33 M40 38.5 V45 M35 45.5 C38 44 42 44 45 45.5 M52 33 H68 M52 33 C52 40 68 40 68 33 M60 38.5 V45 M55 45.5 C58 44 62 44 65 45.5 M22 52 H38 M22 52 C22 59 38 59 38 52 M30 57.5 V64 M25 64.5 C28 63 32 63 35 64.5 M42 52 H58 M42 52 C42 59 58 59 58 52 M50 57.5 V64 M45 64.5 C48 63 52 63 55 64.5 M62 52 H78 M62 52 C62 59 78 59 78 52 M70 57.5 V64 M65 64.5 C68 63 72 63 75 64.5 M12 71 H28 M12 71 C12 78 28 78 28 71 M20 76.5 V83 M15 83.5 C18 82 22 82 25 83.5 M32 71 H48 M32 71 C32 78 48 78 48 71 M40 76.5 V83 M35 83.5 C38 82 42 82 45 83.5 M52 71 H68 M52 71 C52 78 68 78 68 71 M60 76.5 V83 M55 83.5 C58 82 62 82 65 83.5 M72 71 H88 M72 71 C72 78 88 78 88 71 M80 76.5 V83 M75 83.5 C78 82 82 82 85 83.5 M10 90 H90" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-candles" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M33 34 V86 M43 34 V86 M33 34 C35 32 41 32 43 34 M38 29 C33 23 37 17 38 12 C40 18 44 23 38 29Z M57 24 V86 M67 24 V86 M57 24 C59 22 65 22 67 24 M62 19 C57 13 61 7 62 2 C64 8 68 13 62 19Z M30 68 C40 72 60 72 70 68 M50 70 C44 62 36 62 37 68 C38 74 46 73 50 70 C54 62 62 62 63 68 C62 74 54 73 50 70 M49 71 C46 78 42 82 38 88 M51 71 C54 78 58 82 62 88 M24 88 H76" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-rings" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M40 60 m-15 0 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0 M62 56 m-19 0 a19 19 0 1 0 38 0 a19 19 0 1 0 -38 0 M54 30 L58 25 L66 25 L70 30 L62 38Z M54 30 H70 M60 25 L62 30 L62 38 M64 25 L62 30 M78 16 v8 M74 20 h8 M20 26 v6 M17 29 h6" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-disco" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 2 V22 M46 22 H54 V27 H46Z M50 57 m-30 0 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0 M20 57 H80 M23 43 C38 47 62 47 77 43 M23 71 C38 67 62 67 77 71 M31 32 C43 36 57 36 69 32 M31 82 C43 78 57 78 69 82 M50 27 V87 M36 30 C29 47 29 67 36 84 M64 30 C71 47 71 67 64 84 M86 18 v10 M81 23 h10 M12 82 v8 M8 86 h8 M84 84 l4 4" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-vespa" viewBox="0 0 170 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M46 70 C42 50 58 40 80 42 C94 43 100 52 100 66 L74 68 M74 68 L118 68 C120 52 122 36 120 20 M120 56 C128 52 146 54 150 70 M58 40 C62 32 86 32 90 38 C86 42 64 42 58 40Z M120 20 L114 12 M106 11 L126 8 M128 17 m-4.5 0 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M60 78 m-13 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 M60 78 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M138 78 m-13 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 M138 78 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M46 66 C36 70 26 76 16 82 M46 68 C38 76 30 84 24 92 M8 80 l10 -2 l2 10 l-10 2z M18 90 l9 -2 l2 9 l-9 2z M80 52 C78 48 72 50 76 55 L80 58 L84 55 C88 50 82 48 80 52Z M2 96 C40 92 100 98 168 94" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-hearts" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M38 78 C14 60 6 46 12 34 C18 22 34 24 38 38 C42 24 58 22 64 34 C70 46 62 60 38 78Z M68 54 C56 45 52 38 55 32 C58 26 66 27 68 34 C70 27 78 26 81 32 C84 38 80 45 68 54Z M82 14 v8 M78 18 h8" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-cake" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 86 V64 H82 V86 M28 64 V46 H72 V64 M38 46 V30 H62 V46 M18 64 q4 6 8 0 M26 64 q4 6 8 0 M34 64 q4 6 8 0 M42 64 q4 6 8 0 M50 64 q4 6 8 0 M58 64 q4 6 8 0 M66 64 q4 6 8 0 M74 64 q4 6 8 0 M28 46 q4 6 8 0 M36 46 q4 6 8 0 M44 46 q4 6 8 0 M52 46 q4 6 8 0 M60 46 q4 6 8 0 M38 30 q4 6 8 0 M46 30 q4 6 8 0 M54 30 q4 6 8 0 M50 24 C47 19 42 21 44 25 L50 29 L56 25 C58 21 53 19 50 24Z M8 88 H92 M24 76 h2 M40 78 h2 M58 76 h2 M74 78 h2" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-martini" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18 L86 18 L50 54Z M22 26 H78 M50 54 V90 M34 94 C42 89 58 89 66 94 M70 4 L42 40 M46 32 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M74 18 C74 10 84 8 88 14" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-cheers" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18 C10 40 20 50 32 50 C44 50 52 40 50 16 M14 30 C22 34 42 34 50 28 M32 50 L28 86 M16 90 C22 86 34 86 40 90 M88 18 C90 40 80 50 68 50 C56 50 48 40 50 16 M86 30 C78 34 58 34 50 28 M68 50 L72 86 M60 90 C66 86 78 86 84 90 M50 4 v7 M42 6 l3 5 M58 6 l-3 5" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-bottle" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M38 94 V56 C38 47 43 43 45 38 V24 H55 V38 C57 43 62 47 62 56 V94Z M45 28 H55 M38 62 H62 M38 82 H62 M44 70 C47 74 53 74 56 70 M46 16 C44 9 52 5 56 11 C58 15 53 19 48 18 M62 8 l6 -5 M64 16 l8 0 M38 8 l-6 -5 M60 24 m-2 0 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 M66 30 m-1.5 0 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-moon" viewBox="0 0 120 144" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 46 C15 40 8 28 9 17 C10 9 17 6 24 9 C33 13 40 21 44 30 M96 46 C105 40 112 28 111 17 C110 9 103 6 96 9 C87 13 80 21 76 30 M22 37 C18 31 16 24 17 18 C22 17 30 22 36 28 M98 37 C102 31 104 24 103 18 C98 17 90 22 84 28 M44 30 C52 27 68 27 76 30 M24 46 C17 54 16 68 22 78 C27 85 36 89 46 89 M96 46 C103 54 104 68 98 78 C93 85 84 89 74 89 M46 89 C52 91 68 91 74 89 M52 39 C56 37 64 37 68 39 M55 43 C58 42 62 42 65 43 M54 51 C57 49 63 49 66 51 M33 51 L27 49 M87 51 L93 49 M60 69 V72 M60 72 C55 77 47 77 43 72 M60 72 C65 77 73 77 77 72 M43 72 C39 76 40 82 45 84 M77 72 C81 76 80 82 75 84 M52 81 C56 83 64 83 68 81 M28 84 C24 92 22 104 24 114 C25 124 27 131 30 136 M92 84 C96 92 98 104 96 114 C95 124 93 131 90 136 M36 104 C35 116 35 127 36 135 M48 108 C48 118 48 128 47 135 M84 104 C85 116 85 127 84 135 M72 108 C72 118 72 128 73 135 M33 138 C32 132 49 131 50 138 Z M70 138 C71 132 88 131 87 138 Z M38 134 v4 M44 134 v4 M76 134 v4 M82 134 v4 M24 114 C14 117 9 128 13 136 C15 139 22 139 30 138 M96 114 C106 117 111 128 107 136 C105 139 98 139 90 138 M48 128 C54 125 66 125 72 128 M30 104 l4 -2 M90 104 l-4 -2 M26 122 l3 -2 M94 122 l-3 -2 M54 110 l3 3 M66 110 l-3 3 M30 93 C46 100 74 100 90 93 M4 141 C40 139 80 143 116 140 M112 30 v8 M108 34 h8 M6 64 v7 M2.5 67.5 h7" stroke-width="1.6" filter="url(#pen)"/></g><path d="M33 50 H54 C54 57 50 61 43.5 61 C37 61 33 57 33 50Z M66 50 H87 C87 57 83 61 76.5 61 C70 61 66 57 66 50Z M54 65 C54 61.5 66 61.5 66 65 C66 68 62.5 69.5 60 69.5 C57.5 69.5 54 68 54 65Z M64 106 A3.8 3.8 0 1 1 59.5 102.8 A3 3 0 1 0 64 106Z" fill="currentColor" filter="url(#pen)"/></symbol><symbol id="d-env" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28 H90 V80 H10Z M10 28 L50 58 L90 28 M10 80 L40 54 M90 80 L60 54 M50 20 C47 14 40 16 42 21 L50 27 L58 21 C60 16 53 14 50 20Z" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-cal" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22 H88 V88 H12Z M12 36 H88 M30 12 V28 M70 12 V28 M50 52 C46 45 36 47 38 55 C40 61 50 68 50 68 C50 68 60 61 62 55 C64 47 54 45 50 52Z M22 46 h4 M74 46 h4 M22 78 h4 M74 78 h4" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-list" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14 H76 V92 H24Z M38 8 H62 V20 H38Z M32 34 l4 4 7 -8 M50 35 H68 M32 52 l4 4 7 -8 M50 53 H68 M32 72 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M50 72 H66" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-coins" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 80 m-30 0 a30 8 0 1 0 60 0 a30 8 0 1 0 -60 0 M20 80 V70 M80 80 V70 M50 70 m-30 0 a30 8 0 1 0 60 0 a30 8 0 1 0 -60 0 M20 70 V60 M80 70 V60 M50 60 m-30 0 a30 8 0 1 0 60 0 a30 8 0 1 0 -60 0 M50 40 C38 30 34 22 38 16 C42 10 49 12 50 18 C51 12 58 10 62 16 C66 22 62 30 50 40Z" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-bulb" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 C34 12 24 24 26 38 C28 50 38 54 40 66 H60 C62 54 72 50 74 38 C76 24 66 12 50 12Z M40 72 H60 M42 79 H58 M46 86 H54 M44 66 C44 54 48 44 50 40 C52 44 56 54 56 66 M50 2 v5 M20 14 l4 4 M80 14 l-4 4 M10 38 h6 M84 38 h6" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-venue" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 88 H90 M16 88 V46 M84 88 V46 M10 46 H90 L50 16Z M36 88 V66 C36 52 64 52 64 66 V88 M50 16 V6 M50 6 C46 2 42 6 50 10 C58 6 54 2 50 6 M24 56 h6 v8 h-6z M70 56 h6 v8 h-6z" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-flower" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92 C48 70 50 50 52 34 M50 70 C40 66 34 58 34 50 C42 52 48 60 50 70 M51 58 C60 54 66 46 66 38 C58 40 52 48 51 58 M52 34 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M52 34 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M43 30 C38 22 44 16 50 22 M61 30 C66 22 60 16 54 22 M44 40 C36 44 38 50 44 46 M60 40 C68 44 66 50 60 46" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-bells" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M30 30 C22 32 18 44 18 58 L12 66 H48 L42 58 C42 44 38 32 30 30Z M30 30 V24 M30 70 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M70 30 C62 32 58 44 58 58 L52 66 H88 L82 58 C82 44 78 32 70 30Z M70 30 V24 M70 70 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M30 24 C40 18 60 18 70 24 M50 20 C44 12 36 12 38 18 C40 22 46 22 50 20 C54 12 62 12 62 18 C60 22 54 22 50 20" stroke-width="1.6" filter="url(#pen)"/></g></symbol></defs>
+<filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter><filter id="pen2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="1" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><symbol id="d-bow" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 46 C38 30 18 26 15 39 C13 52 34 55 49 48 M50 46 C62 30 82 26 85 39 C87 52 66 55 51 48 M45 44 C44 51 56 51 55 44 C55 39 45 39 45 44Z M47 50 C43 62 37 72 28 84 L35 82 L33 89 M53 50 C57 62 63 72 73 84 L66 83 L69 90 M23 40 C30 37 38 41 44 45 M77 40 C70 37 62 41 56 45" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-tower" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M42 14 H58 M42 14 C42 21 58 21 58 14 M50 19.5 V26 M45 26.5 C48 25 52 25 55 26.5 M32 33 H48 M32 33 C32 40 48 40 48 33 M40 38.5 V45 M35 45.5 C38 44 42 44 45 45.5 M52 33 H68 M52 33 C52 40 68 40 68 33 M60 38.5 V45 M55 45.5 C58 44 62 44 65 45.5 M22 52 H38 M22 52 C22 59 38 59 38 52 M30 57.5 V64 M25 64.5 C28 63 32 63 35 64.5 M42 52 H58 M42 52 C42 59 58 59 58 52 M50 57.5 V64 M45 64.5 C48 63 52 63 55 64.5 M62 52 H78 M62 52 C62 59 78 59 78 52 M70 57.5 V64 M65 64.5 C68 63 72 63 75 64.5 M12 71 H28 M12 71 C12 78 28 78 28 71 M20 76.5 V83 M15 83.5 C18 82 22 82 25 83.5 M32 71 H48 M32 71 C32 78 48 78 48 71 M40 76.5 V83 M35 83.5 C38 82 42 82 45 83.5 M52 71 H68 M52 71 C52 78 68 78 68 71 M60 76.5 V83 M55 83.5 C58 82 62 82 65 83.5 M72 71 H88 M72 71 C72 78 88 78 88 71 M80 76.5 V83 M75 83.5 C78 82 82 82 85 83.5 M10 90 H90" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-candles" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M33 34 V86 M43 34 V86 M33 34 C35 32 41 32 43 34 M38 29 C33 23 37 17 38 12 C40 18 44 23 38 29Z M57 24 V86 M67 24 V86 M57 24 C59 22 65 22 67 24 M62 19 C57 13 61 7 62 2 C64 8 68 13 62 19Z M30 68 C40 72 60 72 70 68 M50 70 C44 62 36 62 37 68 C38 74 46 73 50 70 C54 62 62 62 63 68 C62 74 54 73 50 70 M49 71 C46 78 42 82 38 88 M51 71 C54 78 58 82 62 88 M24 88 H76" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-rings" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M40 60 m-15 0 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0 M62 56 m-19 0 a19 19 0 1 0 38 0 a19 19 0 1 0 -38 0 M54 30 L58 25 L66 25 L70 30 L62 38Z M54 30 H70 M60 25 L62 30 L62 38 M64 25 L62 30 M78 16 v8 M74 20 h8 M20 26 v6 M17 29 h6" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-disco" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 2 V22 M46 22 H54 V27 H46Z M50 57 m-30 0 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0 M20 57 H80 M23 43 C38 47 62 47 77 43 M23 71 C38 67 62 67 77 71 M31 32 C43 36 57 36 69 32 M31 82 C43 78 57 78 69 82 M50 27 V87 M36 30 C29 47 29 67 36 84 M64 30 C71 47 71 67 64 84 M86 18 v10 M81 23 h10 M12 82 v8 M8 86 h8 M84 84 l4 4" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-vespa" viewBox="0 0 170 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M46 70 C42 50 58 40 80 42 C94 43 100 52 100 66 L74 68 M74 68 L118 68 C120 52 122 36 120 20 M120 56 C128 52 146 54 150 70 M58 40 C62 32 86 32 90 38 C86 42 64 42 58 40Z M120 20 L114 12 M106 11 L126 8 M128 17 m-4.5 0 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M60 78 m-13 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 M60 78 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M138 78 m-13 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0 M138 78 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M46 66 C36 70 26 76 16 82 M46 68 C38 76 30 84 24 92 M8 80 l10 -2 l2 10 l-10 2z M18 90 l9 -2 l2 9 l-9 2z M80 52 C78 48 72 50 76 55 L80 58 L84 55 C88 50 82 48 80 52Z M2 96 C40 92 100 98 168 94" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-hearts" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M38 78 C14 60 6 46 12 34 C18 22 34 24 38 38 C42 24 58 22 64 34 C70 46 62 60 38 78Z M68 54 C56 45 52 38 55 32 C58 26 66 27 68 34 C70 27 78 26 81 32 C84 38 80 45 68 54Z M82 14 v8 M78 18 h8" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-cake" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 86 V64 H82 V86 M28 64 V46 H72 V64 M38 46 V30 H62 V46 M18 64 q4 6 8 0 M26 64 q4 6 8 0 M34 64 q4 6 8 0 M42 64 q4 6 8 0 M50 64 q4 6 8 0 M58 64 q4 6 8 0 M66 64 q4 6 8 0 M74 64 q4 6 8 0 M28 46 q4 6 8 0 M36 46 q4 6 8 0 M44 46 q4 6 8 0 M52 46 q4 6 8 0 M60 46 q4 6 8 0 M38 30 q4 6 8 0 M46 30 q4 6 8 0 M54 30 q4 6 8 0 M50 24 C47 19 42 21 44 25 L50 29 L56 25 C58 21 53 19 50 24Z M8 88 H92 M24 76 h2 M40 78 h2 M58 76 h2 M74 78 h2" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-martini" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18 L86 18 L50 54Z M22 26 H78 M50 54 V90 M34 94 C42 89 58 89 66 94 M70 4 L42 40 M46 32 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M74 18 C74 10 84 8 88 14" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-cheers" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18 C10 40 20 50 32 50 C44 50 52 40 50 16 M14 30 C22 34 42 34 50 28 M32 50 L28 86 M16 90 C22 86 34 86 40 90 M88 18 C90 40 80 50 68 50 C56 50 48 40 50 16 M86 30 C78 34 58 34 50 28 M68 50 L72 86 M60 90 C66 86 78 86 84 90 M50 4 v7 M42 6 l3 5 M58 6 l-3 5" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-bottle" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M38 94 V56 C38 47 43 43 45 38 V24 H55 V38 C57 43 62 47 62 56 V94Z M45 28 H55 M38 62 H62 M38 82 H62 M44 70 C47 74 53 74 56 70 M46 16 C44 9 52 5 56 11 C58 15 53 19 48 18 M62 8 l6 -5 M64 16 l8 0 M38 8 l-6 -5 M60 24 m-2 0 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 M66 30 m-1.5 0 a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0" stroke-width="1.6" filter="url(#pen)"/></g></symbol><filter id="stamp" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="2" result="w"/><feDisplacementMap in="s" in2="w" scale="1.6"/></filter><symbol id="d-moon" viewBox="0 0 120 168" overflow="visible"><g filter="url(#stamp)"><path d="M24 47 C17 38 12 26 11 17 C10 11 14 8 19 10 C25 13 30 22 34 32 M21 18 C25 22 28 28 30 37 M34 31 C43 28 53 28 63 30 M63 30 C66 21 70 10 75 5 C78 3 82 5 81 10 C81 20 80 31 80 41 M71 12 C72 19 73 26 73 33 M45 35 l3 3 M52 33 l1 4 M57 34 l-1 3 M24 47 C22 53 22 60 25 66 M80 41 C82 50 83 58 80 64 C78 69 75 72 71 74 M47 60 C45 63 45 68 49 72 M57 57 V63 M57 63 C54 66 50 70 45 73 M57 63 C61 64 66 66 69 70 C71 73 73 75 76 74 M70 60 C73 63 76 68 76 74 M41 75 C48 79 57 78 66 74 M55 84 C59 86 64 86 67 83 M25 70 C27 74 29 77 32 79 M25 66 C21 76 19 90 20 106 C20 122 21 137 23 150 C23 154 22 157 20 158 M78 66 C81 76 86 86 92 97 C98 108 101 122 101 134 C101 143 100 150 98 156 M43 118 C45 121 47 123 49 126 M36 124 C40 131 43 139 45 151 M59 124 C60 134 60 143 58 152 M78 122 C77 132 76 142 77 151 M90 121 C86 126 83 133 82 142 M81 147 C86 144 94 144 99 148 M40 158 C38 153 42 150 46 152 C47 150 51 150 53 153 C55 152 58 153 58 158 M44 154 v4 M49 154 v4 M60 158 C59 154 62 152 65 153 C66 151 70 151 71 154 C73 153 76 154 76 158 M64 155 v3 M69 155 v3 M78 158 C78 153 82 152 85 154 C87 152 91 152 92 155 C94 154 97 155 97 158 M84 155 v3 M89 155 v3 M21 154 C17 155 13 156 11 158 M15 156 v2 M77 103 l-1 4 M80 102 l-1 4 M5 159 C40 157.5 80 158.5 114 156 M10 51 C10.5 56 11.5 57.5 15 58 C11.5 58.5 10.5 60 10 65 C9.5 60 8.5 58.5 5 58 C8.5 57.5 9.5 56 10 51Z M7 82 C7.5 87 8.5 88.5 12 89 C8.5 89.5 7.5 91 7 96 C6.5 91 5.5 89.5 2 89 C5.5 88.5 6.5 87 7 82Z M95 66 C95.4 70 96.2 71.2 99 71.6 C96.2 72 95.4 73.2 95 77 C94.6 73.2 93.8 72 91 71.6 C93.8 71.2 94.6 70 95 66Z M14 135 C14.4 139 15.2 140.2 18 140.6 C15.2 141 14.4 142.2 14 146 C13.6 142.2 12.8 141 10 140.6 C12.8 140.2 13.6 139 14 135Z M31 46 L23 50" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 43 L54 42 L54 52 C54 56 51 57 47 57 L34 57 C31.5 54 31 49 31 43Z M61 40 L83 38 L82.5 47 C82 51 79 52 75 52 L63.5 52 C61.5 49 61 45 61 40Z M54 44.5 L61 43.5 L61 47 L54 48Z M52 50 C52 47 61 47 61 50 C61 54 58 56.5 56.5 56.5 C55 56.5 52 54 52 50Z M45 66.6 a.9 .9 0 1 0 .01 0 M47.6 66.4 a.9 .9 0 1 0 .01 0 M46.4 68.8 a.9 .9 0 1 0 .01 0" fill="currentColor"/></g></symbol><symbol id="d-env" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 28 H90 V80 H10Z M10 28 L50 58 L90 28 M10 80 L40 54 M90 80 L60 54 M50 20 C47 14 40 16 42 21 L50 27 L58 21 C60 16 53 14 50 20Z" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-cal" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22 H88 V88 H12Z M12 36 H88 M30 12 V28 M70 12 V28 M50 52 C46 45 36 47 38 55 C40 61 50 68 50 68 C50 68 60 61 62 55 C64 47 54 45 50 52Z M22 46 h4 M74 46 h4 M22 78 h4 M74 78 h4" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-list" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14 H76 V92 H24Z M38 8 H62 V20 H38Z M32 34 l4 4 7 -8 M50 35 H68 M32 52 l4 4 7 -8 M50 53 H68 M32 72 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M50 72 H66" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-coins" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 80 m-30 0 a30 8 0 1 0 60 0 a30 8 0 1 0 -60 0 M20 80 V70 M80 80 V70 M50 70 m-30 0 a30 8 0 1 0 60 0 a30 8 0 1 0 -60 0 M20 70 V60 M80 70 V60 M50 60 m-30 0 a30 8 0 1 0 60 0 a30 8 0 1 0 -60 0 M50 40 C38 30 34 22 38 16 C42 10 49 12 50 18 C51 12 58 10 62 16 C66 22 62 30 50 40Z" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-bulb" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 C34 12 24 24 26 38 C28 50 38 54 40 66 H60 C62 54 72 50 74 38 C76 24 66 12 50 12Z M40 72 H60 M42 79 H58 M46 86 H54 M44 66 C44 54 48 44 50 40 C52 44 56 54 56 66 M50 2 v5 M20 14 l4 4 M80 14 l-4 4 M10 38 h6 M84 38 h6" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-venue" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 88 H90 M16 88 V46 M84 88 V46 M10 46 H90 L50 16Z M36 88 V66 C36 52 64 52 64 66 V88 M50 16 V6 M50 6 C46 2 42 6 50 10 C58 6 54 2 50 6 M24 56 h6 v8 h-6z M70 56 h6 v8 h-6z" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-flower" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92 C48 70 50 50 52 34 M50 70 C40 66 34 58 34 50 C42 52 48 60 50 70 M51 58 C60 54 66 46 66 38 C58 40 52 48 51 58 M52 34 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M52 34 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M43 30 C38 22 44 16 50 22 M61 30 C66 22 60 16 54 22 M44 40 C36 44 38 50 44 46 M60 40 C68 44 66 50 60 46" stroke-width="1.6" filter="url(#pen)"/></g></symbol><symbol id="d-bells" viewBox="0 0 100 100" overflow="visible"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M30 30 C22 32 18 44 18 58 L12 66 H48 L42 58 C42 44 38 32 30 30Z M30 30 V24 M30 70 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M70 30 C62 32 58 44 58 58 L52 66 H88 L82 58 C82 44 78 32 70 30Z M70 30 V24 M70 70 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M30 24 C40 18 60 18 70 24 M50 20 C44 12 36 12 38 18 C40 22 46 22 50 20 C54 12 62 12 62 18 C60 22 54 22 50 20" stroke-width="1.6" filter="url(#pen)"/></g></symbol></defs>
 </svg>
 
 <nav class="nav" aria-label="חלקים"><div class="nav-in">
@@ -682,14 +685,14 @@ input,textarea,select{font-family:var(--f-ui)!important;font-size:1.06rem!import
 <button class="fab" id="fab" type="button" data-act="quick" aria-label="להוסיף משהו"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>הוספה</span></button>
 
 <footer class="wrap" id="foot">
-  <svg class="dog ink" viewBox="0 0 120 144" role="img" aria-label="מון, הבולדוגית הצרפתייה שלנו"><use href="#d-moon"/></svg>
+  <svg class="dog ink" viewBox="0 0 120 168" role="img" aria-label="מון, הבולדוגית הצרפתייה שלנו"><use href="#d-moon"/></svg>
   <p class="hand">תוכנן באהבה, עם קצת יין וכלבה אחת קטנה מאוד.</p>
   <p class="muted" id="status" style="font-size:.8rem;margin-top:10px"></p>
 </footer>
 
 <button class="music" id="music" type="button" aria-pressed="false" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="note"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></svg>
-  <span id="music-label">סלים</span>
+  <span id="music-label">Salim</span>
 </button>
 <audio id="audio" loop preload="none"></audio>
 <div style="position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none" aria-hidden="true"><div id="ytp"></div></div>
@@ -860,7 +863,7 @@ function fieldHtml(f, val){
   const opt = (value, text, cur) => `<option value="${esc(value)}"${String(cur)===String(value)?" selected":""}>${esc(text)}</option>`;
   let input;
   switch(f.t){
-    case "textarea": input = `<textarea id="${id}" dir="auto">${esc(v)}</textarea>`; break;
+    case "textarea": input = `<textarea id="${id}">${esc(v)}</textarea>`; break;
     case "select": input = `<select id="${id}">${f.o.map(o=>opt(o,T(o)||"—",v)).join("")}</select>`; break;
     case "who3": input = `<select id="${id}">${opt("","—",v)}${opt("a",name1(),v)}${opt("b",name2(),v)}${opt("both","שנינו",v)}</select>`; break;
     case "who2": input = `<select id="${id}">${opt("a",name1(),v)}${opt("b",name2(),v)}</select>`; break;
@@ -873,7 +876,7 @@ function fieldHtml(f, val){
                         : `<div class="muted">עוד אין מקומות. קודם מוסיפים מקום בחלק של המקומות.</div><input type="hidden" id="${id}" value="">`;
       break; }
     case "image": input = cap.canUpload ? `<input type="file" id="${id}" accept="image/*">${v?`<span class="muted">כבר יש תמונה. בחירת קובץ חדש תחליף אותה.</span>`:""}` : `<span class="muted">אי אפשר להעלות תמונות כאן.</span>`; break;
-    default: input = `<input type="${f.t}" id="${id}" value="${esc(v)}"${f.t==="number"?' inputmode="decimal" step="any"':""}${f.t==="url"?' placeholder="https://" dir="ltr"':""}${f.t==="tel"?' dir="ltr"':""}${f.t==="text"?' dir="auto"':""}${f.req?" required":""}>`;
+    default: input = `<input type="${f.t}" id="${id}" value="${esc(v)}"${f.t==="number"?' inputmode="decimal" step="any"':""}${f.t==="url"?' placeholder="https://" dir="ltr"':""}${f.t==="tel"?' dir="ltr"':""}${f.t==="text"?'':""}${f.req?" required":""}>`;
   }
   return `<label class="f" for="${id}"><span>${esc(lab)}${f.req?' <span class="muted">*</span>':""}</span>${input}</label>`;
 }
@@ -988,7 +991,7 @@ const GREEN = new Set(THEME==="garden" ? ["venues","budget","ideas"] : []);
 const SIDES = {todo:["martini","bow"],venues:["vespa","flower"],dates:["rings","candles"],budget:["tower","bottle"],calculator:["cake","cheers"],ideas:["moon","disco"],guests:["bells","hearts"]};
 const HEADICON = {tasks:"list",venues:"venue",dates:"cal",budget:"coins",calc:"cheers",ideas:"bulb",guests:"env"};
 const VB = {frenchie:"0 0 200 240",vespa:"0 0 140 100",ring:"0 0 80 90",cocktail:"0 0 80 110",sprig:"0 0 60 120",cheers:"0 0 130 120"};
-const dvb = n => n==="vespa" ? "0 0 170 100" : n==="moon" ? "0 0 120 144" : "0 0 100 100";
+const dvb = n => n==="vespa" ? "0 0 170 100" : n==="moon" ? "0 0 120 168" : "0 0 100 100";
 const ink = (n, cls="", label="") => `<svg class="ink ${cls}" viewBox="${dvb(n)}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}><use href="#d-${n}"/></svg>`;
 const SEEN = new Set(); const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const LAYOUT = {todo:"c", venues:"l", dates:"c", budget:"r", calculator:"c", ideas:"l", guests:"c"};
@@ -1098,7 +1101,7 @@ function taskItem(t){
   const meta = [t.due ? nice(t.due) : "", t.who ? whoLabel(t.who) : "", t.category ? T(t.category) : ""].filter(Boolean).map(esc);
   if (late) meta.push(`<span class="late">באיחור</span>`);
   return `<li class="ti${t.done?" done":""}"><button type="button" class="tcheck" data-act="toggle" data-id="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="${t.done?"להחזיר לפתוחות":"סימון כבוצע"}">${CHECK}</button>
-    <button type="button" class="tbody" data-act="edit" data-c="tasks" data-id="${esc(t.id)}"><span class="t" dir="auto">${esc(t.title)}</span>${meta.length?`<span class="tmeta">${meta.join(" · ")}</span>`:""}${t.notes?`<span class="tnote" dir="auto">${esc(t.notes)}</span>`:""}</button></li>`;
+    <button type="button" class="tbody" data-act="edit" data-c="tasks" data-id="${esc(t.id)}"><span class="t">${esc(t.title)}</span>${meta.length?`<span class="tmeta">${meta.join(" · ")}</span>`:""}${t.notes?`<span class="tnote">${esc(t.notes)}</span>`:""}</button></li>`;
 }
 function secTodo(){
   let list = [...S.tasks];
@@ -1109,7 +1112,7 @@ function secTodo(){
   const f = (v,l) => `<button type="button" data-act="tf" data-v="${v}" aria-pressed="${ui.taskFilter===v}">${l}</button>`;
   const w = (v,l) => `<button type="button" data-act="tw" data-v="${v}" aria-pressed="${ui.taskWho===v}">${esc(l)}</button>`;
   return secHead("todo","","מה נשאר לעשות, ומי על זה","tasks","tasks","") + `
-    <form class="qadd" id="qt" autocomplete="off"><input id="qt_in" dir="auto" placeholder="מה עוד צריך לעשות?" aria-label="משימה חדשה" enterkeyhint="done"><button type="submit" aria-label="הוספה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></form>
+    <form class="qadd" id="qt" autocomplete="off"><input id="qt_in" placeholder="מה עוד צריך לעשות?" aria-label="משימה חדשה" enterkeyhint="done"><button type="submit" aria-label="הוספה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></form>
     ${n ? `<div class="tfilter">${f("open","פתוחות")}${f("done","הושלמו")}${f("all","הכול")}<i class="sep"></i>${w("","כולם")}${w("a",name1())}${w("b",name2())}</div>
     <div class="tprog"><span>${doneN} מתוך ${n} הושלמו</span><i style="--p:${n?Math.round(doneN/n*100):0}%"></i></div>
     <ul class="tlist">${list.map(taskItem).join("") || `<li class="tempty hand">אין כאן כלום. אפשר למזוג כוס יין.</li>`}</ul>` : `<p class="tempty hand">עוד אין משימות. מה הדבר הראשון?</p>`}</div></section>`;
@@ -1121,9 +1124,9 @@ function vendorCard(v){
   const ds = S.dates.filter(d=>d.vendorId===v.id && d.date>=todayIso()).sort((a,b)=>a.date.localeCompare(b.date));
   const link = safeUrl(v.link);
   return `<div class="frame soft vcard"${st==="Not for us"?' style="opacity:.6"':""}>${st?`<span class="stamp s-${cls}">${esc(T(st))}</span>`:""}
-    <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0"><div class="vtype">${esc(T(v.type))}</div><div class="vname" dir="auto">${heartI(vColor(v.id),"vdot")}${esc(v.name)}</div></div>${rowActions("vendors",v.id)}</div>
+    <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0"><div class="vtype">${esc(T(v.type))}</div><div class="vname">${heartI(vColor(v.id),"vdot")}${esc(v.name)}</div></div>${rowActions("vendors",v.id)}</div>
     <div style="display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:.98rem">
-      ${v.includes?`<div><b>מה כולל:</b> <span style="white-space:pre-wrap" dir="auto">${esc(v.includes)}</span></div>`:""}
+      ${v.includes?`<div><b>מה כולל:</b> <span style="white-space:pre-wrap">${esc(v.includes)}</span></div>`:""}
       ${v.minCommit?`<div><b>מינימום התחייבות:</b> ${esc(v.minCommit)}</div>`:""}
       ${v.pricePerPlate||v.priceTotal||v.capacity?`<div class="num">${[v.pricePerPlate?money(v.pricePerPlate)+" למנה":"", v.priceTotal?"הצעה "+money(v.priceTotal):"", v.capacity?"עד "+esc(v.capacity)+" אורחים":""].filter(Boolean).join(" · ")}</div>`:""}
       ${v.meeting?`<div><b>פגישה:</b> ${niceT(v.meeting)}</div>`:""}
@@ -1132,7 +1135,7 @@ function vendorCard(v){
       ${v.rating1||v.rating2?`<div class="row" style="gap:14px">${v.rating1?`<span>${esc(name1())} <span class="stars">${stars(v.rating1)}</span></span>`:""}${v.rating2?`<span>${esc(name2())} <span class="stars">${stars(v.rating2)}</span></span>`:""}</div>`:""}
       ${v.pros?`<div><b style="color:var(--good)">+</b> ${esc(v.pros)}</div>`:""}
       ${v.cons?`<div><b style="color:var(--wine)">−</b> ${esc(v.cons)}</div>`:""}
-      ${v.notes?`<div class="muted" style="white-space:pre-wrap" dir="auto"><b>אחר:</b> ${esc(v.notes)}</div>`:""}
+      ${v.notes?`<div class="muted" style="white-space:pre-wrap"><b>אחר:</b> ${esc(v.notes)}</div>`:""}
       ${link?`<a href="${esc(link)}" target="_blank" rel="noopener">אתר / אינסטגרם</a>`:""}
       ${v.type==="Venue"?`<div style="margin-top:4px"><b>ימים פנויים:</b> ${ds.length?ds.slice(0,6).map(d=>`<span class="chip ink" style="margin:2px">${nice(d.date)}</span>`).join("")+(ds.length>6?` <span class="muted">ועוד ${ds.length-6}</span>`:""):`<span class="muted">עוד אין</span>`} ${canW()?`<button class="btn ghost sm" data-act="add-date" data-v="${esc(v.id)}">+ יום פנוי</button>`:""}</div>`:""}
     </div></div>`;
@@ -1156,7 +1159,7 @@ function secVenues(){
 
 function ticket(a, actions){
   const v = vendorById(a.vendorId), d = new Date(a.date+"T12:00:00");
-  return `<div class="ticket" style="--vc:${vColor(a.vendorId)}"${actions?"":` data-act="day" data-v="${a.date}" role="button" tabindex="0"`}><div class="stub"><span>${DOW[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON_CAPS[d.getMonth()]}</span></div><div class="tk-body"><div class="t" dir="auto">${heartI(vColor(a.vendorId))}${esc(v?v.name:"מקום שנמחק")}</div><div class="meta">${a.price?`<span>${money(a.price)} למנה</span>`:""}${a.note?`<span dir="auto">${esc(a.note)}</span>`:""}${!a.price&&!a.note?`<span>פנוי ביום הזה</span>`:""}</div></div>${actions?rowActions("dates",a.id):""}</div>`;
+  return `<div class="ticket" style="--vc:${vColor(a.vendorId)}"${actions?"":` data-act="day" data-v="${a.date}" role="button" tabindex="0"`}><div class="stub"><span>${DOW[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON_CAPS[d.getMonth()]}</span></div><div class="tk-body"><div class="t">${heartI(vColor(a.vendorId))}${esc(v?v.name:"מקום שנמחק")}</div><div class="meta">${a.price?`<span>${money(a.price)} למנה</span>`:""}${a.note?`<span>${esc(a.note)}</span>`:""}${!a.price&&!a.note?`<span>פנוי ביום הזה</span>`:""}</div></div>${actions?rowActions("dates",a.id):""}</div>`;
 }
 function secDates(){
   const now = new Date(); if (ui.calY==null){ ui.calY = now.getFullYear(); ui.calM = now.getMonth(); }
@@ -1263,7 +1266,7 @@ function ideaCard(i){
   const link = safeUrl(i.link); const other = i.who==="a" ? name2() : name1();
   const rc = i.reaction==="Love it"?"good":i.reaction==="Not for me"?"wine":"warn";
   return `<div class="idea${i.image?" has-img":""}">${i.image?`<img src="${esc(store.blobUrl(i.image))}" alt="" loading="lazy">`:""}
-    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div class="txt" dir="auto" style="flex:1;min-width:0">${esc(i.text)}</div>${rowActions("ideas",i.id)}</div>
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div class="txt" style="flex:1;min-width:0">${esc(i.text)}</div>${rowActions("ideas",i.id)}</div>
     <div class="row" style="gap:6px;font-size:.88rem">${i.category?`<span class="chip soft">${esc(T(i.category))}</span>`:""}${i.reaction?`<span class="chip ${rc}">${esc(other)}: ${esc(T(i.reaction))}</span>`:""}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">קישור</a>`:""}</div>
     ${canW()?`<div class="row" style="gap:4px"><span class="muted" style="font-size:.9rem">${esc(other)}:</span>${REACTIONS.slice(1).map(r=>`<button class="btn ghost sm" style="padding:0 9px;font-size:.78rem${i.reaction===r?";background:var(--ink);color:var(--paper-2)":""}" data-act="react" data-id="${esc(i.id)}" data-v="${r}">${T(r)}</button>`).join("")}</div>`:""}
   </div>`;
@@ -1310,9 +1313,9 @@ function openPrefs(){
     <label class="f" for="p_guests">הערכת מספר אורחים<input type="number" id="p_guests" inputmode="numeric" value="${esc(s.guestEstimate??"")}"></label>
     ${w?`<div class="foot"><button class="btn" type="submit">שמירה</button><button class="btn ghost" type="button" data-act="close">סגירה</button></div>`:""}
     <h3>שיר ברקע</h3>
-    ${cap.canSong ? `<div class="muted">${s.songId?`מתנגן: <b>${esc(s.songName||"סלים")}</b>. מתחיל בנגיעה הראשונה, והכפתור בפינה משתיק.`:"עוד אין שיר. מעלים MP3 של סלים והוא יתנגן ברקע."}</div>
+    ${cap.canSong ? `<div class="muted">${s.songId?`מתנגן: <b>${esc(s.songName||"Salim")}</b>. מתחיל בנגיעה הראשונה, והכפתור בפינה משתיק.`:"עוד אין שיר. מעלים MP3 של Salim והוא יתנגן ברקע."}</div>
       <div><label class="btn ghost sm" for="p_song" style="cursor:pointer">${s.songId?"החלפת שיר":"העלאת שיר"}</label><input type="file" id="p_song" accept="audio/*" class="sr"></div>`
-      : `<div class="muted"><b>סלים</b> מתנגן מיוטיוב. הוא מתחיל בנגיעה הראשונה, והכפתור בפינה משתיק.</div>`}
+      : `<div class="muted"><b>Salim</b> מתנגן מיוטיוב. הוא מתחיל בנגיעה הראשונה, והכפתור בפינה משתיק.</div>`}
     <h3>הפולארואידים שלנו</h3>
     <div class="muted">עד 3 תמונות מופיעות כפולארואידים למעלה. הן שמורות במסד הנתונים הפרטי, כך שרק שנינו רואים אותן.</div>
     ${bg.length?`<div class="row">${bg.map(id=>`<div style="position:relative"><img src="${esc(store.blobUrl(id))}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">${w?`<button type="button" class="icon-btn" style="position:absolute;top:-8px;left:-8px;background:var(--paper-2)" aria-label="הסרת תמונה" data-act="rm-bg" data-v="${esc(id)}">✕</button>`:""}</div>`).join("")}</div>`:""}
@@ -1353,10 +1356,10 @@ function setupMusic(){
   if (!cap.ok){ btn.hidden = true; return; }
   if (S.settings.songId){
     mode = "audio"; const src = store.blobUrl(S.settings.songId);
-    $("#music-label").textContent = S.settings.songName ? S.settings.songName.replace(/\.[a-z0-9]+$/i,"").slice(0,24) : "סלים";
+    $("#music-label").textContent = S.settings.songName ? S.settings.songName.replace(/\.[a-z0-9]+$/i,"").slice(0,24) : "Salim";
     if (musicSrc !== src){ const playing = !au.paused; musicSrc = src; au.src = src; if (playing) au.play().catch(()=>{}); }
   } else if (SONG_YT && store.name !== "claude"){
-    mode = "yt"; $("#music-label").textContent = "סלים"; loadYT();
+    mode = "yt"; $("#music-label").textContent = "Salim"; loadYT();
   } else { btn.hidden = true; return; }
   btn.hidden = false; syncMusic();
 }
